@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 5장 · 개미 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch05.html">5장 해설로</a></div>
+<div class="meta">개미 수학 연구실 · 활동지</div>
+<h1>5장 짧은 길이 이기는 이유 — 되먹임</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 집과 먹이 사이에 짧은 다리와 긴 다리를 놓으면, 처음엔 반반이던 개미가 점점 짧은 다리로 모입니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">매 회: 짧은 길 τS ← 0.9 × τS + (짧은 길로 간 개미 수) ÷ 1<br>      긴 길 τL ← 0.9 × τL + (긴 길로 간 개미 수) ÷ 2<br>다음 회 확률은 4장 식 (k = 1, α = 2)</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>긴 길 배율을 2로 두고 60초</td><td></td><td></td></tr><tr><td>긴 길 배율을 1로 (같은 길이)</td><td></td><td></td></tr><tr><td>개미 수를 4로</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>1회째 개미 10마리가 반반 나뉘었습니다. 짧은 길(길이 1)과 긴 길(길이 2)에 쌓인 냄새는?</p><ol type="a"><li>5와 5</li><li>5와 2.5</li><li>10과 5</li></ol><p class="blank">내 답과 이유: </p></li><li><p>두 다리 모형에서 2회째 짧은 길을 고를 확률은 약 얼마였나요?</p><ol type="a"><li>0.5</li><li>0.746</li><li>0.997</li></ol><p class="blank">내 답과 이유: </p></li><li><p>두 다리의 길이가 같으면 어떻게 될까요?</p><ol type="a"><li>영원히 반반</li><li>우연히 앞선 쪽으로 대부분 쏠린다</li><li>개미가 다리를 건너지 않는다</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>5와 2.5 — 맞아요. 5 ÷ 1 = 5, 5 ÷ 2 = 2.5. 같은 시간에 긴 길은 반만 오가니 반만 쌓입니다.</li><li>0.746 — 맞아요. 냄새 5와 2.5에서 36 ÷ 48.25 = 0.746입니다.</li><li>우연히 앞선 쪽으로 대부분 쏠린다 — 맞아요. 200번 실험의 97%에서 한쪽이 90% 넘게 이겼습니다. 어느 쪽인지는 그때그때 달라요.</li></ol><p class="meta">숫자는 저장소의 python/ch05_bridge.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg">
+<title>개미 놀이터 · creature_math_06_ant</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; --amber:#e0952f; --coral:#e2577f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+  header { padding:22px 28px 10px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:-0.3px; }
+  header p { margin:6px 0 0; color:var(--sub); font-size:14px; }
+  .wrap { display:grid; grid-template-columns: minmax(0,1fr) 330px; gap:22px; padding:10px 28px 28px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .stage { position:relative; height:min(78vh, 860px); min-height:460px; border-radius:16px; overflow:hidden; background:#02060b; box-shadow:0 6px 24px rgba(10,30,50,.18); }
+  .stage canvas { display:block; cursor:grab; }
+  .status { margin-top:10px; font-family:'JetBrains Mono','D2Coding',ui-monospace,monospace; font-size:13px; color:var(--sub); display:flex; flex-wrap:wrap; gap:18px; }
+  .status b { color:var(--ink); font-weight:600; }
+  .status .live { color:var(--accent); }
+  .panel { border:1px solid var(--line); border-radius:14px; padding:16px 16px 10px; align-self:start; }
+  .panel h2 { font-size:15px; margin:0 0 4px; }
+  .panel h2 + p { margin:0 0 12px; font-size:12.5px; color:var(--sub); line-height:1.5; }
+  .group { border-top:1px solid var(--line); padding:10px 0 4px; }
+  .group h3 { margin:0 0 6px; font-size:12.5px; color:var(--sub); font-weight:600; }
+  .row { margin:8px 0 10px; }
+  .row label { display:flex; justify-content:space-between; font-size:13px; }
+  .row label code { font-size:11.5px; color:var(--sub); margin-left:6px; }
+  .row label span.v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .row input[type=range] { width:100%; accent-color:var(--accent); }
+  .row small.hint { display:block; font-size:11.5px; color:var(--sub); line-height:1.45; margin-top:-2px; }
+  .row small.hint a { color:var(--accent); }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
+  button { border:1px solid var(--line); background:#f7f9fb; color:var(--ink); border-radius:8px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  canvas#graph { width:100%; height:86px; display:block; border:1px solid var(--line); border-radius:8px; background:#fbfcfd; }
+  .hint { font-size:12px; color:var(--sub); line-height:1.5; margin:6px 0 0; }
+  footer { padding:0 28px 26px; font-size:12px; color:var(--sub); }
+  footer a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./js/vendor/three/build/three.module.js",
+  "three/addons/": "./js/vendor/three/addons/"
+} }
+</script>
+<link rel="icon" href="img/favicon.svg">
+</head>
+<body>
+<header>
+  <h1>개미 놀이터 <span style="font-weight:400;color:var(--sub);font-size:15px">· 숫자와 자모로 만든 개미 무리</span></h1>
+  <p>개미는 자음(머리 ㅇ · 가슴 ㅁ · 배 ㅎ)과 모음 다리(ㅣ)로, 바닥의 냄새 길은 진하기를 뜻하는 숫자 0~9로 되어 있습니다. 파란 숫자는 '집 냄새', 분홍 숫자는 '먹이 냄새'입니다. 끌면 돌아가고, 휠이나 두 손가락으로 가까이 갑니다. 바닥을 누르면 그 자리에 먹이가 놓입니다.</p>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="stage" id="stage"></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <aside class="panel">
+    <h2>값 바꿔 보기</h2>
+    <p>괄호 안 영문은 엔진(<code>js/ant-core.js</code>) 속 이름입니다.</p>
+
+    <div class="group">
+      <h3>개미 수 · 나른 먹이 그래프</h3>
+      <div class="btns" id="countBtns">
+        <button data-n="30">30마리</button><button data-n="120" class="on">120마리</button><button data-n="300">300마리</button>
+      </div>
+      <canvas id="graph"></canvas>
+      <small class="hint">파랑 = 1초에 집으로 나른 먹이(최근 10초 평균). 길이 생기면 올라갑니다 · <a href="ch05.html">5장</a></small>
+    </div>
+
+    <div class="group">
+      <h3>정찰 · 1장 무작위 걷기</h3>
+      <div class="row"><label>흔들림<code>wander</code><span class="v" id="v-wander"></span></label><input type="range" id="wander" min="0" max="3" step="0.05"><small class="hint">0이면 곧게만, 3이면 술 취한 듯 비틀비틀 · <a href="ch01.html">1장</a></small></div>
+      <div class="row"><label>걷는 빠르기<code>speed</code><span class="v" id="v-speed"></span></label><input type="range" id="speed" min="0.5" max="6" step="0.1"><small class="hint">1초에 가는 거리</small></div>
+    </div>
+
+    <div class="group">
+      <h3>냄새 · 2장 증발 / 6장 균형</h3>
+      <div class="row"><label>1초에 날아가는 비율<code>evap</code><span class="v" id="v-evap"></span></label><input type="range" id="evap" min="0" max="0.5" step="0.01"><small class="hint">0이면 옛길이 영영 남고, 0.5면 길이 생기기도 전에 사라짐 · <a href="ch02.html">2장</a></small></div>
+      <div class="row"><label>1초에 남기는 양<code>deposit</code><span class="v" id="v-deposit"></span></label><input type="range" id="deposit" min="0" max="3" step="0.05"><small class="hint">쌓이는 높이는 대략 남기는 양 ÷ 날아가는 비율 · <a href="ch06.html">6장</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>더듬이 · 3장 / 갈림길 · 4장</h3>
+      <div class="row"><label>더듬이 각도(도)<code>sensorAngle</code><span class="v" id="v-sensorAngle"></span></label><input type="range" id="sensorAngle" min="5" max="90" step="1"><small class="hint">좁으면 길을 놓치기 쉽고, 넓으면 갈팡질팡 · <a href="ch03.html">3장</a></small></div>
+      <div class="row"><label>더듬이 길이<code>sensorDist</code><span class="v" id="v-sensorDist"></span></label><input type="range" id="sensorDist" min="0.3" max="4" step="0.05"><small class="hint">멀리 볼수록 굽은 길을 미리 알아챔</small></div>
+      <div class="row"><label>냄새 차이 키우기<code>alpha</code><span class="v" id="v-alpha"></span></label><input type="range" id="alpha" min="0" max="6" step="0.1"><small class="hint">0이면 냄새를 무시하고 아무 쪽이나. 클수록 진한 쪽만 · <a href="ch04.html">4장</a></small></div>
+      <div class="row"><label>기본 점수<code>k</code><span class="v" id="v-k"></span></label><input type="range" id="k" min="0" max="3" step="0.05"><small class="hint">냄새 없는 쪽에도 주는 점수. 크면 새 길을 더 자주 시험</small></div>
+    </div>
+
+    <div class="group">
+      <h3>길 만들기 · 5장 강화 / 7장 최단 경로</h3>
+      <div class="btns"><button id="bridge">두 갈래 다리 놓기</button><button id="move">먹이 옮기기</button><button id="clear">냄새 지우기</button></div>
+      <small class="hint">두 갈래 다리: 바위로 짧은 길과 긴 길을 만듭니다. 처음엔 반반이다가 짧은 길로 모입니다 · <a href="ch05.html">5장</a></small>
+    </div>
+
+    <div class="group">
+      <h3>보기</h3>
+      <div class="btns"><button id="showHome" class="on">집 냄새(파랑)</button><button id="showFood" class="on">먹이 냄새(분홍)</button></div>
+      <div class="row"><label>빛 번짐<code>glow</code><span class="v" id="v-glow"></span></label><input type="range" id="glow" min="0" max="2" step="0.05"></div>
+    </div>
+
+    <div class="group">
+      <div class="btns">
+        <button id="pause">일시정지</button>
+        <button id="zoom">개미 한 마리 따라가기</button>
+        <button id="reset">처음 값으로</button>
+      </div>
+      <p class="hint">초파리처럼 값을 끝까지 밀어 보세요. 날아가는 비율을 0으로 하고 먹이를 옮기면, 개미들이 빈 자리로 계속 몰려갑니다. 6장에서 이유를 볼 수 있어요.</p>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  creature_math_06_ant · 글 · 안상선 ((주)M-Robo 대표) · 엔진 <a href="js/ant-core.js">ant-core.js</a> · 그리기 Three.js (MIT) · <a href="index.html">처음으로</a>
+</footer>
+
+<script type="module">
+import { Colony, DEFAULTS } from './js/ant-core.js';
+import { createView } from './js/ant-render.js';
+
+const Q = new URLSearchParams(location.search);
+const capture = Q.has('capture');
+const keys = ['wander', 'speed', 'evap', 'deposit', 'sensorAngle', 'sensorDist', 'alpha', 'k', 'glow'];
+const fmt = { wander: 2, speed: 1, evap: 2, deposit: 2, sensorAngle: 0, sensorDist: 2, alpha: 1, k: 2, glow: 2 };
+const preset = {};                                   // 주소로 값 미리 정하기: playground.html?evap=0&alpha=4
+for (const k of keys) if (Q.has(k) && isFinite(+Q.get(k))) preset[k] = +Q.get(k);
+if (Q.has('n')) preset.ants = Math.max(1, Math.min(400, +Q.get('n') || 120));
+// 두 갈래 다리: 가운데 바위벽에 틈이 둘 — 가까운 틈(세로 2~4.5)은 짧은 길, 먼 틈(-12~-9.5)은 긴 길 (약 17 대 27)
+const BRIDGE_ROCKS = [{ x: 0, z: -3.75, w: 1.5, h: 11.5 }, { x: 0, z: 8.25, w: 1.5, h: 7.5 }];
+const newColony = (p, bridge) => bridge
+  ? new Colony(p, { nestX: -9, nestZ: 0, foods: [{ x: 9, z: 0, amount: 3000 }], rocks: BRIDGE_ROCKS })
+  : new Colony(p, { foods: [{ x: 13, z: 7, amount: 1500 }, { x: 11, z: -8, amount: 1500 }] });
+let col = newColony({ ...DEFAULTS, ...preset }, Q.has('bridge'));
+const view = createView(document.getElementById('stage'), col, { capture, pixelRatio: capture ? 1 : undefined });
+// 그리기 쪽은 만들 때의 col을 붙잡고 있으므로, 새 무리로 바꿀 땐 같은 객체의 속을 바꿔 끼운다
+function swap(next) { Object.keys(col).forEach(k => delete col[k]); Object.assign(col, next); for (const a of col.ants) a.c = col; }
+addEventListener('resize', view.resize);
+const hist = [];
+
+function syncUI() { for (const k of keys) { document.getElementById(k).value = col.p[k]; document.getElementById('v-' + k).textContent = (+col.p[k]).toFixed(fmt[k]); } }
+for (const k of keys) document.getElementById(k).addEventListener('input', e => { col.p[k] = +e.target.value; document.getElementById('v-' + k).textContent = (+col.p[k]).toFixed(fmt[k]); });
+syncUI();
+function setCount(n) { col.setCount(n); document.querySelectorAll('#countBtns button').forEach(x => x.classList.toggle('on', +x.dataset.n === n)); }
+document.querySelectorAll('#countBtns button').forEach(b => b.addEventListener('click', () => setCount(+b.dataset.n)));
+setCount(col.p.ants);
+let paused = false, following = false;
+document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? '다시 움직이기' : '일시정지'; e.target.classList.toggle('on', paused); };
+document.getElementById('zoom').onclick = e => {
+  following = !following; e.target.classList.toggle('on', following);
+  if (following) { const a = col.ants.find(x => x.carry) || col.ants[0]; view.follow(a); view.lookAt(a.x, a.z, 7, 0.8); }
+  else { view.follow(null); view.lookAt(0, 0, 40, 0.86); }
+};
+let bridgeOn = Q.has('bridge');
+document.getElementById('bridge').onclick = e => {
+  bridgeOn = !bridgeOn; swap(newColony({ ...col.p }, bridgeOn)); hist.length = 0; e.target.classList.toggle('on', bridgeOn); e.target.textContent = bridgeOn ? '두 갈래 다리 치우기' : '두 갈래 다리 놓기';
+};
+document.getElementById('move').onclick = () => {
+  for (const f of col.foods) { f.x = -8 + col.R() * 24; f.z = (col.R() - 0.5) * 20; if (Math.hypot(f.x - col.nest.x, f.z - col.nest.z) < 8) f.x += 10; while (col.blocked(f.x, f.z)) f.x += 2.5; }
+};
+document.getElementById('clear').onclick = () => col.clearTrails();
+document.getElementById('showHome').onclick = e => { view.show.home = !view.show.home; e.target.classList.toggle('on', view.show.home); };
+document.getElementById('showFood').onclick = e => { view.show.food = !view.show.food; e.target.classList.toggle('on', view.show.food); };
+document.getElementById('reset').onclick = () => { swap(newColony({ ...DEFAULTS }, false)); bridgeOn = false; document.getElementById('bridge').classList.remove('on'); document.getElementById('bridge').textContent = '두 갈래 다리 놓기'; hist.length = 0; syncUI(); setCount(120); };
+// 바닥을 누르면 먹이 놓기 (끌기와 구분: 거의 안 움직였을 때만)
+const cv = view.renderer.domElement; let down = null;
+cv.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+cv.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  const p = view.pick(e.clientX, e.clientY); if (!p || Math.abs(p.x) > 19 || Math.abs(p.z) > 11 || col.blocked(p.x, p.z)) return;
+  col.foods.push({ x: p.x, z: p.z, r: 1.2, amount: 600 }); if (col.foods.length > 6) col.foods.shift();
+});
+
+// 나른 먹이 그래프
+const gc = document.getElementById('graph'), g = gc.getContext('2d');
+function drawGraph() {
+  const w = gc.clientWidth, h = gc.clientHeight, dpr = devicePixelRatio || 1;
+  if (gc.width !== w * dpr) { gc.width = w * dpr; gc.height = h * dpr; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const pad = 8, top = 10, bot = h - 16, T = Math.max(60, col.time + 5), top_ = Math.max(4, ...hist.map(x => x[1])) * 1.1;
+  const Y = v => bot - v / top_ * (bot - top), X = t => pad + t / T * (w - 2 * pad);
+  g.strokeStyle = '#e3e8ee'; g.beginPath(); g.moveTo(pad, bot); g.lineTo(w - pad, bot); g.stroke();
+  g.strokeStyle = '#2f7fb8'; g.lineWidth = 2; g.beginPath(); hist.forEach(([t, v], i) => i ? g.lineTo(X(t), Y(v)) : g.moveTo(X(t), Y(v))); g.stroke(); g.lineWidth = 1;
+  g.fillStyle = '#5b6878'; g.font = '11px sans-serif';
+  g.fillText(`세로 = 1초에 나른 먹이 (위 끝 ${top_.toFixed(1)})`, pad, h - 3);
+}
+const statusEl = document.getElementById('status');
+let fps = 30, last = performance.now();
+function status() {
+  statusEl.innerHTML =
+    `<span>개미 <b>${col.ants.length}</b></span>` +
+    `<span>나르는 중 <b>${col.carrying()}</b></span>` +
+    `<span>집에 온 먹이 <b>${col.delivered}</b></span>` +
+    `<span>1초에 <b>${col.rate().toFixed(2)}</b>개</span>` +
+    `<span class="live">● ${paused ? '멈춤' : '움직이는 중'} · ${Math.round(fps)} fps</span>`;
+}
+const DT = 1 / 30; let acc = 0;
+function tick() { col.step(DT); if (!hist.length || col.time - hist[hist.length - 1][0] > 0.5) hist.push([col.time, col.rate()]); }
+function loop(now) {
+  const real = Math.min(0.1, (now - last) / 1000); last = now;
+  fps = fps * 0.95 + (1 / Math.max(real, 1e-3)) * 0.05;
+  if (!paused) { acc += real; let k = 0; while (acc >= DT && k++ < 3) { tick(); acc -= DT; } if (k >= 3) acc = 0; }
+  view.render(); drawGraph(); status();
+  requestAnimationFrame(loop);
+}
+view.lookAt(0, 0, 40, 0.86);
+if (Q.has('zoom')) { view.lookAt(-6, 0, 9, 0.75); }
+if (capture) {
+  window.ANT = { col: () => col, view, step(n = 1) { for (let i = 0; i < n; i++) tick(); }, render() { view.render(); drawGraph(); status(); } };
+  window.ANT.render();
+} else requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2장 냄새는 날아간다 — 증발과 지수 감소 · 개미 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="개미가 남긴 냄새(페로몬)는 1초마다 남은 양의 10%씩 날아갑니다. 같은 양이 아니라 같은 &#x27;비율&#x27;이 줄어듭니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="2장 냄새는 날아간다 — 증발과 지수 감소">
+<meta property="og:description" content="개미가 남긴 냄새(페로몬)는 1초마다 남은 양의 10%씩 날아갑니다. 같은 양이 아니라 같은 &#x27;비율&#x27;이 줄어듭니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_06_ant/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "냄새는 날아간다 — 증발과 지수 감소", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "개미 수학 연구실"}, "teaches": ["페로몬", "지수 감소", "반감기"], "url": "https://adminmrobo.github.io/creature_math_06_ant/ch02.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 무작위 걷기</a><a href="ch02.html" class=on>2 증발</a><a href="ch03.html">3 더듬이</a><a href="ch04.html">4 갈림길 확률</a><a href="ch05.html">5 되먹임</a><a href="ch06.html">6 균형</a><a href="ch07.html">7 최단 경로</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">개미 수학 연구실 · 2장</div>
+<h1>냄새는 날아간다 — 증발과 지수 감소</h1>
+<figure class="hero"><img src="img/preview_one.webp" alt="3D 놀이터 전체 모습. 왼쪽 개미집에서 오른쪽 먹이 두 곳까지 숫자로 된 냄새 길이 이어져 있다." width="1200" height="675"><figcaption>3D 놀이터 전체 모습. 왼쪽 개미집에서 오른쪽 먹이 두 곳까지 숫자로 된 냄새 길이 이어져 있다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 개미가 남긴 냄새(페로몬)는 1초마다 남은 양의 10%씩 날아갑니다. 같은 양이 아니라 같은 &#x27;비율&#x27;이 줄어듭니다.</li><li><b>왜 중요한가:</b> 비율로 줄기 때문에 반이 되는 시간(반감기)이 늘 같습니다. 덕분에 오래된 길은 저절로 희미해지고, 자주 다니는 길만 남습니다.</li><li><b>현장에서는:</b> 약이 몸에서 빠져나가는 속도, 방사성 물질의 반감기, 식어 가는 커피 온도가 같은 식을 따릅니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 무작위 걷기</span><i>→</i><span class="on">2 증발</span><i>→</i><span class="">3 더듬이</span><i>→</i><span class="">4 갈림길 확률</span><i>→</i><span class="">5 되먹임</span><i>→</i><span class="">6 균형</span><i>→</i><span class="">7 최단 경로</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 갓 끓인 커피 향이 방에 가득하다가 시간이 지나면 옅어지죠. 1초마다 &#x27;같은 양&#x27;이 줄까요, &#x27;같은 비율&#x27;이 줄까요?</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>처음엔 확 옅어지고 나중엔 천천히 옅어지니까… 비율 같아요!</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>맞습니다. 개미 냄새도 그렇습니다. 오늘은 &#x27;남은 양 × 0.9&#x27;를 계속 곱하는 수학입니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 개미는 걸으며 냄새를 남깁니다. 그런데 남긴 냄새가 영원히 남으면, 먹이가 다 떨어진 옛길에도 개미가 계속 몰려갑니다.</p>
+      <p><b>앞 방법의 한계</b> — 1초마다 같은 양(예: 0.1)을 빼면, 진한 길과 옅은 길이 똑같은 속도로 줄다가 어느 순간 0이 되어 통째로 사라집니다. 진하기 차이가 뜻을 잃습니다.</p>
+      <p><b>해법</b> — 1초마다 &#x27;남은 양의 ρ(로)&#x27;만큼만 날아가게 합니다. 남는 양은 τ × (1 − ρ). 진한 길은 많이, 옅은 길은 조금 줄어 차이(비율)가 그대로 유지되고, 0에는 끝없이 가까워질 뿐입니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 통장 잔액의 10%를 매달 쓰는 것과 같습니다. 잔액이 많을 땐 많이, 적을 땐 조금 쓰니 잔액이 0이 되지는 않습니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 0.9 위에 작은 t가 붙어 있어요. 이건 0.9를 t번 곱하라는 거예요?</div></div>
+      <p class="school">학교 수학으로 보면: 거듭제곱, 지수 함수, 로그</p>
+      <div class="formula">τ(t) = τ0 × (1 − ρ)^t     (ρ = 0.1 이면 τ0 × 0.9^t)<br>반감기 = log 0.5 ÷ log (1 − ρ)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>τ (타우)</b></td><td>한 칸에 남은 냄새의 양</td></tr><tr><td><b>τ0</b></td><td>처음 남긴 양</td></tr><tr><td><b>ρ (로)</b></td><td>1초에 날아가는 비율. 0.1이면 10%</td></tr><tr><td><b>(1 − ρ)^t</b></td><td>1초마다 0.9를 곱하는 일을 t번 반복. t가 0.5처럼 소수여도 됨</td></tr><tr><td><b>log</b></td><td>&#x27;몇 번 곱해야 그 수가 되나&#x27;를 거꾸로 묻는 계산</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>1초 뒤: 0.9 → <b>0.9000</b></li><li>2초 뒤: 0.9 × 0.9 = <b>0.8100</b></li><li>10초 뒤: 0.9¹⁰ = <b>0.3487</b> (같은 양 0.1씩 뺐다면 0)</li><li>반이 되는 시간: log 0.5 ÷ log 0.9 = <b>6.579초</b> — 1에서 0.5가 될 때도, 0.5에서 0.25가 될 때도 똑같이 6.579초</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 반감기가 늘 같다는 게 신기해요. 진하든 옅든 6.6초마다 반씩이니까, 진하기 순서가 바뀌지 않겠네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="시간에 따라 냄새가 0.9배씩 줄어드는 곡선과, 같은 양을 빼서 10초에 0이 되는 직선 비교, 반감기 6.6초 표시">
+<rect width="860" height="300" fill="#fff"/>
+<line x1="80" y1="240" x2="800" y2="240" stroke="#c9d3dd"/><line x1="80" y1="240" x2="80" y2="30" stroke="#c9d3dd"/>
+<path d="M80 40 C180 120 260 165 360 195 S600 232 800 238" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<line x1="80" y1="40" x2="320" y2="240" stroke="#9aa8b6" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="80" y1="140" x2="238" y2="140" stroke="#e0952f" stroke-dasharray="4 4"/><line x1="238" y1="140" x2="238" y2="240" stroke="#e0952f" stroke-dasharray="4 4"/>
+<text x="246" y="135" font-size="13" fill="#e0952f">0.5 · 반감기 6.6초</text>
+<text x="420" y="190" font-size="14" fill="#2f7fb8">비율로 줄기: 0.9^t (0이 되지 않음)</text>
+<text x="210" y="225" font-size="13" fill="#5b6878">같은 양 빼기: 10초에 0</text>
+<text x="56" y="44" font-size="12" fill="#5b6878">1</text><text x="70" y="256" font-size="12" fill="#5b6878">0</text><text x="770" y="258" font-size="12" fill="#5b6878">40초</text>
+<text x="80" y="290" font-size="14" fill="#5b6878">10초 뒤 0.3487, 30초 뒤 0.0424 — 반감기마다 반씩</text>
+</svg><figcaption>남은 양에 비례해 날아가므로 곡선은 점점 완만해지고, 반이 되는 시간은 언제 재도 같습니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>개미가 처음 2초 동안 길을 지나가며 냄새를 남깁니다. 네모 칸의 냄새가 어떻게 줄어드는지 보세요.</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>1초마다 0.1씩 빼면 됩니다. 계산이 훨씬 간단합니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>그럼 &#x27;같은 양 빼기&#x27;를 켜 봐. 10초 뒤에 어떻게 돼?</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>길이 통째로 0이 돼서 사라져요! 비율로 줄이면 0.35가 남아서 아직 희미하게 보이고요.</div></div></div>
+  <div id="anim" data-hint="날아가는 비율 ρ를 바꾸면 반감기(파란 점선)가 움직입니다. 30초가 지나면 개미가 다시 지나갑니다." data-alt="냄새는 날아간다 — 증발과 지수 감소 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?evap=0.25">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="2장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>뜨거운 커피는 처음 몇 분 동안 빨리 식고, 실온에 가까워질수록 천천히 식습니다(온도 차이가 비율로 줄어듦). 몸에 들어간 약도 비슷하게 일정한 반감기로 빠져나가서, 약을 몇 시간마다 먹을지 정할 때 이 계산을 씁니다.</p></div><div><h3>현장에서는</h3><p>방사성 탄소 연대 측정(탄소-14 반감기 약 5,730년), 약물 투여 간격, 커패시터의 방전, 인공지능에서 오래된 기억일수록 가중치를 낮추는 &#x27;지수 이동 평균&#x27;이 모두 같은 지수 감소입니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>실제 페로몬은 바람과 온도, 땅의 재질에 따라 날아가는 속도가 다르고, 옆 칸으로 번지기도(확산) 합니다. 여기서는 모든 칸이 같은 비율 ρ로만 줄어든다고 단순하게 봤습니다. 엔진은 1/30초마다 (1 − ρ)^(1/30)을 곱해 1초에 정확히 (1 − ρ)가 되게 합니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch02_evaporate.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>keep = 1 - rho</code></td><td>1초 뒤 남는 비율 0.9</td></tr><tr><td><code>tau0 * keep ** t</code></td><td>0.9를 t번 곱하기 (거듭제곱)</td></tr><tr><td><code>math.log(0.5) / math.log(keep)</code></td><td>반이 되려면 몇 초? (로그)</td></tr></table>
+    <pre class="code"><code># 2장 페로몬 증발 — 1초마다 남은 양의 10%가 날아간다: τ(t) = τ0 × 0.9^t
+# 실행: python ch02_evaporate.py  →  ch02_evaporate.png
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+rho = 0.1                     # 1초에 날아가는 비율
+keep = 1 - rho                # 1초 뒤 남는 비율 0.9
+tau0 = 1.0
+for t in (1, 2, 10, 30):
+    print(f&quot;{t:&gt;2}초 뒤 남은 양 = 0.9^{t} = {tau0 * keep ** t:.4f}&quot;)
+half = math.log(0.5) / math.log(keep)
+print(f&quot;반감기(반이 되는 시간) = log 0.5 ÷ log 0.9 = {half:.3f}초&quot;)
+print(f&quot;10%(0.1) 아래로 내려가는 시간 = log 0.1 ÷ log 0.9 = {math.log(0.1) / math.log(keep):.2f}초&quot;)
+# 한 칸씩 빼면 틀림: 1초마다 0.1씩 &#x27;빼면&#x27; 10초 뒤 0이 된다
+print(f&quot;(틀린 계산) 1초마다 0.1씩 빼면 10초 뒤 {max(0, 1 - 0.1 * 10):.1f} — 비율이 아니라 양을 빼서 완전히 사라짐&quot;)
+
+t = np.linspace(0, 40, 400)
+fig, ax = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+for r, col in ((0.05, &quot;#2e9d6a&quot;), (0.1, &quot;#2f7fb8&quot;), (0.3, &quot;#e2577f&quot;)):
+    ax[0].plot(t, (1 - r) ** t, color=col, lw=2, label=f&quot;rho = {r}  (half-life {math.log(.5) / math.log(1 - r):.1f} s)&quot;)
+ax[0].plot(t, np.maximum(0, 1 - 0.1 * t), &quot;:&quot;, color=&quot;#5b6878&quot;, label=&quot;wrong: subtract 0.1 per second&quot;)
+ax[0].axhline(0.5, color=&quot;#e0952f&quot;, ls=&quot;--&quot;, lw=1); ax[0].set_xlabel(&quot;seconds&quot;); ax[0].set_ylabel(&quot;pheromone left&quot;)
+ax[0].legend(fontsize=8); ax[0].set_title(&quot;Evaporation: tau = tau0 x (1 - rho)^t&quot;)
+ax[1].semilogy(t, 0.9 ** t, color=&quot;#2f7fb8&quot;, lw=2); ax[1].set_xlabel(&quot;seconds&quot;); ax[1].set_title(&quot;Same curve on a log scale: a straight line&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch02_evaporate.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">1초 뒤 남은 양 = 0.9^1 = 0.9000
+ 2초 뒤 남은 양 = 0.9^2 = 0.8100
+10초 뒤 남은 양 = 0.9^10 = 0.3487
+30초 뒤 남은 양 = 0.9^30 = 0.0424
+반감기(반이 되는 시간) = log 0.5 ÷ log 0.9 = 6.579초
+10%(0.1) 아래로 내려가는 시간 = log 0.1 ÷ log 0.9 = 21.85초
+(틀린 계산) 1초마다 0.1씩 빼면 10초 뒤 0.0 — 비율이 아니라 양을 빼서 완전히 사라짐</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_06_ant/blob/main/python/notebooks/ch02_evaporate.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch02_evaporate.webp" alt="냄새는 날아간다 — 증발과 지수 감소 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch02_evaporate.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;페로몬 증발&#x27;을 계산하는 코드를 써 줘.
+- 1초에 날아가는 비율 ρ = 0.1. 처음 양 1에서 t초 뒤 남은 양은 1 × (1 − ρ)^t 이다.
+- 1, 2, 10, 30초 뒤 남은 양을 소수 넷째 자리까지 출력한다.
+- 반감기 log 0.5 ÷ log 0.9 를 소수 셋째 자리까지, 0.1 아래로 내려가는 시간을 소수 둘째 자리까지 출력한다.
+- 비교용으로, 1초마다 0.1씩 &#x27;빼는&#x27; 틀린 방법으로 10초 뒤 남은 양도 출력한다.
+- 그림: ρ = 0.05, 0.1, 0.3 세 곡선과 틀린 직선을 한 칸에, 오른쪽 칸에는 같은 곡선을 로그 눈금으로. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>남은 양에서 &#x27;같은 양&#x27;을 빼는지(τ − 0.1) — 10초 뒤 0.3487이 아니라 0이 나오면 이 실수입니다.</li><li>1/30초마다 0.9를 곱하는지 — 그러면 1초에 0.9³⁰ = 0.042가 남아 너무 빨리 사라집니다. 1/30초마다는 0.9^(1/30)을 곱해야 합니다.</li><li>log의 밑을 섞어 쓰는지 — log 0.5 ÷ log 0.9는 밑이 같기만 하면(자연로그끼리, 상용로그끼리) 6.579로 같습니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 0.9 × 0.9 = 0.81입니다. 둘째 초에는 0.9의 10%인 0.09만 날아갑니다." data-wrong="같은 양 0.1을 두 번 빼면 0.8이지만, 실제로는 &#x27;남은 양의 10%&#x27;가 날아가요. 0.9에 0.9를 곱해 보세요."><b>질문 1. 1초마다 10%씩 날아가는 냄새 1이 있습니다. 2초 뒤 남은 양은?</b><div class="opts"><button class="opt" data-ok="0">0.8</button><button class="opt" data-ok="1">0.81</button><button class="opt" data-ok="0">0.9</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 반감기 두 번(1 → 0.5 → 0.25)이라 6.6 × 2 = 13.2초입니다." data-wrong="0.25는 반의 반이에요. 반감기가 몇 번 지나야 할까요?"><b>질문 2. 반감기가 6.6초인 냄새가 1에서 0.25가 되려면 몇 초쯤 걸릴까요?</b><div class="opts"><button class="opt" data-ok="0">6.6초</button><button class="opt" data-ok="1">13.2초</button><button class="opt" data-ok="0">19.8초</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 0.9965를 30번 곱하면 0.9가 됩니다. 0.9를 30번 곱하면 0.042로 너무 빨리 사라져요." data-wrong="같은 수를 30번 곱해서 0.9가 되어야 해요."><b>질문 3. 1/30초마다 증발시킬 때 곱해야 하는 수는? (1초에 0.9가 남게)</b><div class="opts"><button class="opt" data-ok="0">0.9</button><button class="opt" data-ok="1">0.9^(1/30) ≈ 0.9965</button><button class="opt" data-ok="0">0.9 ÷ 30 = 0.03</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>냄새는 날아가지만 진한 길은 오래 남습니다. 그럼 개미는 그 냄새 길을 어떻게 &#x27;따라&#x27; 걸을까요? 다음 장에서는 개미 머리의 두 더듬이를 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch01.html"><small>← 앞 장</small>1장 무작위 걷기</a><a class="next" href="ch03.html"><small>다음 장 →</small>3장 더듬이</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>페로몬</dt><dd>개미 같은 동물이 같은 종에게 신호를 보내려고 남기는 화학 물질</dd><dt>지수 감소</dt><dd>같은 시간마다 같은 비율로 줄어드는 변화. τ0 × (1 − ρ)^t</dd><dt>반감기</dt><dd>양이 반으로 줄어드는 데 걸리는 시간. 지수 감소에서는 언제 재도 같음</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/ant-core.js">ant-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

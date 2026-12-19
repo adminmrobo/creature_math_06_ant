@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 3장 · 개미 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch03.html">3장 해설로</a></div>
+<div class="meta">개미 수학 연구실 · 활동지</div>
+<h1>3장 두 더듬이로 길을 더듬다 — 삼각함수</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 개미 머리에서 왼쪽·오른쪽으로 비스듬히 뻗은 더듬이 두 끝의 냄새를 비교해, 더 진한 쪽으로 몸을 돌립니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">왼쪽 끝 = (x + s·cos(h + θ),  z + s·sin(h + θ))<br>오른쪽 끝 = (x + s·cos(h − θ),  z + s·sin(h − θ))<br>왼쪽 냄새 &gt; 오른쪽 냄새 → 왼쪽으로 돌기</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>더듬이 각도를 5도로</td><td></td><td></td></tr><tr><td>더듬이 각도를 90도로</td><td></td><td></td></tr><tr><td>&#x27;왼쪽·오른쪽 뒤바꾸기&#x27; 켜기</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>머리가 0도(오른쪽)를 향할 때 길이 1.2, 각도 35도인 왼쪽 더듬이 끝은? (cos 35° ≈ 0.819, sin 35° ≈ 0.574)</p><ol type="a"><li>(0.983, 0.688)</li><li>(0.688, 0.983)</li><li>(0.983, −0.688)</li></ol><p class="blank">내 답과 이유: </p></li><li><p>더듬이 각도를 5도로 아주 좁히면 어떻게 될까요?</p><ol type="a"><li>길을 더 잘 따라간다</li><li>두 끝 냄새 차이가 작아 굽은 길에서 놓치기 쉽다</li><li>개미가 멈춘다</li></ol><p class="blank">내 답과 이유: </p></li><li><p>머리 방향 h = 90도, θ = 35도일 때 왼쪽 더듬이의 각도는?</p><ol type="a"><li>55도</li><li>125도</li><li>90도</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>(0.983, 0.688) — 맞아요. 가로 1.2 × 0.819 = 0.983, 세로 1.2 × 0.574 = 0.688입니다. 왼쪽은 각도가 +35°라 세로가 양수예요.</li><li>두 끝 냄새 차이가 작아 굽은 길에서 놓치기 쉽다 — 맞아요. 두 끝이 거의 같은 자리라 차이가 작아서, 길이 굽을 때 늦게 알아챕니다.</li><li>125도 — 맞아요. 왼쪽은 h + θ = 90 + 35 = 125도입니다. 그래서 끝 좌표가 (−0.688, 0.983)이에요.</li></ol><p class="meta">숫자는 저장소의 python/ch03_antenna.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

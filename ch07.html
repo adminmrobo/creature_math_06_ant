@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7장 여러 곳을 들르는 가장 짧은 길 — 경우의 수와 개미 군집 최적화 · 개미 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="먹이 아홉 곳을 모두 들르고 집에 오는 길은 181,440가지입니다. 열아홉 곳이면 6경 가지가 넘어 컴퓨터로도 다 잴 수 없습니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7장 여러 곳을 들르는 가장 짧은 길 — 경우의 수와 개미 군집 최적화">
+<meta property="og:description" content="먹이 아홉 곳을 모두 들르고 집에 오는 길은 181,440가지입니다. 열아홉 곳이면 6경 가지가 넘어 컴퓨터로도 다 잴 수 없습니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_06_ant/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "여러 곳을 들르는 가장 짧은 길 — 경우의 수와 개미 군집 최적화", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "개미 수학 연구실"}, "teaches": ["외판원 문제", "팩토리얼", "개미 군집 최적화"], "url": "https://adminmrobo.github.io/creature_math_06_ant/ch07.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 무작위 걷기</a><a href="ch02.html">2 증발</a><a href="ch03.html">3 더듬이</a><a href="ch04.html">4 갈림길 확률</a><a href="ch05.html">5 되먹임</a><a href="ch06.html">6 균형</a><a href="ch07.html" class=on>7 최단 경로</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">개미 수학 연구실 · 7장</div>
+<h1>여러 곳을 들르는 가장 짧은 길 — 경우의 수와 개미 군집 최적화</h1>
+<figure class="hero"><img src="img/preview_bridge.webp" alt="두 갈래 다리: 바위벽의 가까운 틈(짧은 길)과 먼 틈(긴 길). 개미 대부분이 짧은 틈으로 다닌다." width="1200" height="675"><figcaption>두 갈래 다리: 바위벽의 가까운 틈(짧은 길)과 먼 틈(긴 길). 개미 대부분이 짧은 틈으로 다닌다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 먹이 아홉 곳을 모두 들르고 집에 오는 길은 181,440가지입니다. 열아홉 곳이면 6경 가지가 넘어 컴퓨터로도 다 잴 수 없습니다.</li><li><b>왜 중요한가:</b> 개미 무리는 다 재 보지 않습니다. 4장의 확률 선택, 2장의 증발, 5장의 &#x27;짧을수록 많이 쌓기&#x27;만으로, 걸어 본 몇백 번 안에 가장 짧은 길을 찾아냅니다.</li><li><b>현장에서는:</b> 택배 배송 경로, 전기 회로 배선, 공장 로봇의 작업 순서, 통신망 경로 찾기에 이 &#x27;개미 군집 최적화&#x27;를 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 무작위 걷기</span><i>→</i><span class="">2 증발</span><i>→</i><span class="">3 더듬이</span><i>→</i><span class="">4 갈림길 확률</span><i>→</i><span class="">5 되먹임</span><i>→</i><span class="">6 균형</span><i>→</i><span class="on">7 최단 경로</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 택배 기사님이 아홉 집을 모두 들르고 돌아온다면 순서를 몇 가지나 생각해 볼 수 있을까요?</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>첫 집 아홉 가지, 다음 여덟 가지… 다 곱하면 엄청 많겠는데요?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>9 × 8 × … × 1을 2로 나눈 181,440가지입니다. 개미는 그걸 다 걸어 보지 않고도 답을 찾습니다. 오늘은 그 비결을 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 먹이 여러 곳을 한 바퀴로 모두 들르고 집에 돌아오는 가장 짧은 순서를 찾고 싶습니다(외판원 문제).</p>
+      <p><b>앞 방법의 한계</b> — 모든 순서를 다 재 보면 확실하지만, 곳이 하나 늘 때마다 가짓수가 그 수만큼 곱해집니다. 10곳은 18만 가지로 금방이지만, 20곳은 6경 가지라 1초에 10억 개를 재도 2년 가까이 걸립니다.</p>
+      <p><b>해법</b> — 개미 10마리를 내보냅니다. 각 개미는 아직 안 간 곳 가운데 &#x27;냄새 × 가까움&#x27; 점수에 비례하는 확률로 다음 곳을 고릅니다(4장). 한 바퀴가 끝나면 증발시키고(2장), 각 개미가 지나간 길에 1 ÷ (한 바퀴 길이)만큼 냄새를 더합니다(5장). 이것을 되풀이합니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 반 친구 열 명에게 각자 그럴듯한 순서로 돌아보게 하고, 짧게 돈 친구의 길에 스티커를 더 많이 붙이는 일을 몇 번 되풀이하면, 스티커가 몰린 길이 답에 가까워집니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 느낌표가 숫자 뒤에 붙어 있어요. 놀라라는 뜻은 아니죠?</div></div>
+      <p class="school">학교 수학으로 보면: 경우의 수, 순열, 팩토리얼(!)</p>
+      <div class="formula">한 바퀴 가짓수 = (n − 1)! ÷ 2     (n = 집 포함 들를 곳 수)<br>다음 곳 j를 고를 확률 ∝ τ(i, j)^α × (1 ÷ 거리(i, j))^β<br>한 바퀴 뒤: τ ← (1 − ρ) τ,  지나간 길에 + 1 ÷ (한 바퀴 길이)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>n!</b></td><td>n × (n − 1) × … × 1. 5! = 120</td></tr><tr><td><b>(n − 1)! ÷ 2</b></td><td>집을 출발점으로 고정해 (n − 1)!, 거꾸로 돌아도 같은 길이라 ÷ 2</td></tr><tr><td><b>τ(i, j)</b></td><td>곳 i와 j를 잇는 길의 냄새</td></tr><tr><td><b>β (베타)</b></td><td>가까운 곳을 얼마나 좋아할지. 0이면 거리를 안 보고 냄새로만</td></tr><tr><td><b>1 ÷ 한 바퀴 길이</b></td><td>짧게 돈 개미일수록 냄새를 많이 남김 (5장)</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>4곳: 3! ÷ 2 = <b>3</b>가지, 5곳: 4! ÷ 2 = <b>12</b>가지, 8곳: <b>2,520</b>가지</li><li>10곳(집 + 먹이 9): 9! ÷ 2 = <b>181,440</b>가지 — 다 재 보면 가장 짧은 길 <b>50.68</b></li><li>20곳: 19! ÷ 2 = <b>60,822,550,204,416,000</b>가지 (약 6경)</li><li>개미 10마리 × <b>17</b>회 = <b>170</b>번 걸어 보고 50.68을 찾음 (첫 회의 가장 좋은 길은 68.13)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 18만 가지를 다 재는 대신 170번만 걸어 봤는데 같은 답이 나왔네요. 냄새가 &#x27;좋았던 기억&#x27;을 모아 주는 거군요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="왼쪽은 곳 수가 늘 때 가짓수 3, 12, 2520, 181440이 폭발적으로 커지는 막대, 오른쪽은 집과 먹이 아홉 곳을 잇는 한 바퀴와 냄새가 굵게 쌓인 길">
+<rect width="860" height="300" fill="#fff"/>
+<g font-size="13" fill="#5b6878">
+<rect x="70" y="236" width="50" height="4" fill="#2f7fb8"/><text x="72" y="258">4곳</text><text x="80" y="228" fill="#2f7fb8">3</text>
+<rect x="140" y="230" width="50" height="10" fill="#2f7fb8"/><text x="142" y="258">5곳</text><text x="150" y="222" fill="#2f7fb8">12</text>
+<rect x="210" y="180" width="50" height="60" fill="#2f7fb8"/><text x="212" y="258">8곳</text><text x="206" y="172" fill="#2f7fb8">2,520</text>
+<rect x="280" y="40" width="50" height="200" fill="#e2577f"/><text x="280" y="258">10곳</text><text x="268" y="32" fill="#e2577f">181,440</text>
+<text x="60" y="290">곳이 하나 늘 때마다 가짓수가 그만큼 곱해짐 (막대는 로그 눈금)</text></g>
+<g transform="translate(480,30)">
+<path d="M20 200 L80 60 L160 20 L220 100 L280 20 L300 180 L220 240 L140 280 L40 290 Z" fill="none" stroke="#f3c6d3" stroke-width="12" stroke-linejoin="round"/>
+<path d="M20 200 L80 60 L160 20 L220 100 L280 20 L300 180 L220 240 L140 280 L40 290 Z" fill="none" stroke="#1b2430" stroke-width="1.5" stroke-dasharray="5 4"/>
+<g fill="#2e9d6a"><circle cx="80" cy="60" r="7"/><circle cx="160" cy="20" r="7"/><circle cx="220" cy="100" r="7"/><circle cx="280" cy="20" r="7"/><circle cx="300" cy="180" r="7"/><circle cx="220" cy="240" r="7"/><circle cx="140" cy="280" r="7"/><circle cx="40" cy="290" r="7"/><circle cx="160" cy="150" r="7"/></g>
+<rect x="8" y="188" width="24" height="24" rx="5" fill="#8a6fd1"/><text x="11" y="205" font-size="12" fill="#fff">집</text>
+<text x="60" y="-6" font-size="13" fill="#5b6878">냄새가 몰린 길 = 개미가 찾은 짧은 한 바퀴</text>
+</g>
+</svg><figcaption>모든 순서를 다 재는 대신, 개미 무리가 확률·증발·되먹임으로 짧은 한 바퀴에 냄새를 모읍니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>개미 10마리가 한 회에 한 바퀴씩 돕니다. 몇 회 만에 참 답 50.68에 닿을까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>거리만 보고 늘 가장 가까운 곳으로 가면 그게 가장 짧은 길입니다. 냄새는 필요 없습니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>β를 크게 올려서 &#x27;가까운 곳만&#x27; 고르게 해 봐. 그리고 ρ를 0으로도.</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>가까운 곳만 가면 끝에 멀리 돌아오느라 길어져요. 증발이 0이면 처음 길에 갇히고요. 셋이 다 있어야 해요!</div></div></div>
+  <div id="anim" data-hint="β(가까운 곳 좋아하기)와 ρ(증발)를 바꿔 보세요. 굵은 분홍 선이 냄새, 흰 점선이 지금까지 가장 짧은 한 바퀴입니다." data-alt="여러 곳을 들르는 가장 짧은 길 — 경우의 수와 개미 군집 최적화 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=300">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="7장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>택배 기사님의 배송 순서, 여행 계획에서 관광지 여러 곳을 도는 순서, 마트에서 장보기 목록을 도는 순서가 모두 같은 문제입니다. 지도 앱이 &#x27;여러 곳 경유&#x27; 경로를 짤 때도 이런 근사 방법을 씁니다.</p></div><div><h3>현장에서는</h3><p>개미 군집 최적화(ACO)는 도리고가 1992년 박사 논문에서 제안했습니다. 물류 배송 경로, 반도체 회로 배선, 공장 작업 순서, 통신망 경로(AntNet), 단백질 접힘 예측에 쓰였습니다. 같은 &#x27;무리 지능&#x27; 가족으로 입자 떼 최적화(PSO)도 있습니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>개미 군집 최적화는 가장 짧은 길을 &#x27;보장&#x27;하지 않습니다. 이번에는 170번 만에 참 답을 찾았지만, 씨앗(우연)이나 β, ρ에 따라 조금 긴 길에서 멈추기도 합니다. 그래서 실제로는 참 답을 모를 때 &#x27;충분히 좋은 답을 빨리&#x27; 얻는 데 씁니다. 참 답은 이 10곳처럼 작은 문제에서만 다 재 보고 확인할 수 있습니다.</p><p class="kicker" style="margin:6px 0 0">처음 제안: Dorigo, M. (1992) Optimization, Learning and Natural Algorithms, 박사 논문, Politecnico di Milano · Dorigo, M., Maniezzo, V. & Colorni, A. (1996) Ant System, IEEE Trans. SMC-B 26(1)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch07_shortest.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>math.factorial(n - 1) // 2</code></td><td>한 바퀴 가짓수 (n − 1)! ÷ 2</td></tr><tr><td><code>tau[i, j] ** alpha * eta[i, j] ** beta</code></td><td>다음 곳 점수: 냄새 × 가까움</td></tr><tr><td><code>tau *= 1 - rho;  tau[a, b] += 1 / L</code></td><td>증발한 뒤, 짧게 돈 개미일수록 많이 더하기</td></tr></table>
+    <pre class="code"><code># 7장 최단 경로 — 먹이 자리 n곳을 모두 들르고 집으로 오는 길의 가짓수는 (n−1)! ÷ 2. 개미 무리는 전부 재 보지 않고 짧은 길을 찾는다.
+# 실행: python ch07_shortest.py  →  ch07_shortest.png
+import itertools, math
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+for n in (4, 5, 8, 10, 20):
+    print(f&quot;{n:&gt;2}곳: 길의 가짓수 (n−1)! ÷ 2 = {math.factorial(n - 1) // 2:,}&quot;)
+
+P = np.array([[0, 0], [3, 7], [7, 9], [10, 5], [12, 9], [13, 1], [9, -2], [5, -4], [1, -6], [6, 3]], float)   # 0번 = 개미집, 먹이 9곳
+n = len(P); D = np.hypot(*(P[:, None, :] - P[None, :, :]).transpose(2, 0, 1))
+length = lambda r: sum(D[r[i], r[(i + 1) % n]] for i in range(n))
+best = min(((0,) + p for p in itertools.permutations(range(1, n)) if p[0] &lt; p[-1]), key=length)
+print(f&quot;10곳 전부 재기({math.factorial(n - 1) // 2:,}가지): 가장 짧은 길 {length(best):.2f}&quot;)
+
+rng = np.random.default_rng(1)
+tau = np.ones((n, n)); alpha, beta, rho, ants = 1.0, 2.0, 0.1, 10
+eta = 1 / (D + np.eye(n))                       # 가까울수록 끌림 (1 ÷ 거리)
+found, hist, gbest = None, [], (None, 1e9)
+for it in range(1, 51):
+    tours = []
+    for _ in range(ants):
+        r = [0]
+        while len(r) &lt; n:
+            i = r[-1]; cand = [j for j in range(n) if j not in r]
+            w = np.array([tau[i, j] ** alpha * eta[i, j] ** beta for j in cand])
+            r.append(cand[rng.choice(len(cand), p=w / w.sum())])      # 4장의 확률 선택
+        tours.append((r, length(r)))
+    tau *= 1 - rho                                                    # 2장 증발
+    for r, L in tours:
+        for i in range(n):
+            a, b = r[i], r[(i + 1) % n]; tau[a, b] += 1 / L; tau[b, a] += 1 / L   # 5장: 짧을수록 많이
+    rb = min(tours, key=lambda x: x[1])
+    if rb[1] &lt; gbest[1]: gbest = rb
+    hist.append(gbest[1])
+    if found is None and abs(gbest[1] - length(best)) &lt; 1e-9: found = it
+print(f&quot;개미 10마리 × {found}회 = {10 * found}번 걸어 보고 같은 길이 {gbest[1]:.2f}를 찾음 (전부 재기 {math.factorial(n - 1) // 2:,}가지)&quot;)
+print(f&quot;처음 1회의 가장 좋은 길 {hist[0]:.2f} → 50회 뒤 {hist[-1]:.2f}&quot;)
+
+fig, ax = plt.subplots(1, 2, figsize=(10, 4.2), dpi=110)
+m = tau.max()
+for i in range(n):
+    for j in range(i + 1, n):
+        ax[0].plot(P[[i, j], 0], P[[i, j], 1], color=&quot;#e2577f&quot;, lw=6 * tau[i, j] / m, alpha=.5)
+r = list(gbest[0]) + [0]; ax[0].plot(P[r, 0], P[r, 1], color=&quot;#2f7fb8&quot;, lw=1.5, ls=&quot;--&quot;)
+ax[0].plot(P[1:, 0], P[1:, 1], &quot;o&quot;, color=&quot;#e0952f&quot;, ms=9); ax[0].plot(*P[0], &quot;s&quot;, color=&quot;#1b2430&quot;, ms=11)
+ax[0].set_aspect(&quot;equal&quot;); ax[0].set_title(&quot;Pheromone on edges after 50 rounds (nest = square)&quot;)
+ax[1].plot(range(1, 51), hist, color=&quot;#2f7fb8&quot;, lw=2, label=&quot;best tour so far&quot;); ax[1].axhline(length(best), color=&quot;#e0952f&quot;, ls=&quot;--&quot;, label=&quot;true shortest (brute force)&quot;)
+ax[1].set_xlabel(&quot;round (10 ants each)&quot;); ax[1].set_ylabel(&quot;tour length&quot;); ax[1].legend(); ax[1].set_title(&quot;Ant colony search vs checking every tour&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_shortest.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">4곳: 길의 가짓수 (n−1)! ÷ 2 = 3
+ 5곳: 길의 가짓수 (n−1)! ÷ 2 = 12
+ 8곳: 길의 가짓수 (n−1)! ÷ 2 = 2,520
+10곳: 길의 가짓수 (n−1)! ÷ 2 = 181,440
+20곳: 길의 가짓수 (n−1)! ÷ 2 = 60,822,550,204,416,000
+10곳 전부 재기(181,440가지): 가장 짧은 길 50.68
+개미 10마리 × 17회 = 170번 걸어 보고 같은 길이 50.68를 찾음 (전부 재기 181,440가지)
+처음 1회의 가장 좋은 길 68.13 → 50회 뒤 50.68</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_06_ant/blob/main/python/notebooks/ch07_shortest.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch07_shortest.webp" alt="여러 곳을 들르는 가장 짧은 길 — 경우의 수와 개미 군집 최적화 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch07_shortest.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;개미 군집 최적화로 여러 곳을 도는 가장 짧은 길&#x27;을 찾는 코드를 써 줘.
+- 4, 5, 8, 10, 20곳일 때 한 바퀴 가짓수 (n − 1)! ÷ 2를 출력한다.
+- 곳 10개 (0, 0), (3, 7), (7, 9), (10, 5), (12, 9), (13, 1), (9, −2), (5, −4), (1, −6), (6, 3). 0번이 집이다.
+- 집에서 출발하는 모든 순서를 재서 가장 짧은 한 바퀴 길이를 소수 둘째 자리까지 출력한다.
+- 개미 군집 최적화: 처음 냄새 τ는 모두 1, α = 1, β = 2, ρ = 0.1, 회마다 개미 10마리.
+  개미는 집에서 출발해 아직 안 간 곳 j를 τ(i,j)^α × (1 ÷ 거리)^β에 비례하는 확률로 고른다.
+  한 회가 끝나면 τ에 (1 − ρ)를 곱하고, 개미마다 지나간 길(양방향)에 1 ÷ (한 바퀴 길이)를 더한다.
+- 난수 씨앗 1로 50회 돌리고, 참 답을 처음 찾은 회차와 그때까지 걸어 본 수, 첫 회와 50회 뒤의 가장 좋은 길이를 출력한다.
+- 그림: 냄새를 굵기로 그린 길과 가장 좋은 한 바퀴, 오른쪽에 회차별 가장 좋은 길이와 참 답. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>한 바퀴에 집으로 돌아오는 마지막 길을 빼먹는지 — 길이가 50.68보다 짧게 나오면 마지막 곳 → 집 거리가 빠진 것입니다.</li><li>가짓수를 (n − 1)! ÷ 2가 아니라 n!로 세는지 — 10곳에서 181,440이 아니라 3,628,800이 나옵니다. 출발점과 방향이 같은 길을 겹쳐 센 것입니다.</li><li>냄새를 &#x27;가장 좋은 개미&#x27;에게만 주는지, 모든 개미에게 1 ÷ 길이씩 주는지 — 둘 다 쓰이는 방법이지만 결과 회차가 달라집니다. 프롬프트대로(모든 개미) 했는지 확인하세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 집을 고정하면 나머지 4곳의 순서 4! = 24가지, 거꾸로 돌아도 같은 길이라 ÷ 2 = 12가지입니다." data-wrong="집은 출발점으로 고정하고 나머지 4곳의 순서를 세어 보세요(4!). 같은 길을 거꾸로 도는 것은 한 가지로 칩니다."><b>질문 1. 집을 포함해 5곳을 모두 들르고 집에 돌아오는 서로 다른 한 바퀴는 몇 가지일까요?</b><div class="opts"><button class="opt" data-ok="0">120</button><button class="opt" data-ok="0">24</button><button class="opt" data-ok="1">12</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 9! ÷ 2에서 10! ÷ 2가 되니 10배(181,440 → 1,814,400)입니다." data-wrong="(n − 1)!에서 n이 하나 늘면 새로 곱해지는 수를 생각해 보세요."><b>질문 2. 곳이 10곳에서 11곳으로 하나 늘면 한 바퀴 가짓수는 몇 배가 될까요?</b><div class="opts"><button class="opt" data-ok="0">1.1배</button><button class="opt" data-ok="0">2배</button><button class="opt" data-ok="1">10배</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (1 ÷ 거리)⁰ = 1이라 거리가 사라지고 냄새 τ만 남습니다." data-wrong="무엇이든 0제곱은 1이에요."><b>질문 3. β = 0으로 두면 개미는 다음 곳을 무엇으로 고를까요?</b><div class="opts"><button class="opt" data-ok="0">가장 가까운 곳</button><button class="opt" data-ok="1">냄새만으로 (거리는 안 봄)</button><button class="opt" data-ok="0">늘 0번 집</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>일곱 장의 수학으로 개미 무리가 완성되었습니다. 마지막 장 연습장에서는 이 일곱 가지를 섞어 물류 센터, 로봇 탐사대, 놀이공원 동선을 운영해 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch06.html"><small>← 앞 장</small>6장 균형</a><a class="next" href="practice/"><small>마지막 장 →</small>실전 연습장</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>외판원 문제</dt><dd>여러 곳을 한 번씩 모두 들르고 돌아오는 가장 짧은 순서를 찾는 문제</dd><dt>팩토리얼</dt><dd>n! = n × (n − 1) × … × 1. 순서를 세는 수</dd><dt>개미 군집 최적화</dt><dd>확률 선택·증발·짧은 길에 더 쌓기를 되풀이해 좋은 경로를 찾는 방법 (ACO)</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/ant-core.js">ant-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+{
+ "series": "개미 수학 연구실 (creature_math_06_ant)",
+ "author": "안상선",
+ "url": "https://adminmrobo.github.io/creature_math_06_ant/",
+ "language": "ko",
+ "nodes": [
+  {
+   "id": "ch01",
+   "type": "Chapter",
+   "label": "1장 길을 모르면 아무 데로나 — 무작위 걷기",
+   "url": "https://adminmrobo.github.io/creature_math_06_ant/ch01.html"
+  },
+  {
+   "id": "무작위 걷기",
+   "type": "Concept",
+   "label": "무작위 걷기",
+   "definition": "걸음마다 방향을 무작위로 골라 걷는 움직임. n걸음 뒤 거리 ≈ √n"
+  },
+  {
+   "id": "제곱 평균 거리",
+   "type": "Concept",
+   "label": "제곱 평균 거리",
+   "definition": "거리를 제곱해 평균 낸 뒤 제곱근을 씌운 값. 무작위 걷기에서 √n과 같음"
+  },
+  {
+   "id": "확산",
+   "type": "Concept",
+   "label": "확산",
+   "definition": "많은 알갱이가 무작위 걷기로 퍼지는 현상. 퍼진 넓이가 시간에 비례"
+  },
+  {
+   "id": "ch02",
+   "type": "Chapter",
+   "label": "2장 냄새는 날아간다 — 증발과 지수 감소",
+   "url": "https://adminmrobo.github.io/creature_math_06_ant/ch02.html"
+  },
+  {
+   "id": "페로몬",
+   "type": "Concept",
+   "label": "페로몬",
+   "definition": "개미 같은 동물이 같은 종에게 신호를 보내려고 남기는 화학 물질"
+  },
+  {
+   "id": "지수 감소",
+   "type": "Concept",
+   "label": "지수 감소",
+   "definition": "같은 시간마다 같은 비율로 줄어드는 변화. τ0 × (1 − ρ)^t"
+  },
+  {
+   "id": "반감기",
+   "type": "Concept",
+   "label": "반감기",
+   "definition": "양이 반으로 줄어드는 데 걸리는 시간. 지수 감소에서는 언제 재도 같음"
+  },
+  {
+   "id": "ch03",
+   "type": "Chapter",
+   "label": "3장 두 더듬이로 길을 더듬다 — 삼각함수",
+   "url": "https://adminmrobo.github.io/creature_math_06_ant/ch03.html"
+  },
+  {
+   "id": "삼각비",
+   "type": "Concept",
+   "label": "삼각비",
+   "definition": "각도에서 가로(cos)와 세로(sin) 길이의 비를 정하는 값"
+  },
+  {
+   "id": "센서 비교 조향",
+   "type": "Concept",
+   "label": "센서 비교 조향",
+   "definition": "좌우 센서 두 개의 값을 비교해 큰 쪽(또는 작은 쪽)으로 도는 방법"
+  },
+  {
+   "id": "더듬이",
+   "type": "Concept",
+   "label": "더듬이",
+   "definition": "곤충 머리의 감각 기관. 냄새·촉감·맛을 느낌"
+  },
+  {
+   "id": "ch04",
+   "type": "Chapter",
+   "label": "4장 갈림길에서 어느 쪽으로 — 확률과 비율",
+   "url": "https://adminmrobo.github.io/creature_math_06_ant/ch04.html"
+  },
+  {
+   "id": "확률 선택",
+   "type": "Concept",
+   "label": "확률 선택",
+   "definition": "점수에 비례하는 확률로 여러 갈래 중 하나를 고르는 방법 (룰렛 선택)"
+  },
+  {
+   "id": "탐색과 활용",
+   "type": "Concept",
+   "label": "탐색과 활용",
+   "definition": "아는 좋은 길을 쓰는 것(활용)과 모르는 길을 시험하는 것(탐색) 사이의 균형"
+  },
+  {
+   "id": "소프트맥스",
+   "type": "Concept",
+   "label": "소프트맥스",
+   "definition": "점수들을 다 더해 1이 되는 확률로 바꾸는 계산. 인공지능에서 자주 씀"
+  },
+  {
+   "id": "ch05",
+   "type": "Chapter",
+   "label": "5장 짧은 길이 이기는 이유 — 되먹임",
+   "url": "https://adminmrobo.github.io/creature_math_06_ant/ch05.html"
+  },
+  {
+   "id": "양의 되먹임",
+   "type": "Concept",
+   "label": "양의 되먹임",
+   "definition": "결과가 원인을 더 키워, 앞선 쪽이 점점 더 앞서는 고리"
+  },
+  {
+   "id": "두 다리 실험",
+   "type": "Concept",
+   "label": "두 다리 실험",
+   "definition": "집과 먹이 사이에 길이가 다른 다리 둘을 놓고 개미가 어느 쪽으로 모이는지 본 실험"
+  },
+  {
+   "id": "점화식",
+   "type": "Concept",
+   "label": "점화식",
+   "definition": "앞의 값으로 다음 값을 만드는 식. τ(n+1) = 0.9·τ(n) + 쌓인 양"
+  },
+  {
+   "id": "ch06",
+   "type": "Chapter",
+   "label": "6장 쌓임과 날아감의 균형 — 등비급수",
+   "url": "https://adminmrobo.github.io/creature_math_06_ant/ch06.html"
+  },
+  {
+   "id": "등비급수",
+   "type": "Concept",
+   "label": "등비급수",
+   "definition": "같은 비율로 줄어드는 수를 끝없이 더한 합. a ÷ (1 − r) (|r| < 1)"
+  },
+  {
+   "id": "평형",
+   "type": "Concept",
+   "label": "평형",
+   "definition": "들어오는 양과 나가는 양이 같아 더 변하지 않는 상태"
+  },
+  {
+   "id": "망각",
+   "type": "Concept",
+   "label": "망각",
+   "definition": "오래된 정보를 줄여 새 정보가 이길 수 있게 하는 장치. 여기서는 증발"
+  },
+  {
+   "id": "ch07",
+   "type": "Chapter",
+   "label": "7장 여러 곳을 들르는 가장 짧은 길 — 경우의 수와 개미 군집 최적화",
+   "url": "https://adminmrobo.github.io/creature_math_06_ant/ch07.html"
+  },
+  {
+   "id": "외판원 문제",
+   "type": "Concept",
+   "label": "외판원 문제",
+   "definition": "여러 곳을 한 번씩 모두 들르고 돌아오는 가장 짧은 순서를 찾는 문제"
+  },
+  {
+   "id": "팩토리얼",
+   "type": "Concept",
+   "label": "팩토리얼",
+   "definition": "n! = n × (n − 1) × … × 1. 순서를 세는 수"
+  },
+  {
+   "id": "개미 군집 최적화",
+   "type": "Concept",
+   "label": "개미 군집 최적화",
+   "definition": "확률 선택·증발·짧은 길에 더 쌓기를 되풀이해 좋은 경로를 찾는 방법 (ACO)"
+  }
+ ],
+ "edges": [
+  {
+   "from": "ch01",
+   "to": "무작위 걷기",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "제곱 평균 거리",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "확산",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "페로몬",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "지수 감소",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "반감기",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch01",
+   "to": "ch02",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch03",
+   "to": "삼각비",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "센서 비교 조향",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "더듬이",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch02",
+   "to": "ch03",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch04",
+   "to": "확률 선택",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "탐색과 활용",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "소프트맥스",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch03",
+   "to": "ch04",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch05",
+   "to": "양의 되먹임",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "두 다리 실험",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "점화식",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch04",
+   "to": "ch05",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch06",
+   "to": "등비급수",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "평형",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "망각",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch05",
+   "to": "ch06",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "ch07",
+   "to": "외판원 문제",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch07",
+   "to": "팩토리얼",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch07",
+   "to": "개미 군집 최적화",
+   "rel": "teaches"
+  },
+  {
+   "from": "ch06",
+   "to": "ch07",
+   "rel": "leadsTo"
+  },
+  {
+   "from": "무작위 걷기",
+   "to": "확률 선택",
+   "rel": "explorationOf"
+  },
+  {
+   "from": "지수 감소",
+   "to": "등비급수",
+   "rel": "termsOf"
+  },
+  {
+   "from": "센서 비교 조향",
+   "to": "확률 선택",
+   "rel": "feeds"
+  },
+  {
+   "from": "확률 선택",
+   "to": "양의 되먹임",
+   "rel": "amplifiedBy"
+  },
+  {
+   "from": "등비급수",
+   "to": "평형",
+   "rel": "defines"
+  },
+  {
+   "from": "양의 되먹임",
+   "to": "개미 군집 최적화",
+   "rel": "partOf"
+  },
+  {
+   "from": "지수 감소",
+   "to": "개미 군집 최적화",
+   "rel": "partOf"
+  },
+  {
+   "from": "확률 선택",
+   "to": "개미 군집 최적화",
+   "rel": "partOf"
+  }
+ ],
+ "bibliography": [
+  {
+   "title": "The self-organizing exploratory pattern of the Argentine ant",
+   "note": "Deneubourg, J.-L., Aron, S., Goss, S. & Pasteels, J. M. (1990), Journal of Insect Behavior 3, 159–168 — 갈림길 선택 식"
+  },
+  {
+   "title": "Self-organized shortcuts in the Argentine ant",
+   "note": "Goss, S., Aron, S., Deneubourg, J.-L. & Pasteels, J. M. (1989), Naturwissenschaften 76, 579–581 — 두 다리 실험"
+  },
+  {
+   "title": "Ant System: Optimization by a colony of cooperating agents",
+   "note": "Dorigo, M., Maniezzo, V. & Colorni, A. (1996), IEEE Trans. SMC-B 26(1), 29–41 — 개미 군집 최적화"
+  },
+  {
+   "title": "The Problem of the Random Walk",
+   "note": "Pearson, K. (1905), Nature 72, 294 — 무작위 걷기"
+  },
+  {
+   "title": "Vehicles: Experiments in Synthetic Psychology",
+   "note": "Braitenberg, V. (1984), MIT Press — 센서 두 개 조향"
+  },
+  {
+   "title": "Three.js UnrealBloomPass",
+   "note": "빛 번짐 구현, MIT License"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 6장 · 개미 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch06.html">6장 해설로</a></div>
+<div class="meta">개미 수학 연구실 · 활동지</div>
+<h1>6장 쌓임과 날아감의 균형 — 등비급수</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 매초 냄새를 Δ만큼 더하고 ρ 비율로 날아가면, 냄새는 끝없이 커지지 않고 Δ ÷ ρ에서 멈춥니다. 1을 더하고 10%가 날아가면 10입니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">τ(n) = Δ + Δr + Δr² + … + Δr^(n−1) = Δ(1 − rⁿ) ÷ (1 − r),   r = 1 − ρ<br>n이 끝없이 커지면 rⁿ → 0  →  τ → Δ ÷ ρ</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>ρ = 0.1, 옛 먹이 6초</td><td></td><td></td></tr><tr><td>ρ = 0 (증발 없음)</td><td></td><td></td></tr><tr><td>ρ = 0.3</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>매초 냄새 2를 더하고 20%씩 날아간다면, 오래 지나 멈추는 높이는?</p><ol type="a"><li>2.4</li><li>10</li><li>40</li></ol><p class="blank">내 답과 이유: </p></li><li><p>ρ = 0.1일 때 10초 뒤 냄새는 끝값 10의 몇 %쯤일까요? (10 × (1 − 0.9¹⁰) = 6.513)</p><ol type="a"><li>35%</li><li>65%</li><li>100%</li></ol><p class="blank">내 답과 이유: </p></li><li><p>증발이 0이면 먹이를 옮겼을 때 무슨 일이 생길까요?</p><ol type="a"><li>개미가 곧바로 새 먹이로 간다</li><li>빈 옛 자리로 계속 몰려간다</li><li>냄새가 모두 사라진다</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>10 — 맞아요. Δ ÷ ρ = 2 ÷ 0.2 = 10입니다. 그 높이에서 날아가는 양 10 × 0.2 = 2가 더하는 양과 같아요.</li><li>65% — 맞아요. 6.513 ÷ 10 = 65%입니다. 끝값에 다가갈수록 천천히 오릅니다.</li><li>빈 옛 자리로 계속 몰려간다 — 맞아요. 옛길 냄새가 줄지 않아, 30초가 지나도 새 길 확률이 0.205에 그쳤습니다(증발 0.1이면 0.982).</li></ol><p class="meta">숫자는 저장소의 python/ch06_balance.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

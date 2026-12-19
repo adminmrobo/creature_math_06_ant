@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>장별 쇼츠 · NG 모음 렌더링 · creature_math_06_ant</title>
+<!-- 주소: short.html?ch=1 ~ 7 (장별 쇼츠 15초), short.html?ng=1 (초파리의 NG 모음 30초). 브라우저에서 열면 그대로 재생됩니다. -->
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  html, body { margin:0; background:#fff; }
+  #frame { position:relative; width:720px; height:1280px; overflow:hidden; background:#fff; }
+  .clip { position:absolute; inset:0; display:none; flex-direction:column; gap:24px; padding:44px 30px 34px; box-sizing:border-box; }
+  .clip.on { display:flex; }
+  .head .k { font-size:22px; color:#5b6878; letter-spacing:.3px; }
+  .head h1 { font-size:46px; line-height:1.25; margin:8px 0 0; letter-spacing:-1px; }
+  .bubble { display:flex; gap:16px; align-items:flex-start; min-height:150px; }
+  .bubble img { width:92px; height:92px; border-radius:50%; border:3px solid #e3e8ee; object-fit:cover; flex:none; }
+  .bubble .b { background:#f6f8fb; border:1px solid #e3e8ee; border-radius:6px 22px 22px 22px; padding:16px 20px; font-size:29px; line-height:1.45; }
+  .bubble .who { display:block; font-size:19px; color:#5b6878; font-weight:700; margin-bottom:4px; }
+  .bubble.doctor .b { background:#eef5fb; border-color:#d5e5f3; } .bubble.fly .b { background:#fdf1f4; border-color:#f3d6de; }
+  .anim .panel { margin:0; }
+  .anim .ctl label { font-size:17px; } .anim .read { font-size:15px; } .anim .bar { display:none; }
+  html[lang=en] .anim .read, html[lang=en] .anim .swipe { display:none; }
+  .cap { font-size:42px; line-height:1.4; font-weight:700; color:#1b2430; min-height:120px; }
+  .cap em { font-style:normal; color:#e2577f; }
+  .foot { margin-top:auto; display:flex; justify-content:space-between; align-items:center; font-size:19px; color:#5b6878; }
+  .dots { display:flex; gap:7px; } .dots i { width:12px; height:12px; border-radius:50%; background:#e3e8ee; display:block; } .dots i.on { background:#b5651d; }
+  #intro { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:#fff; z-index:5; }
+  #intro img { width:220px; height:220px; border-radius:50%; border:4px solid #f3d6de; object-fit:cover; }
+  #intro h1 { font-size:60px; margin:28px 0 8px; } #intro p { font-size:26px; color:#5b6878; margin:0; }
+</style>
+<script type="importmap">{ "imports": { "three": "../js/vendor/three/build/three.module.js", "three/addons/": "../js/vendor/three/addons/" } }</script>
+</head>
+<body>
+<div id="frame"><div id="intro"><img src="../img/cast/fruitfly.png" alt="초파리"><h1>초파리의 NG 모음</h1><p>AI가 자주 빠뜨리는 한 줄, 그 결과는?</p></div></div>
+<script>window.__MANUAL = []; window.__LANG = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko'; if (window.__LANG === 'en') document.documentElement.lang = 'en';</script>
+<script type="module">
+const CAST = { doctor: ['박사', '../img/cast/doctor.png'], fly: ['초파리', '../img/cast/fruitfly.png'], haru: ['하루', '../img/cast/haru.png'], sia: ['시아', '../img/cast/sia.png'], moa: ['모아', '../img/cast/moa.png'], bot: ['주판봇', '../img/cast/jupanbot.png'] };
+const NAMES = ['', '무작위 걷기', '증발', '더듬이', '갈림길 확률', '되먹임', '균형', '최단 경로'];
+const TITLES = ['', '길을 모르면 아무 데로나', '냄새는 왜 사라질까', '두 더듬이로 길을 더듬다', '갈림길에서 어느 쪽으로', '짧은 길이 이기는 이유', '쌓임과 날아감의 균형', '여러 곳을 들르는 가장 짧은 길'];
+// 장별 쇼츠 대본: s = [슬라이더 번호, [[시각, 값], …]], g = [켜고 끄기 번호, [[시각, 켜짐], …]], cap = [[시각, 자막]], talk = [[시각, 화자, 대사]]
+const SHORTS = {
+  1: { s: [[0, [[0, 120], [15, 120]]], [1, [[0, 20], [8.5, 20], [9.5, 60]]]], g: [[0, [[0, false], [4.5, true], [8.5, false]]], [1, [[0, true]]]],
+       cap: [[2, 'n걸음 뒤 평균 거리 ≈ <em>√n</em>걸음'], [4.5, '가로·세로를 따로 뽑으면 → 퍼짐이 <em>네모</em>로 찌그러짐'], [9.5, '100걸음 걸어도 <em>√100 = 10</em>걸음쯤']],
+       talk: [[0, 'doctor', '길을 모르는 정찰 개미는 얼마나 멀리 갈까?'], [12, 'haru', '100걸음을 걸어도 평균 10걸음쯤! √n만큼만 멀어져요.']] },
+  2: { s: [[0, [[0, 0.1], [9, 0.1], [10.5, 0.3]]]], g: [[0, [[0, false], [4.5, true], [8.5, false]]]],
+       cap: [[2, '1초마다 <em>10%</em>씩: 0.9, 0.81, … = 0.9ⁿ'], [4.5, '같은 양을 빼면 → <em>음수</em>로 떨어짐'], [9.5, 'ρ를 키우면 반감기가 <em>짧아짐</em> (0.1이면 6.6초)']],
+       talk: [[0, 'doctor', '길에 남긴 냄새는 어떻게 사라질까?'], [12, 'moa', '1초마다 남은 양의 10%씩! 반으로 줄기까지 6.6초예요.']] },
+  3: { s: [[0, [[0, 35], [9, 35], [10.5, 80], [13, 80], [14, 35]]], [1, [[0, 1.2], [15, 1.2]]]], g: [[0, [[0, false], [4.5, true], [8.5, false]]]],
+       cap: [[2, '더듬이 끝 = (s cos θ, <em>±s sin θ</em>)'], [4.5, '왼쪽·오른쪽을 뒤바꾸면 → 길에서 <em>튕겨 나감</em>'], [10, '각도를 벌리면 옆은 넓게, <em>앞은 짧게</em>']],
+       talk: [[0, 'doctor', '눈이 거의 안 보이는 개미가 어떻게 길을 따라갈까?'], [12, 'sia', '두 더듬이 끝의 냄새를 비교해서 진한 쪽으로 돌아요!']] },
+  4: { s: [[0, [[0, 3], [15, 3]]], [1, [[0, 1], [15, 1]]], [2, [[0, 2], [9, 2], [10.5, 0], [12.5, 0], [13.5, 2]]]], g: [[0, [[0, false], [4.5, true], [8.5, false]]]],
+       cap: [[2, 'A를 고를 확률 = (k + τA)<sup>α</sup> ÷ <em>두 길의 합</em>'], [4.5, '진한 쪽만 고르면 → 다른 길을 <em>영영</em> 안 봄'], [10, 'α = 0이면 냄새 무시, <em>반반</em>']],
+       talk: [[0, 'doctor', '갈림길에서 개미는 무조건 진한 쪽으로 갈까?'], [12, 'haru', '아니요, 진한 쪽을 더 자주 고를 뿐이에요. 확률이에요!']] },
+  5: { s: [[0, [[0, 2], [15, 2]]], [1, [[0, 30], [9, 30], [10, 60]]]],
+       cap: [[2, '짧은 길은 빨리 돌아와 냄새가 <em>먼저</em> 쌓임'], [6, '쌓이면 더 고르고, 고르면 더 쌓임 = <em>되먹임</em>'], [10, '10번 돌면 짧은 길이 <em>99.7%</em>']],
+       talk: [[0, 'doctor', '두 다리 중 짧은 다리를 개미는 어떻게 알아낼까?'], [12, 'moa', '짧은 길에 냄새가 먼저 쌓이고, 되먹임으로 점점 커져요!']] },
+  6: { s: [[0, [[0, 0.1], [8.5, 0.1], [9.5, 0]]], [1, [[0, 6], [15, 6]]]],
+       cap: [[2, '쌓임 Δ, 날아감 ρ → 평소 양 = <em>Δ ÷ ρ</em>'], [5, '1 + 0.9 + 0.81 + … = <em>10</em> (등비급수)'], [9.5, 'ρ = 0이면 옛 먹이 길이 <em>지워지지 않음</em>']],
+       talk: [[0, 'doctor', '냄새가 계속 쌓이는데 왜 끝없이 진해지지 않을까?'], [12, 'sia', '쌓이는 양과 날아가는 양이 같아지는 Δ ÷ ρ에서 멈춰요!']] },
+  7: { s: [[0, [[0, 2], [15, 2]]], [1, [[0, 0.1], [15, 0.1]]], [2, [[0, 2], [3, 6], [15, 6]]]], g: [[0, [[0, true]]]],
+       cap: [[2, '10곳을 들르는 길 = 9! ÷ 2 = <em>181,440</em>가지'], [6, '개미가 돌 때마다 짧은 길에 <em>냄새</em>를 더 많이'], [10, '파이썬: 170번 걷고 <em>50.68</em> (전부 비교한 답과 같음)']],
+       talk: [[0, 'doctor', '10곳을 들르는 가장 짧은 길, 전부 비교해야 할까?'], [12, 'haru', '개미 170번만 걸어도 18만 가지 중 가장 짧은 길을 찾았어요!']] },
+};
+const NG = [
+  { ch: 1, title: 'NG 1 · 가로 한 칸, 세로 한 칸 따로', g: [[0, [[0, true], [4, false]]]], talk: [[0, 'fly', '가로·세로를 따로 하나씩 뽑으면 되잖아!'], [4, 'doctor', '그러면 대각선 걸음이 길어져 퍼짐이 네모로 찌그러져요.']], cap: [[0, '퍼짐이 <em>네모</em>로, 거리도 틀림'], [4, '방향 하나를 뽑으면 → <em>둥글게</em>']] },
+  { ch: 2, title: 'NG 2 · 매초 같은 양을 빼면 되지', g: [[0, [[0, true], [4, false]]]], talk: [[0, 'fly', '냄새가 줄어드는 거잖아. 매초 같은 양을 빼면 되지!'], [4, 'doctor', '그러면 냄새가 음수가 돼요. 남은 양의 비율로 줄여야 해요.']], cap: [[0, '냄새가 <em>음수</em>로 떨어짐'], [4, '비율로 줄이면 → <em>0에 가까워질 뿐</em>']] },
+  { ch: 3, title: 'NG 3 · 왼쪽이 진하면 오른쪽으로', g: [[0, [[0, true], [4, false]]]], talk: [[0, 'fly', '왼쪽 더듬이가 진하면 오른쪽으로 돌면 되지?'], [4, 'doctor', '반대예요! 진한 쪽으로 돌아야 길 위에 머물러요.']], cap: [[0, '길에서 <em>튕겨 나감</em>'], [4, '진한 쪽으로 → 길을 <em>따라감</em>']] },
+  { ch: 4, title: 'NG 4 · 확률은 무슨, 진한 쪽만', g: [[0, [[0, true], [4, false]]]], talk: [[0, 'fly', '확률은 무슨, 진한 쪽만 고르면 제일 빠르지!'], [4, 'doctor', '처음 우연히 진해진 길에 갇혀요. 다른 길을 영영 못 봐요.']], cap: [[0, '한 길에 <em>갇힘</em>'], [4, '확률로 고르면 → <em>다른 길도</em> 가 봄']] },
+];
+
+const EN_ON = window.__LANG === 'en';
+const Q = new URLSearchParams(location.search), FPS = 30, frameEl = document.getElementById('frame');
+const isNG = Q.has('ng'), chNum = +(Q.get('ch') || 1);
+const plan = isNG ? NG.map((c, i) => ({ ...c, start: 2 + i * 7, dur: 7 })) : [{ ...SHORTS[chNum], ch: chNum, start: 0, dur: 15 }];
+const TOTAL = (isNG ? 30 : 15) * FPS;
+const clips = [];
+for (const c of plan) {
+  const el = document.createElement('div'); el.className = 'clip';
+  const dots = Array.from({ length: 7 }, (_, i) => `<i class="${i + 1 === c.ch ? 'on' : ''}"></i>`).join('');
+  el.innerHTML = `<div class="head"><div class="k">${EN_ON ? (isNG ? "Fruit Fly's Blooper Reel" : 'Ant Math Lab') + ` · Ch. ${c.ch} ${NAMES[c.ch]}` : (isNG ? '초파리의 NG 모음' : '개미 수학 연구실') + ` · ${c.ch}장 ${NAMES[c.ch]}`}</div><h1>${isNG ? c.title : TITLES[c.ch]}</h1></div>
+    <div class="bubble"><img alt=""><div class="b"><span class="who"></span><span class="t"></span></div></div>
+    <div class="anim"><div></div></div><div class="cap"></div>
+    <div class="foot"><span>adminmrobo.github.io/creature_math_06_ant</span><span class="dots">${dots}</span></div>`;
+  frameEl.appendChild(el);
+  const before = window.__MANUAL.length;
+  const mod = await import(`../js/anim/ch0${c.ch}.js`);
+  mod.mount(el.querySelector('.anim > div'));
+  clips.push({ c, el, loops: window.__MANUAL.slice(before), sliders: [...el.querySelectorAll('.anim input[type=range]')], toggles: [...el.querySelectorAll('.anim input[type=checkbox]')], lastTalk: -1, lastCap: -1 });
+}
+const at = (keys, t) => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) if (t < keys[i][0]) { const [t0, v0] = keys[i - 1], [t1, v1] = keys[i]; return typeof v0 === 'boolean' ? v0 : v0 + (v1 - v0) * (t - t0) / (t1 - t0); } return keys[keys.length - 1][1]; };
+const lastAt = (list, t) => { let k = -1; list.forEach((x, i) => { if (t >= x[0]) k = i; }); return k; };
+
+function frame(n) {
+  const T = n / FPS;
+  document.getElementById('intro').style.display = isNG && T < 2 ? 'flex' : 'none';
+  for (const C of clips) {
+    const on = T >= C.c.start && T < C.c.start + C.c.dur;
+    C.el.classList.toggle('on', on);
+    if (!on) continue;
+    const t = T - C.c.start;
+    for (const [i, keys] of C.c.s || []) { const inp = C.sliders[i], v = at(keys, t); if (Math.abs(+inp.value - v) > 1e-9) { inp.value = v; inp.dispatchEvent(new Event('input')); } }
+    for (const [i, keys] of C.c.g || []) { const inp = C.toggles[i], v = at(keys, t); if (inp.checked !== v) { inp.checked = v; inp.dispatchEvent(new Event('change')); } }
+    const k = lastAt(C.c.talk, t); if (k !== C.lastTalk && k >= 0) { C.lastTalk = k; const [, who, txt] = C.c.talk[k], b = C.el.querySelector('.bubble');
+      b.className = 'bubble ' + (who === 'doctor' ? 'doctor' : who === 'fly' ? 'fly' : ''); b.querySelector('img').src = CAST[who][1]; b.querySelector('.who').textContent = CAST[who][0]; b.querySelector('.t').textContent = txt; }
+    const j = lastAt(C.c.cap, t); if (j !== C.lastCap) { C.lastCap = j; C.el.querySelector('.cap').innerHTML = j >= 0 ? C.c.cap[j][1] : ''; }
+    for (const L of C.loops) { if (L.p.st.running) { L.p.st.t += 1 / FPS; L.step(1 / FPS); } L.draw(); }
+  }
+}
+window.VID = { frame, TOTAL, FPS, ready: true };
+if (!Q.has('capture')) { let n = 0; const tick = () => { if (n < TOTAL) { frame(n++); setTimeout(tick, 1000 / FPS); } }; tick(); }
+</script>
+</body>
+</html>

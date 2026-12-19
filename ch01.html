@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="길을 모르는 정찰 개미는 한 걸음마다 아무 방향으로나 갑니다. 그래도 조금씩 집에서 멀어집니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="1장 길을 모르면 아무 데로나 — 무작위 걷기">
+<meta property="og:description" content="길을 모르는 정찰 개미는 한 걸음마다 아무 방향으로나 갑니다. 그래도 조금씩 집에서 멀어집니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_06_ant/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "길을 모르면 아무 데로나 — 무작위 걷기", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "개미 수학 연구실"}, "teaches": ["무작위 걷기", "제곱 평균 거리", "확산"], "url": "https://adminmrobo.github.io/creature_math_06_ant/ch01.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html" class=on>1 무작위 걷기</a><a href="ch02.html">2 증발</a><a href="ch03.html">3 더듬이</a><a href="ch04.html">4 갈림길 확률</a><a href="ch05.html">5 되먹임</a><a href="ch06.html">6 균형</a><a href="ch07.html">7 최단 경로</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">개미 수학 연구실 · 1장</div>
+<h1>길을 모르면 아무 데로나 — 무작위 걷기</h1>
+<figure class="hero"><img src="img/preview_scout.webp" alt="처음 몇 초 동안 개미집에서 흩어져 나가는 정찰 개미들. 아직 길이 없다." width="1200" height="675"><figcaption>처음 몇 초 동안 개미집에서 흩어져 나가는 정찰 개미들. 아직 길이 없다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 길을 모르는 정찰 개미는 한 걸음마다 아무 방향으로나 갑니다. 그래도 조금씩 집에서 멀어집니다.</li><li><b>왜 중요한가:</b> n걸음 걸어도 집에서의 거리는 n이 아니라 √n 정도입니다. 100걸음이면 10걸음 거리. 무리가 길을 &#x27;만들어야&#x27; 하는 이유가 여기 있습니다.</li><li><b>현장에서는:</b> 물에 떨어진 잉크가 퍼지는 일, 꽃가루의 브라운 운동, 주가의 오르내림 모형이 같은 수학을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="on">1 무작위 걷기</span><i>→</i><span class="">2 증발</span><i>→</i><span class="">3 더듬이</span><i>→</i><span class="">4 갈림길 확률</span><i>→</i><span class="">5 되먹임</span><i>→</i><span class="">6 균형</span><i>→</i><span class="">7 최단 경로</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 눈을 가리고 한 걸음마다 아무 방향으로나 걷는다면, 100걸음 뒤 출발점에서 얼마나 떨어져 있을까요?</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>100걸음 걸었으니까… 많이 와도 100, 보통은 50쯤?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>실제로는 10 정도입니다. 앞뒤로 왔다 갔다 하며 서로 지워지거든요. 오늘은 그 &#x27;10&#x27;이 어디서 나오는지 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 처음 나선 개미는 먹이가 어디 있는지 모릅니다. 냄새 길도 아직 없습니다. 그래도 어디로든 가 봐야 먹이를 만납니다.</p>
+      <p><b>앞 방법의 한계</b> — 한 방향으로만 곧장 가면 그 방향에 먹이가 없을 때 영영 못 찾습니다. 모든 개미가 같은 방향으로 가도 마찬가지입니다.</p>
+      <p><b>해법</b> — 한 걸음마다 방향을 무작위로 고릅니다. 개미마다 다른 길로 흩어져 집 둘레를 고르게 훑습니다. 대신 멀리 가는 속도는 √n으로 느립니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 술래잡기에서 눈 가린 술래가 손을 이리저리 휘저으며 걷는 모습입니다. 어디든 닿을 수는 있지만 오래 걸립니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> √ 기호가 나와요. 왜 걸음 수 그대로가 아니고 제곱근이에요?</div></div>
+      <p class="school">학교 수학으로 보면: 피타고라스 정리(거리² = 가로² + 세로²), 제곱근, 평균</p>
+      <div class="formula">한 걸음 = (cos θ, sin θ),  θ는 0 ~ 360도 무작위<br>n걸음 뒤 (거리²의 평균) = n   →   보통 거리 ≈ √n</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>θ (세타)</b></td><td>한 걸음의 방향. 걸음마다 새로 뽑음</td></tr><tr><td><b>(cos θ, sin θ)</b></td><td>길이가 정확히 1인 한 걸음. 가로로 cos θ, 세로로 sin θ만큼</td></tr><tr><td><b>거리²</b></td><td>가로² + 세로² (피타고라스). 걸음끼리 방향이 제각각이라 &#x27;엇갈린 부분&#x27;은 평균 0이 되어 지워짐</td></tr><tr><td><b>√n</b></td><td>거리²의 평균이 n이니, 거리는 그 제곱근 정도</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>1걸음: 거리 <b>1</b> (늘 1)</li><li>4걸음: √4 = <b>2</b> (개미 4,000마리로 재 보면 2.03)</li><li>100걸음: √100 = <b>10</b> (재 보면 10.03). 곧장 걸었다면 100</li><li>400걸음: √400 = <b>20</b>. 걸음을 4배로 늘려야 거리가 2배</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="하루"><div><b>하루</b> 그러니까 무작위로 걸으면 &#x27;집 근처는 꼼꼼히, 멀리는 천천히&#x27; 훑는 셈이네요. 먼 먹이를 찾으려면 길이 필요하겠어요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="왼쪽은 집에서 시작한 무작위 걸음 다섯 줄과 반지름 10인 원, 오른쪽은 걸음 수에 따른 거리가 곧은 선 n과 제곱근 곡선으로 갈리는 그래프">
+<rect width="860" height="300" fill="#fff"/>
+<circle cx="210" cy="150" r="110" fill="#f6f8fb" stroke="#e0952f" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M210 150 l14 -10 l-6 18 l20 4 l-8 -22 l18 -8 l6 20 l14 -6 l-4 -24 l16 2" fill="none" stroke="#2f7fb8" stroke-width="2"/>
+<path d="M210 150 l-16 6 l-4 -18 l-20 8 l6 22 l-22 10 l-4 18 l-18 -6" fill="none" stroke="#e2577f" stroke-width="2"/>
+<path d="M210 150 l4 20 l18 4 l-2 22 l-16 10 l8 16 l-20 8" fill="none" stroke="#2e9d6a" stroke-width="2"/>
+<rect x="200" y="140" width="20" height="20" rx="4" fill="#8a6fd1"/><text x="202" y="155" font-size="12" fill="#fff">집</text>
+<text x="300" y="70" font-size="13" fill="#e0952f">√100 = 10</text>
+<text x="60" y="290" font-size="14" fill="#5b6878">100걸음 걸어도 대부분 반지름 10 원 근처</text>
+<line x1="520" y1="250" x2="820" y2="250" stroke="#c9d3dd"/><line x1="520" y1="250" x2="520" y2="30" stroke="#c9d3dd"/>
+<line x1="520" y1="250" x2="640" y2="40" stroke="#e2577f" stroke-width="2.5"/><text x="600" y="40" font-size="13" fill="#e2577f">곧장: n</text>
+<path d="M520 250 C540 200 600 175 820 140" fill="none" stroke="#2f7fb8" stroke-width="3"/><text x="730" y="132" font-size="13" fill="#2f7fb8">무작위: √n</text>
+<text x="700" y="270" font-size="12" fill="#5b6878">걸음 수 n →</text>
+<text x="500" y="290" font-size="14" fill="#5b6878">거리는 걸음 수의 제곱근만큼만 늘어남</text>
+</svg><figcaption>방향이 제각각인 걸음은 서로 일부를 지웁니다. 그래서 거리는 n이 아니라 √n입니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>정찰 개미를 120마리 풀어 봅시다. 흰 원(실제 거리)이 주황 점선(√n)과 얼마나 맞을까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>가로와 세로를 각각 −1에서 1 사이로 뽑으면 무작위 한 걸음 완성입니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>정말? &#x27;가로·세로를 따로 뽑기&#x27;를 켜고 100걸음 뒤 숫자를 봐.</div></div><div class="say "><img src="img/cast/haru.png" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>10이 아니라 8.2쯤이에요! 한 걸음 길이가 1이 아니라 평균 0.8 정도라서 그래요.</div></div></div>
+  <div id="anim" data-hint="개미 수와 걷는 빠르기를 바꿔 보세요. 400걸음이 되면 처음부터 다시 걷습니다." data-alt="길을 모르면 아무 데로나 — 무작위 걷기 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?wander=1.5">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="1장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>물에 떨어뜨린 잉크 한 방울이 퍼질 때, 잉크 알갱이 하나하나는 물 분자에 이리저리 부딪히며 무작위로 걷습니다. 그래서 퍼진 넓이가 시간에 비례하고(반지름은 √시간), 처음엔 빨리 퍼지다 점점 느려집니다.</p></div><div><h3>현장에서는</h3><p>꽃가루의 브라운 운동(아인슈타인, 1905), 세포 속 단백질의 이동, 주가 변동 모형, 로봇 청소기의 &#x27;무작위 청소 모드&#x27;가 모두 무작위 걷기로 설명됩니다. 수색 구조에서도 단서가 없을 때 쓰는 기본 탐색이 무작위 걷기입니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>진짜 개미는 완전히 무작위로 걷지 않습니다. 방금 가던 방향을 어느 정도 유지하고(엔진도 방향을 조금씩만 흔듭니다), 해의 방향이나 걸음 수를 세어 집으로 돌아오는 종도 있습니다(사막개미). 여기서는 가장 단순한 &#x27;걸음마다 새 방향&#x27;으로 봤습니다.</p><p class="kicker" style="margin:6px 0 0">더 읽기: Pearson, K. (1905) The Problem of the Random Walk, Nature 72 — 무작위 걷기라는 이름의 시작</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch01_walk.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>rng.random(...) * 2 * np.pi</code></td><td>걸음마다 0 ~ 360도 방향을 무작위로</td></tr><tr><td><code>np.cumsum(np.cos(ang), axis=1)</code></td><td>걸음을 차례로 더해 지금 자리 구하기</td></tr><tr><td><code>np.sqrt(np.mean(d ** 2))</code></td><td>거리²의 평균을 낸 뒤 제곱근 (제곱 평균 거리)</td></tr></table>
+    <pre class="code"><code># 1장 무작위 걷기 — 길을 모르는 정찰 개미는 아무 방향으로나 한 걸음씩 간다. n걸음 뒤 거리는 약 √n
+# 실행: python ch01_walk.py  →  ch01_walk.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+rng = np.random.default_rng(6)
+ANTS, N = 4000, 400
+ang = rng.random((ANTS, N)) * 2 * np.pi                 # 걸음마다 아무 방향 (0 ~ 360도)
+x = np.cumsum(np.cos(ang), axis=1); z = np.cumsum(np.sin(ang), axis=1)
+d = np.hypot(x, z)                                       # 집(0, 0)에서 떨어진 거리
+for n in (1, 4, 25, 100, 400):
+    rms = np.sqrt(np.mean(d[:, n - 1] ** 2))
+    print(f&quot;{n:&gt;3}걸음: 제곱 평균 거리 {rms:.2f} (√{n} = {np.sqrt(n):.2f}), 보통 거리 {d[:, n - 1].mean():.2f}&quot;)
+print(f&quot;100걸음 이론값: 제곱 평균 √100 = 10, 보통 거리 √(π·100)/2 = {np.sqrt(np.pi * 100) / 2:.3f}&quot;)
+# 흔한 실수: 가로·세로를 따로 -1~1에서 뽑으면 한 걸음 길이가 1이 아니다 (평균 제곱 2/3)
+sx, sz = rng.uniform(-1, 1, (ANTS, 100)).sum(1), rng.uniform(-1, 1, (ANTS, 100)).sum(1)
+print(f&quot;(실수) 가로·세로를 따로 뽑으면 100걸음 제곱 평균 거리 {np.sqrt(np.mean(sx**2 + sz**2)):.2f} (이론 √(2/3 × 100) = {np.sqrt(200 / 3):.2f})&quot;)
+print(f&quot;곧장 걸으면 100걸음에 100, 무작위면 약 10 → 10배 멀리 가려면 걸음 수는 100배&quot;)
+
+fig, ax = plt.subplots(1, 2, figsize=(10, 4.4), dpi=110)
+for k, col in zip(range(5), [&quot;#2f7fb8&quot;, &quot;#e0952f&quot;, &quot;#e2577f&quot;, &quot;#2e9d6a&quot;, &quot;#8a6fd1&quot;]):
+    ax[0].plot(np.r_[0, x[k, :100]], np.r_[0, z[k, :100]], color=col, lw=1.2)
+ax[0].add_patch(plt.Circle((0, 0), 10, fill=False, ls=&quot;--&quot;, color=&quot;#5b6878&quot;))
+ax[0].plot(0, 0, &quot;ks&quot;); ax[0].set_aspect(&quot;equal&quot;); ax[0].set_title(&quot;5 scouts, 100 random steps (circle r = 10)&quot;)
+n = np.arange(1, N + 1)
+ax[1].plot(n, np.sqrt(np.mean(d ** 2, axis=0)), color=&quot;#2f7fb8&quot;, lw=2, label=&quot;simulated RMS distance&quot;)
+ax[1].plot(n, np.sqrt(n), &quot;--&quot;, color=&quot;#e0952f&quot;, label=&quot;sqrt(n)&quot;)
+ax[1].plot(n[:25], n[:25], &quot;:&quot;, color=&quot;#e2577f&quot;, label=&quot;straight line (= n)&quot;)
+ax[1].set_xlabel(&quot;steps n&quot;); ax[1].set_ylabel(&quot;distance from nest&quot;); ax[1].set_ylim(0, 25); ax[1].legend()
+ax[1].set_title(&quot;Random walk: distance grows like sqrt(n)&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch01_walk.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">1걸음: 제곱 평균 거리 1.00 (√1 = 1.00), 보통 거리 1.00
+  4걸음: 제곱 평균 거리 2.03 (√4 = 2.00), 보통 거리 1.82
+ 25걸음: 제곱 평균 거리 4.94 (√25 = 5.00), 보통 거리 4.39
+100걸음: 제곱 평균 거리 10.03 (√100 = 10.00), 보통 거리 8.89
+400걸음: 제곱 평균 거리 20.28 (√400 = 20.00), 보통 거리 17.98
+100걸음 이론값: 제곱 평균 √100 = 10, 보통 거리 √(π·100)/2 = 8.862
+(실수) 가로·세로를 따로 뽑으면 100걸음 제곱 평균 거리 8.27 (이론 √(2/3 × 100) = 8.16)
+곧장 걸으면 100걸음에 100, 무작위면 약 10 → 10배 멀리 가려면 걸음 수는 100배</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_06_ant/blob/main/python/notebooks/ch01_walk.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch01_walk.webp" alt="길을 모르면 아무 데로나 — 무작위 걷기 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch01_walk.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;2차원 무작위 걷기&#x27;를 확인하는 코드를 써 줘.
+- 개미 4000마리가 (0, 0)에서 출발해 400걸음씩 걷는다. 한 걸음은 길이 1, 방향은 0 ~ 360도에서 고르게 무작위.
+- 1, 4, 25, 100, 400걸음 뒤 &#x27;거리²의 평균의 제곱근&#x27;과 √n, 그리고 거리의 보통 평균을 소수 둘째 자리까지 출력한다.
+- 비교용으로, 가로·세로를 각각 −1 ~ 1에서 따로 뽑은 걸음으로 100걸음 걸었을 때의 제곱 평균 거리도 출력한다.
+- 그림: 왼쪽에 개미 5마리의 100걸음 경로와 반지름 10인 원, 오른쪽에 걸음 수에 따른 제곱 평균 거리와 √n 곡선. 그래프 글자는 영어로.
+- 난수 씨앗은 6으로 고정한다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>가로·세로를 따로 −1 ~ 1에서 뽑는지 — 한 걸음 길이가 1이 아니어서 100걸음 거리가 10이 아니라 8.16 근처가 나옵니다.</li><li>&#x27;거리의 평균&#x27;과 &#x27;거리²의 평균의 제곱근&#x27;을 섞어 쓰는지 — 100걸음에서 앞은 8.86, 뒤는 10입니다. √n과 맞는 것은 뒤쪽입니다.</li><li>각도를 도(0~360)로 뽑아 놓고 cos, sin에 그대로 넣는지 — 파이썬의 cos는 라디안을 받으므로 2π를 곱해야 합니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 거리²의 평균이 100이라 거리는 √100 = 10 정도입니다." data-wrong="걸음들이 서로 다른 방향이라 일부가 지워져요. 거리²의 평균이 걸음 수 n과 같다는 것을 떠올려 보세요."><b>질문 1. 길이 1인 걸음을 무작위 방향으로 100번 걸었습니다. 집에서의 거리는 보통 얼마쯤일까요?</b><div class="opts"><button class="opt" data-ok="0">100</button><button class="opt" data-ok="0">50</button><button class="opt" data-ok="1">10</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. √400 = 20입니다. 걸음을 4배 늘렸더니(100 → 400) 거리는 2배(10 → 20)가 되었어요." data-wrong="거리²의 평균이 400이에요. 그 제곱근을 구해 보세요."><b>질문 2. 무작위로 400걸음 걸으면 거리는 보통 얼마쯤일까요?</b><div class="opts"><button class="opt" data-ok="1">20</button><button class="opt" data-ok="0">40</button><button class="opt" data-ok="0">200</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 한 걸음 길이의 제곱 평균이 2/3라 √(2/3 × 100) ≈ 8.16입니다." data-wrong="그렇게 뽑은 한 걸음의 길이는 1이 아니에요. 대부분 1보다 짧습니다."><b>질문 3. 가로와 세로를 각각 −1 ~ 1에서 따로 뽑아 걸으면 100걸음 거리는?</b><div class="opts"><button class="opt" data-ok="0">10보다 크다</button><button class="opt" data-ok="1">약 8.2로 10보다 작다</button><button class="opt" data-ok="0">정확히 10</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>정찰 개미는 결국 먹이를 만납니다. 그런데 다음 개미는 처음부터 다시 헤매야 할까요? 다음 장에서는 개미가 남기는 냄새, 그리고 그 냄새가 날아가는 수학을 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="index.html"><small>← 처음으로</small>개미 수학 연구실</a><a class="next" href="ch02.html"><small>다음 장 →</small>2장 증발</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>무작위 걷기</dt><dd>걸음마다 방향을 무작위로 골라 걷는 움직임. n걸음 뒤 거리 ≈ √n</dd><dt>제곱 평균 거리</dt><dd>거리를 제곱해 평균 낸 뒤 제곱근을 씌운 값. 무작위 걷기에서 √n과 같음</dd><dt>확산</dt><dd>많은 알갱이가 무작위 걷기로 퍼지는 현상. 퍼진 넓이가 시간에 비례</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/ant-core.js">ant-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

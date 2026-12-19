@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>가로 시네마틱 렌더링 · creature_math_06_ant</title>
+<!-- 16:9 가로 30초. 브라우저에서 열면 그대로 재생됩니다. (처음에 2분 분량을 미리 돌리느라 몇 초 걸립니다) -->
+<style>
+  html, body { margin:0; background:#120c07; }
+  #frame { position:relative; width:1280px; height:720px; overflow:hidden; font-family:'Noto Sans KR','Noto Sans CJK KR',sans-serif; }
+  #stage { position:absolute; inset:0; }
+  .ov { position:absolute; left:0; right:0; text-align:center; color:#fff3e6; text-shadow:0 2px 18px rgba(0,0,0,.8); opacity:0; }
+  #t1 { top:280px; } #t1 h1 { font-size:46px; margin:0; letter-spacing:-0.5px; } #t1 p { font-size:22px; color:#e0b98f; margin:10px 0 0; }
+  #t2 { bottom:56px; } #t2 p { font-size:22px; margin:0; color:#f1dcc4; }
+  #t3 { top:400px; } #t3 h2 { font-size:40px; margin:0 0 12px; } #t3 p { font-size:21px; margin:4px 0; color:#f1dcc4; } #t3 small { display:block; margin-top:18px; font:17px 'DejaVu Sans Mono',monospace; color:#d0a982; }
+  #shade { position:absolute; inset:0; background:#120c07; opacity:0; }
+</style>
+<script type="importmap">{ "imports": { "three": "../js/vendor/three/build/three.module.js", "three/addons/": "../js/vendor/three/addons/" } }</script>
+</head>
+<body>
+<div id="frame">
+  <div id="stage"></div><div id="shade"></div>
+  <div class="ov" id="t1"><h1>숫자와 자모로 만든 개미 300마리</h1><p>creature_math_06 · 개미 수학 연구실</p></div>
+  <div class="ov" id="t2"><p>개미는 ㅇ·ㅁ·ㅎ과 다리 ㅣ, 냄새 길은 숫자 · 아무도 지도를 모르지만 길이 생깁니다</p></div>
+  <div class="ov" id="t3"><h2>수학 일곱 가지가 만든 길</h2><p>무작위 걷기 · 증발 · 더듬이 · 갈림길 확률</p><p>되먹임 · 등비급수 균형 · 최단 경로</p><small>adminmrobo.github.io/creature_math_06_ant</small></div>
+</div>
+<script type="module">
+import { Colony } from '../js/ant-core.js';
+import { createView } from '../js/ant-render.js';
+const FPS = 30, TOTAL = 30 * FPS;
+const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), ease = x => x * x * (3 - 2 * x);
+const col = new Colony({ ants: 300, glow: 0.5 }, { seed: 21 });
+for (let i = 0; i < 120 * FPS; i++) col.step(1 / FPS);          // 길이 자리 잡도록 2분 미리 돌림
+const view = createView(document.getElementById('stage'), col, { capture: true, pixelRatio: 1 });
+let hero = col.ants.find(a => a.carry) || col.ants[0], cam = { x: 0, z: 0 };
+const op = (id, v) => (document.getElementById(id).style.opacity = String(v));
+function frame(n) {
+  const t = n / FPS;
+  col.step(1 / FPS);
+  const push = ease(ramp(t, 4, 26));
+  cam.x += ((hero.x * push) - cam.x) * 0.06; cam.z += ((hero.z * push) - cam.z) * 0.06;
+  const dist = 46 - 36 * push, az = -0.4 + 0.9 * push, el = 1.15 - 0.55 * push + 0.03 * Math.sin(t * 0.3);
+  view.lookAt(cam.x, cam.z, dist, el, az);
+  view.render();
+  op('shade', 1 - ease(ramp(t, 0, 1.5)) + ease(ramp(t, 29.2, 30)));
+  op('t1', ease(ramp(t, 0.8, 2)) * (1 - ease(ramp(t, 4.5, 5.5))));
+  op('t2', ease(ramp(t, 9, 10)) * (1 - ease(ramp(t, 15, 16))));
+  op('t3', ease(ramp(t, 24.5, 25.7)) * (1 - ease(ramp(t, 29.2, 30))));
+}
+window.VID = { frame, TOTAL, FPS, ready: true };
+if (!new URLSearchParams(location.search).has('capture')) { let n = 0; const tick = () => { if (n < TOTAL) { frame(n++); setTimeout(tick, 1000 / FPS); } }; tick(); }
+</script>
+</body>
+</html>

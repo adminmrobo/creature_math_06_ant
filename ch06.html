@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6장 쌓임과 날아감의 균형 — 등비급수 · 개미 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="매초 냄새를 Δ만큼 더하고 ρ 비율로 날아가면, 냄새는 끝없이 커지지 않고 Δ ÷ ρ에서 멈춥니다. 1을 더하고 10%가 날아가면 10입니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="6장 쌓임과 날아감의 균형 — 등비급수">
+<meta property="og:description" content="매초 냄새를 Δ만큼 더하고 ρ 비율로 날아가면, 냄새는 끝없이 커지지 않고 Δ ÷ ρ에서 멈춥니다. 1을 더하고 10%가 날아가면 10입니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_06_ant/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "쌓임과 날아감의 균형 — 등비급수", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "개미 수학 연구실"}, "teaches": ["등비급수", "평형", "망각"], "url": "https://adminmrobo.github.io/creature_math_06_ant/ch06.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 무작위 걷기</a><a href="ch02.html">2 증발</a><a href="ch03.html">3 더듬이</a><a href="ch04.html">4 갈림길 확률</a><a href="ch05.html">5 되먹임</a><a href="ch06.html" class=on>6 균형</a><a href="ch07.html">7 최단 경로</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">개미 수학 연구실 · 6장</div>
+<h1>쌓임과 날아감의 균형 — 등비급수</h1>
+<figure class="hero"><img src="img/preview_many.webp" alt="개미 300마리가 먹이 두 곳으로 굵은 길을 낸 모습." width="1200" height="675"><figcaption>개미 300마리가 먹이 두 곳으로 굵은 길을 낸 모습.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 매초 냄새를 Δ만큼 더하고 ρ 비율로 날아가면, 냄새는 끝없이 커지지 않고 Δ ÷ ρ에서 멈춥니다. 1을 더하고 10%가 날아가면 10입니다.</li><li><b>왜 중요한가:</b> 증발이 있어야 옛길이 잊히고 새 길이 이길 수 있습니다. 증발이 0이면 먹이가 떨어진 빈자리로 개미가 계속 몰려갑니다.</li><li><b>현장에서는:</b> 욕조에 물을 틀어 두고 마개를 조금 열어 둔 물높이, 꾸준히 먹는 약의 몸속 농도, 인구의 출생과 사망 균형이 같은 수학입니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 무작위 걷기</span><i>→</i><span class="">2 증발</span><i>→</i><span class="">3 더듬이</span><i>→</i><span class="">4 갈림길 확률</span><i>→</i><span class="">5 되먹임</span><i>→</i><span class="on">6 균형</span><i>→</i><span class="">7 최단 경로</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시아 씨, 욕조에 물을 틀어 두고 마개를 조금 열어 두면 물이 넘칠까요?</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>물이 많아질수록 구멍으로 빨리 빠지니까… 어느 높이에서 멈출 것 같아요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그 멈추는 높이를 계산하는 게 오늘의 수학, 등비급수입니다. 그리고 그 &#x27;구멍&#x27;이 왜 꼭 필요한지도 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 개미가 다니는 길에는 매초 냄새가 더해집니다. 그대로 두면 냄새가 끝없이 커질까요? 또 먹이가 다 떨어지면 그 길은 어떻게 될까요?</p>
+      <p><b>앞 방법의 한계</b> — 증발이 없으면(ρ = 0) 다니는 길의 냄새는 계속 커지고, 먹이가 없어진 뒤에도 그대로 남습니다. 새 먹이로 가는 길은 처음부터 쌓아야 해서 옛길을 이길 수 없습니다.</p>
+      <p><b>해법</b> — 증발을 둡니다. 냄새가 많을수록 많이 날아가므로, 더하는 양과 날아가는 양이 같아지는 높이 Δ ÷ ρ에서 멈춥니다. 아무도 안 다니는 옛길은 2장의 반감기대로 줄어 새 길에 자리를 내줍니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> &#x27;더하기&#x27;는 수도꼭지, &#x27;증발&#x27;은 욕조 마개 구멍입니다. 구멍이 있어야 물높이가 정해지고, 꼭지를 잠그면 물이 빠집니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> 점 점 점(…)이 끝없이 이어지는데, 어떻게 답이 10으로 딱 나와요?</div></div>
+      <p class="school">학교 수학으로 보면: 등비수열, 등비급수(무한급수), 극한</p>
+      <div class="formula">τ(n) = Δ + Δr + Δr² + … + Δr^(n−1) = Δ(1 − rⁿ) ÷ (1 − r),   r = 1 − ρ<br>n이 끝없이 커지면 rⁿ → 0  →  τ → Δ ÷ ρ</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>Δ (델타)</b></td><td>1초에 더하는 냄새. 여기서는 1</td></tr><tr><td><b>r = 1 − ρ</b></td><td>1초 뒤 남는 비율 0.9</td></tr><tr><td><b>Δr^k</b></td><td>k초 전에 남긴 냄새가 지금 남은 양 (2장)</td></tr><tr><td><b>Δ ÷ ρ</b></td><td>더하는 양과 날아가는 양(ρ × τ)이 같아지는 높이</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>1초: <b>1</b>, 2초: 0.9 × 1 + 1 = <b>1.9</b></li><li>10초: 10 × (1 − 0.9¹⁰) = 10 × 0.6513 = <b>6.513</b>, 30초: <b>9.576</b></li><li>끝없이: 1 ÷ (1 − 0.9) = <b>10</b> — 그 높이에서 날아가는 양도 10 × 0.1 = 1로, 더하는 양과 같음</li><li>먹이가 떨어진 뒤 10에서 1 아래로: log 0.1 ÷ log 0.9 = <b>21.85초</b>. 증발이 없으면 30초 뒤 새 길 확률 <b>0.205</b>, 있으면 <b>0.982</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> 끝없이 더해도 r이 1보다 작으면 합이 정해지는 거네요. 그리고 그 구멍 덕분에 개미가 생각을 바꿀 수 있고요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="왼쪽은 수도꼭지와 구멍 난 욕조의 물높이가 10에서 멈추는 그림, 오른쪽은 냄새가 1, 1.9, 6.5를 지나 10에 다가가는 곡선">
+<rect width="860" height="300" fill="#fff"/>
+<rect x="80" y="90" width="220" height="160" rx="10" fill="none" stroke="#5b6878" stroke-width="3"/>
+<rect x="83" y="150" width="214" height="97" fill="#d8ecf8"/>
+<path d="M120 40 h50 v20 h-10 v20" fill="none" stroke="#5b6878" stroke-width="4"/><line x1="160" y1="80" x2="160" y2="150" stroke="#2f7fb8" stroke-width="5" stroke-dasharray="4 6"/>
+<text x="180" y="62" font-size="13" fill="#2f7fb8">더하기 Δ = 1</text>
+<circle cx="270" cy="250" r="6" fill="#fff" stroke="#5b6878" stroke-width="2"/><line x1="270" y1="256" x2="270" y2="285" stroke="#2f7fb8" stroke-width="3" stroke-dasharray="3 4"/>
+<text x="285" y="280" font-size="13" fill="#2f7fb8">빠지기 ρ × τ</text>
+<line x1="70" y1="150" x2="310" y2="150" stroke="#e0952f" stroke-dasharray="5 4"/><text x="90" y="144" font-size="13" fill="#e0952f">멈추는 높이 Δ ÷ ρ = 10</text>
+<line x1="500" y1="250" x2="820" y2="250" stroke="#c9d3dd"/><line x1="500" y1="250" x2="500" y2="40" stroke="#c9d3dd"/>
+<line x1="500" y1="60" x2="820" y2="60" stroke="#e0952f" stroke-dasharray="5 4"/><text x="770" y="54" font-size="13" fill="#e0952f">10</text>
+<path d="M500 250 C560 150 640 85 820 64" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<circle cx="510" cy="231" r="4" fill="#e2577f"/><text x="516" y="236" font-size="12" fill="#e2577f">1</text>
+<circle cx="520" cy="214" r="4" fill="#e2577f"/><text x="526" y="219" font-size="12" fill="#e2577f">1.9</text>
+<circle cx="600" cy="126" r="4" fill="#e2577f"/><text x="606" y="122" font-size="12" fill="#e2577f">10초 6.513</text>
+<text x="500" y="285" font-size="14" fill="#5b6878">1 + 0.9 + 0.81 + … = 1 ÷ (1 − 0.9) = 10</text>
+</svg><figcaption>더하는 양은 늘 같고 빠지는 양은 높이에 비례하니, 둘이 같아지는 높이에서 멈춥니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>옛 먹이 A가 6초 뒤에 떨어집니다. 새 먹이 B로 가는 길이 이기기까지 얼마나 걸릴까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>증발은 냄새를 버리는 낭비입니다. ρ를 0으로 하면 개미들이 길을 절대 잊지 않으니 최고입니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>그래? ρ를 0으로 해 봐. A가 빈 뒤에 개미들이 어디로 가?</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>빈 자리 A로 계속 가요! 냄새가 줄지 않으니 새 길 확률이 한참 낮아요. 잊는 것도 꼭 필요하네요.</div></div></div>
+  <div id="anim" data-hint="날아가는 비율을 0부터 0.3까지, 옛 먹이가 떨어지는 때를 바꿔 보세요. 60초가 지나면 처음부터 다시 합니다." data-alt="쌓임과 날아감의 균형 — 등비급수 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?evap=0">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch6.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch6.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="6장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>욕조의 물높이, 매일 같은 양의 약을 먹을 때 몸속 약 농도가 일정해지는 일, 매달 같은 돈을 넣고 일정 비율을 쓰는 통장 잔액이 모두 Δ ÷ ρ로 정해집니다. 잊는 속도가 있어야 새것을 배운다는 점은 사람의 기억과도 닮았습니다.</p></div><div><h3>현장에서는</h3><p>약리학의 &#x27;정상 상태 농도&#x27;, 강화 학습과 인공지능의 &#x27;가중치 감쇠&#x27;, 할인된 미래 보상의 합(1 + γ + γ² + …), 금융의 영구 연금 가격이 모두 등비급수 Δ ÷ (1 − r)입니다. 개미 군집 최적화도 증발 덕분에 나쁜 길에 갇히지 않습니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>여기서는 매초 똑같은 양이 더해진다고 했지만, 실제로는 다니는 개미 수가 냄새에 따라 바뀌니(5장) 더하는 양도 바뀝니다. 그래도 &#x27;많을수록 많이 날아간다&#x27;는 성질 때문에 어디선가 멈춘다는 결론은 같습니다. 엔진은 한 칸의 최대값도 30으로 막아 두었습니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch06_balance.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>tau = (1 - rho) * tau + d</code></td><td>날아가고 남은 양에 새로 더하기 (점화식)</td></tr><tr><td><code>d / rho</code></td><td>끝없이 더한 합 = 멈추는 높이</td></tr><tr><td><code>10 * (1 - 0.9 ** 10)</code></td><td>10초 뒤 값을 등비급수 공식으로 바로</td></tr></table>
+    <pre class="code"><code># 6장 쌓임과 날아감의 균형 — 1초마다 1을 더하고 10%가 날아가면: τ → 1 ÷ 0.1 = 10 (등비급수)
+# 실행: python ch06_balance.py  →  ch06_balance.png
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+d, rho = 1.0, 0.1
+tau, T = 0.0, []
+for t in range(60):
+    tau = (1 - rho) * tau + d; T.append(tau)
+print(f&quot;1초 {T[0]:.3f}, 2초 {T[1]:.3f}, 10초 {T[9]:.3f}, 30초 {T[29]:.3f}&quot;)
+print(f&quot;끝없이 더하면 1 + 0.9 + 0.81 + … = 1 ÷ (1 − 0.9) = {d / rho:.1f}&quot;)
+print(f&quot;10초 식으로: 10 × (1 − 0.9^10) = {10 * (1 - 0.9 ** 10):.3f}&quot;)
+print(f&quot;먹이가 사라진 뒤 10에서 1 아래로: log(0.1) ÷ log(0.9) = {math.log(0.1) / math.log(0.9):.2f}초&quot;)
+# 증발이 없으면(ρ = 0): 옛 길이 계속 쌓여 새 길이 이길 수 없다
+old, new = 0.0, 0.0
+for t in range(60): old += 1          # 60초 동안 옛 먹이로 다님
+for t in range(30): new += 1          # 먹이가 옮겨진 뒤 30초 동안 새 길에 쌓임 (옛 길은 그대로)
+print(f&quot;증발 없음: 30초 뒤 옛 길 {old:.0f}, 새 길 {new:.0f} → 새 길 확률 {(1 + new) ** 2 / ((1 + new) ** 2 + (1 + old) ** 2):.3f}&quot;)
+old, new = 10 * (1 - 0.9 ** 60), 0.0
+for t in range(30): old *= 0.9; new = 0.9 * new + 1
+print(f&quot;증발 0.1: 30초 뒤 옛 길 {old:.2f}, 새 길 {new:.2f} → 새 길 확률 {(1 + new) ** 2 / ((1 + new) ** 2 + (1 + old) ** 2):.3f}&quot;)
+
+fig, ax = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+for r, col in ((0.05, &quot;#2e9d6a&quot;), (0.1, &quot;#2f7fb8&quot;), (0.3, &quot;#e2577f&quot;)):
+    tau, Y = 0.0, []
+    for t in range(60): tau = (1 - r) * tau + 1; Y.append(tau)
+    ax[0].plot(range(1, 61), Y, color=col, lw=2, label=f&quot;rho = {r} -&gt; {1 / r:.1f}&quot;)
+    ax[0].axhline(1 / r, color=col, ls=&quot;:&quot;, lw=1)
+ax[0].set_xlabel(&quot;seconds&quot;); ax[0].set_ylabel(&quot;pheromone&quot;); ax[0].set_ylim(0, 22); ax[0].legend(); ax[0].set_title(&quot;Add 1 per second, lose rho: level = 1 / rho&quot;)
+t = np.arange(0, 90)
+oldE = np.where(t &lt; 60, 10 * (1 - 0.9 ** (t + 1)), 10 * (1 - 0.9 ** 60) * 0.9 ** (t - 59))
+newE = np.where(t &lt; 60, 0, 10 * (1 - 0.9 ** (t - 59)))
+ax[1].plot(t, oldE, color=&quot;#5b6878&quot;, lw=2, label=&quot;old trail (food removed at 60 s)&quot;)
+ax[1].plot(t, newE, color=&quot;#e0952f&quot;, lw=2, label=&quot;new trail&quot;)
+ax[1].plot(t, np.where(t &lt; 60, t + 1, 60), &quot;--&quot;, color=&quot;#5b6878&quot;, lw=1, label=&quot;old trail, no evaporation&quot;)
+ax[1].set_ylim(0, 22); ax[1].set_xlabel(&quot;seconds&quot;); ax[1].legend(fontsize=8); ax[1].set_title(&quot;Evaporation lets a new trail win&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch06_balance.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">1초 1.000, 2초 1.900, 10초 6.513, 30초 9.576
+끝없이 더하면 1 + 0.9 + 0.81 + … = 1 ÷ (1 − 0.9) = 10.0
+10초 식으로: 10 × (1 − 0.9^10) = 6.513
+먹이가 사라진 뒤 10에서 1 아래로: log(0.1) ÷ log(0.9) = 21.85초
+증발 없음: 30초 뒤 옛 길 60, 새 길 30 → 새 길 확률 0.205
+증발 0.1: 30초 뒤 옛 길 0.42, 새 길 9.58 → 새 길 확률 0.982</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_06_ant/blob/main/python/notebooks/ch06_balance.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch06_balance.webp" alt="쌓임과 날아감의 균형 — 등비급수 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch06_balance.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;페로몬이 쌓이고 날아가는 균형&#x27;을 계산하는 코드를 써 줘.
+- 매초 τ ← (1 − ρ)·τ + Δ, Δ = 1, ρ = 0.1, 처음 τ = 0.
+- 1, 2, 10, 30초 뒤 τ를 소수 셋째 자리까지, 끝없이 더한 값 Δ ÷ ρ와 공식 10·(1 − 0.9¹⁰)도 출력한다.
+- 먹이가 떨어진 뒤 10에서 1 아래로 내려가는 시간 log 0.1 ÷ log 0.9를 출력한다.
+- 옛 길(60초 쌓임)과 새 길(먹이가 옮겨진 뒤 30초 쌓임)을 비교한다: 증발이 없을 때와 ρ = 0.1일 때 각각
+  새 길 확률 (1 + τ새)² ÷ ((1 + τ새)² + (1 + τ옛)²)을 소수 셋째 자리까지 출력한다.
+- 그림: ρ = 0.05, 0.1, 0.3에서 τ가 1/ρ로 다가가는 곡선, 오른쪽에 옛 길과 새 길의 시간 변화. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>더한 뒤 증발하는지, 증발한 뒤 더하는지 순서를 바꾸는지 — 순서가 바뀌면 1초 값이 1이 아니라 0.9, 끝값이 10이 아니라 9가 됩니다. 어느 쪽인지 출력으로 확인하세요.</li><li>증발 없을 때 옛 길을 60이 아니라 10으로 두는지 — 증발이 없으면 멈추는 높이가 없어 60초 동안 60까지 쌓입니다.</li><li>등비급수 공식을 Δ ÷ ρ 대신 Δ ÷ (1 + ρ)처럼 쓰는지 — 끝값이 10이 아니라 0.91이 나옵니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch06 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. Δ ÷ ρ = 2 ÷ 0.2 = 10입니다. 그 높이에서 날아가는 양 10 × 0.2 = 2가 더하는 양과 같아요." data-wrong="더하는 양 Δ를 날아가는 비율 ρ로 나눠 보세요. 그 높이에서 &#x27;빠지는 양 = 더하는 양&#x27;이 됩니다."><b>질문 1. 매초 냄새 2를 더하고 20%씩 날아간다면, 오래 지나 멈추는 높이는?</b><div class="opts"><button class="opt" data-ok="0">2.4</button><button class="opt" data-ok="1">10</button><button class="opt" data-ok="0">40</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 6.513 ÷ 10 = 65%입니다. 끝값에 다가갈수록 천천히 오릅니다." data-wrong="6.513을 끝값 10으로 나눠 보세요."><b>질문 2. ρ = 0.1일 때 10초 뒤 냄새는 끝값 10의 몇 %쯤일까요? (10 × (1 − 0.9¹⁰) = 6.513)</b><div class="opts"><button class="opt" data-ok="0">35%</button><button class="opt" data-ok="1">65%</button><button class="opt" data-ok="0">100%</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 옛길 냄새가 줄지 않아, 30초가 지나도 새 길 확률이 0.205에 그쳤습니다(증발 0.1이면 0.982)." data-wrong="옛길의 냄새가 줄어들 방법이 있을까요?"><b>질문 3. 증발이 0이면 먹이를 옮겼을 때 무슨 일이 생길까요?</b><div class="opts"><button class="opt" data-ok="0">개미가 곧바로 새 먹이로 간다</button><button class="opt" data-ok="1">빈 옛 자리로 계속 몰려간다</button><button class="opt" data-ok="0">냄새가 모두 사라진다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>쌓임, 날아감, 확률 선택. 세 규칙만으로 개미는 짧은 길을 찾고 바뀐 환경에도 적응합니다. 마지막 장에서는 이 규칙을 그대로 써서, 사람도 풀기 어려운 &#x27;여러 곳 들르는 가장 짧은 길&#x27;을 찾아봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch05.html"><small>← 앞 장</small>5장 되먹임</a><a class="next" href="ch07.html"><small>다음 장 →</small>7장 최단 경로</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>등비급수</dt><dd>같은 비율로 줄어드는 수를 끝없이 더한 합. a ÷ (1 − r) (|r| &lt; 1)</dd><dt>평형</dt><dd>들어오는 양과 나가는 양이 같아 더 변하지 않는 상태</dd><dt>망각</dt><dd>오래된 정보를 줄여 새 정보가 이길 수 있게 하는 장치. 여기서는 증발</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/ant-core.js">ant-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

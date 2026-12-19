@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 2장 · 개미 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch02.html">2장 해설로</a></div>
+<div class="meta">개미 수학 연구실 · 활동지</div>
+<h1>2장 냄새는 날아간다 — 증발과 지수 감소</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 개미가 남긴 냄새(페로몬)는 1초마다 남은 양의 10%씩 날아갑니다. 같은 양이 아니라 같은 &#x27;비율&#x27;이 줄어듭니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">τ(t) = τ0 × (1 − ρ)^t     (ρ = 0.1 이면 τ0 × 0.9^t)<br>반감기 = log 0.5 ÷ log (1 − ρ)</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>ρ를 0.05, 0.1, 0.3으로 (반감기 읽기)</td><td></td><td></td></tr><tr><td>&#x27;같은 양 빼기&#x27; 켜기</td><td></td><td></td></tr><tr><td>10초 때 네모 칸 숫자 읽기</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>1초마다 10%씩 날아가는 냄새 1이 있습니다. 2초 뒤 남은 양은?</p><ol type="a"><li>0.8</li><li>0.81</li><li>0.9</li></ol><p class="blank">내 답과 이유: </p></li><li><p>반감기가 6.6초인 냄새가 1에서 0.25가 되려면 몇 초쯤 걸릴까요?</p><ol type="a"><li>6.6초</li><li>13.2초</li><li>19.8초</li></ol><p class="blank">내 답과 이유: </p></li><li><p>1/30초마다 증발시킬 때 곱해야 하는 수는? (1초에 0.9가 남게)</p><ol type="a"><li>0.9</li><li>0.9^(1/30) ≈ 0.9965</li><li>0.9 ÷ 30 = 0.03</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>0.81 — 맞아요. 0.9 × 0.9 = 0.81입니다. 둘째 초에는 0.9의 10%인 0.09만 날아갑니다.</li><li>13.2초 — 맞아요. 반감기 두 번(1 → 0.5 → 0.25)이라 6.6 × 2 = 13.2초입니다.</li><li>0.9^(1/30) ≈ 0.9965 — 맞아요. 0.9965를 30번 곱하면 0.9가 됩니다. 0.9를 30번 곱하면 0.042로 너무 빨리 사라져요.</li></ol><p class="meta">숫자는 저장소의 python/ch02_evaporate.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

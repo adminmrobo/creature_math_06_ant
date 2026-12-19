@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3장 두 더듬이로 길을 더듬다 — 삼각함수 · 개미 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="개미 머리에서 왼쪽·오른쪽으로 비스듬히 뻗은 더듬이 두 끝의 냄새를 비교해, 더 진한 쪽으로 몸을 돌립니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="3장 두 더듬이로 길을 더듬다 — 삼각함수">
+<meta property="og:description" content="개미 머리에서 왼쪽·오른쪽으로 비스듬히 뻗은 더듬이 두 끝의 냄새를 비교해, 더 진한 쪽으로 몸을 돌립니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_06_ant/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "두 더듬이로 길을 더듬다 — 삼각함수", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "개미 수학 연구실"}, "teaches": ["삼각비", "센서 비교 조향", "더듬이"], "url": "https://adminmrobo.github.io/creature_math_06_ant/ch03.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 무작위 걷기</a><a href="ch02.html">2 증발</a><a href="ch03.html" class=on>3 더듬이</a><a href="ch04.html">4 갈림길 확률</a><a href="ch05.html">5 되먹임</a><a href="ch06.html">6 균형</a><a href="ch07.html">7 최단 경로</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">개미 수학 연구실 · 3장</div>
+<h1>두 더듬이로 길을 더듬다 — 삼각함수</h1>
+<figure class="hero"><img src="img/preview_zoom.webp" alt="개미를 가까이 본 모습. 머리 ㅇ, 가슴 ㅁ, 배 ㅎ, 다리 ㅣ로 된 개미가 숫자로 된 냄새 길 위를 걷는다." width="1200" height="675"><figcaption>개미를 가까이 본 모습. 머리 ㅇ, 가슴 ㅁ, 배 ㅎ, 다리 ㅣ로 된 개미가 숫자로 된 냄새 길 위를 걷는다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 개미 머리에서 왼쪽·오른쪽으로 비스듬히 뻗은 더듬이 두 끝의 냄새를 비교해, 더 진한 쪽으로 몸을 돌립니다.</li><li><b>왜 중요한가:</b> 더듬이 끝이 어디 있는지 알아야 그 자리의 냄새를 잴 수 있습니다. 머리 방향과 각도만 있으면 cos, sin으로 바로 나옵니다.</li><li><b>현장에서는:</b> 로봇 청소기의 좌우 센서, 라인을 따라가는 로봇, 소리 나는 쪽으로 고개를 돌리는 귀 두 개가 같은 원리입니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 무작위 걷기</span><i>→</i><span class="">2 증발</span><i>→</i><span class="on">3 더듬이</span><i>→</i><span class="">4 갈림길 확률</span><i>→</i><span class="">5 되먹임</span><i>→</i><span class="">6 균형</span><i>→</i><span class="">7 최단 경로</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시아 씨, 개미는 냄새 길 위에서 어느 쪽으로 꺾어야 할지 어떻게 알까요?</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>더듬이가 두 개니까… 왼쪽 더듬이가 더 진하게 느끼면 왼쪽으로?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그렇습니다. 그런데 컴퓨터 속 개미는 &#x27;왼쪽 더듬이 끝이 어느 좌표인지&#x27;부터 계산해야 합니다. 오늘은 그 계산을 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 개미는 길 전체를 내려다볼 수 없습니다. 지금 자리 바로 앞의 냄새만 맡을 수 있습니다.</p>
+      <p><b>앞 방법의 한계</b> — 지금 서 있는 한 점의 냄새만 재면 &#x27;진하다, 옅다&#x27;는 알아도 &#x27;어느 쪽으로 꺾을지&#x27;는 모릅니다.</p>
+      <p><b>해법</b> — 머리 방향 h에서 왼쪽으로 θ, 오른쪽으로 θ만큼 벌어진 두 점(더듬이 끝)의 냄새를 따로 잽니다. 왼쪽이 진하면 왼쪽으로, 오른쪽이 진하면 오른쪽으로 조금 돕니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 눈 감고 두 손을 앞으로 비스듬히 뻗어 벽을 더듬으며 걷는 것과 같습니다. 왼손에 먼저 닿으면 그쪽이 벽입니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> cos, sin이 나와요. 각도에서 어떻게 좌표가 나와요?</div></div>
+      <p class="school">학교 수학으로 보면: 삼각비(cos, sin), 좌표, 각도</p>
+      <div class="formula">왼쪽 끝 = (x + s·cos(h + θ),  z + s·sin(h + θ))<br>오른쪽 끝 = (x + s·cos(h − θ),  z + s·sin(h − θ))<br>왼쪽 냄새 &gt; 오른쪽 냄새 → 왼쪽으로 돌기</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>(x, z)</b></td><td>개미 머리 자리</td></tr><tr><td><b>h</b></td><td>머리가 향한 방향(각도)</td></tr><tr><td><b>θ (세타)</b></td><td>더듬이가 벌어진 각도. 기본 35도</td></tr><tr><td><b>s</b></td><td>더듬이 길이. 기본 1.2</td></tr><tr><td><b>cos, sin</b></td><td>길이 1인 화살표를 그 각도로 놓았을 때의 가로, 세로 길이</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>머리 0도(오른쪽), 왼쪽 끝: (1.2 × cos 35°, 1.2 × sin 35°) = (1.2 × 0.819, 1.2 × 0.574) = <b>(0.983, 0.688)</b></li><li>오른쪽 끝: 각도 −35° → <b>(0.983, −0.688)</b> — 세로만 부호가 반대</li><li>머리 90도(위)로 돌리면 왼쪽 끝은 125도 → <b>(−0.688, 0.983)</b></li><li>냄새 길을 따라 걸어 보면 걸음의 <b>97%</b>가 길 위. 왼쪽·오른쪽을 뒤바꾸면 <b>0%</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="시아"><div><b>시아</b> 각도만 정하면 cos, sin이 더듬이 끝을 알려 주는 거네요. 머리를 돌리면 더듬이도 같이 돌고요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="개미 머리에서 위아래로 35도씩 벌어진 두 더듬이와 끝 좌표 0.983, 0.688 표시, 오른쪽은 굽은 냄새 길을 따라 왼쪽으로 도는 개미">
+<rect width="860" height="300" fill="#fff"/>
+<line x1="120" y1="160" x2="380" y2="160" stroke="#c9d3dd" stroke-dasharray="4 4"/>
+<line x1="150" y1="160" x2="300" y2="55" stroke="#2f7fb8" stroke-width="3"/><circle cx="300" cy="55" r="7" fill="#2f7fb8"/>
+<line x1="150" y1="160" x2="300" y2="265" stroke="#e2577f" stroke-width="3"/><circle cx="300" cy="265" r="7" fill="#e2577f"/>
+<path d="M210 160 A60 60 0 0 0 199 126" fill="none" stroke="#e0952f" stroke-width="2"/><text x="214" y="140" font-size="13" fill="#e0952f">35°</text>
+<text x="310" y="52" font-size="13" fill="#2f7fb8">왼쪽 (0.983, 0.688)</text><text x="310" y="270" font-size="13" fill="#e2577f">오른쪽 (0.983, −0.688)</text>
+<text x="118" y="166" font-size="22" fill="#b5651d" font-weight="700">ㅁ</text><text x="140" y="168" font-size="18" fill="#b5651d" font-weight="700">ㅇ</text><text x="90" y="168" font-size="24" fill="#b5651d" font-weight="700">ㅎ</text>
+<text x="210" y="190" font-size="13" fill="#5b6878">길이 s = 1.2</text>
+<path d="M520 250 C600 240 640 180 700 120 S780 60 830 50" fill="none" stroke="#f3c6d3" stroke-width="30" stroke-linecap="round"/>
+<path d="M540 252 C590 248 630 220 660 190" fill="none" stroke="#e0952f" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="650" y="230" font-size="13" fill="#5b6878">왼쪽이 진함 → 왼쪽으로</text>
+<text x="500" y="290" font-size="14" fill="#5b6878">두 끝을 비교하며 조금씩 돌면 굽은 길도 따라감</text>
+</svg><figcaption>더듬이 끝 좌표는 머리 방향 ± 벌어진 각도에 cos, sin을 쓰면 나옵니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>더듬이 각도를 5도까지 좁혀 보고, 90도까지 넓혀 보세요. 개미가 길을 잘 따라갈까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>왼쪽이 진하면 오른쪽으로 돌아 길 가운데를 맞추는 게 맞습니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>그럼 &#x27;왼쪽·오른쪽 뒤바꾸기&#x27;를 켜 봐. 개미가 어디로 가?</div></div><div class="say "><img src="img/cast/sia.png" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>진한 쪽을 피해서 길 밖으로 튕겨 나가요! 길 위에 있는 걸음이 97%에서 0%로 떨어져요.</div></div></div>
+  <div id="anim" data-hint="파란 점은 왼쪽, 분홍 점은 오른쪽 더듬이 끝입니다. 주황 화살표는 지금 도는 쪽입니다." data-alt="두 더듬이로 길을 더듬다 — 삼각함수 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?sensorAngle=60">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch3.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="3장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>두 귀로 소리를 듣고 소리 나는 쪽으로 고개를 돌리는 것도 같은 원리입니다. 왼쪽 귀에 조금 먼저, 조금 크게 들리면 소리는 왼쪽에 있습니다.</p></div><div><h3>현장에서는</h3><p>검은 선을 따라가는 라인트레이서 로봇은 바닥을 보는 센서 두 개의 밝기를 비교해 돕니다. 브라이텐베르크의 &#x27;탈것&#x27; 실험, 자율주행차의 차선 유지, 드론의 좌우 거리 센서가 모두 &#x27;두 센서 비교&#x27;에서 출발합니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>실제 개미의 더듬이는 냄새뿐 아니라 촉감과 맛도 느끼고, 끊임없이 움직이며 공간을 훑습니다. 여기서는 끝이 고정된 두 점으로 단순하게 봤습니다. 엔진은 가운데(머리 앞)까지 세 곳을 재고, 다음 장의 확률로 셋 중 하나를 고릅니다.</p><p class="kicker" style="margin:6px 0 0">더 읽기: Braitenberg, V. (1984) Vehicles: Experiments in Synthetic Psychology, MIT Press — 센서 두 개로 움직이는 탈것</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch03_antenna.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>x + S * np.cos(h + A)</code></td><td>왼쪽 더듬이 끝의 가로 좌표</td></tr><tr><td><code>if L &gt; R: h += turn</code></td><td>왼쪽이 진하면 왼쪽으로 돌기 (각도 늘리기)</td></tr><tr><td><code>np.exp(-((z - 2 * np.sin(x / 3)) ** 2) / 0.8)</code></td><td>굽은 냄새 길: 곡선에 가까울수록 진함</td></tr></table>
+    <pre class="code"><code># 3장 더듬이 — 머리 방향에서 ±35도, 1.2만큼 앞에 더듬이 끝이 있다. 두 끝의 냄새를 비교해 더 진한 쪽으로 돈다.
+# 실행: python ch03_antenna.py  →  ch03_antenna.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+S, A = 1.2, np.radians(35)          # 더듬이 길이, 벌어진 각도
+def tips(x, z, h):
+    return ((x + S * np.cos(h + A), z + S * np.sin(h + A)),    # 왼쪽 더듬이
+            (x + S * np.cos(h - A), z + S * np.sin(h - A)))    # 오른쪽 더듬이
+(lx, lz), (rx, rz) = tips(0, 0, 0)
+print(f&quot;머리 방향 0도: 왼쪽 끝 ({lx:.3f}, {lz:.3f}), 오른쪽 끝 ({rx:.3f}, {rz:.3f})&quot;)
+(lx, lz), (rx, rz) = tips(0, 0, np.radians(90))
+print(f&quot;머리 방향 90도: 왼쪽 끝 ({lx:.3f}, {lz:.3f}), 오른쪽 끝 ({rx:.3f}, {rz:.3f})&quot;)
+
+def trail(x, z):                    # 냄새 길: z = 2 sin(x/3) 곡선을 따라 진함
+    return np.exp(-((z - 2 * np.sin(x / 3)) ** 2) / 0.8)
+def walk(turn=0.35, steps=260, flip=False):
+    x, z, h, P = -9.0, 1.0, 0.0, []
+    for _ in range(steps):
+        (lx, lz), (rx, rz) = tips(x, z, h)
+        L, R = trail(lx, lz), trail(rx, rz)
+        if flip: L, R = R, L
+        if L &gt; R: h += turn        # 왼쪽이 진하면 왼쪽으로
+        elif R &gt; L: h -= turn
+        x += 0.1 * np.cos(h); z += 0.1 * np.sin(h); P.append((x, z))
+    return np.array(P)
+P = walk()
+on = np.mean(trail(P[:, 0], P[:, 1]) &gt; 0.5)
+Pf = walk(flip=True)
+print(f&quot;좌우를 바르게 비교: 걸음의 {on * 100:.0f}%가 냄새 길 위 (냄새 &gt; 0.5)&quot;)
+print(f&quot;좌우를 뒤바꾸면: {np.mean(trail(Pf[:, 0], Pf[:, 1]) &gt; 0.5) * 100:.0f}% — 길에서 튕겨 나감&quot;)
+
+xs = np.linspace(-10, 10, 300); zs = np.linspace(-5, 5, 160); X, Z = np.meshgrid(xs, zs)
+fig, ax = plt.subplots(figsize=(8, 4.2), dpi=110)
+ax.imshow(trail(X, Z), extent=(-10, 10, -5, 5), origin=&quot;lower&quot;, cmap=&quot;magma&quot;, aspect=&quot;auto&quot;)
+ax.plot(P[:, 0], P[:, 1], color=&quot;#7be0a8&quot;, lw=2, label=&quot;compare left vs right&quot;)
+ax.plot(Pf[:, 0], Pf[:, 1], color=&quot;#7fd3ff&quot;, lw=2, ls=&quot;--&quot;, label=&quot;left/right swapped (bug)&quot;)
+for k in range(0, len(P), 40):
+    x, z = P[k]; h = np.arctan2(*(P[min(k + 1, len(P) - 1)] - P[k])[::-1])
+    for tx, tz in tips(x, z, h): ax.plot([x, tx], [z, tz], color=&quot;white&quot;, lw=1)
+ax.legend(loc=&quot;lower right&quot;, fontsize=8); ax.set_title(&quot;Two antennae at +-35 deg, length 1.2, following a trail&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch03_antenna.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">머리 방향 0도: 왼쪽 끝 (0.983, 0.688), 오른쪽 끝 (0.983, -0.688)
+머리 방향 90도: 왼쪽 끝 (-0.688, 0.983), 오른쪽 끝 (0.688, 0.983)
+좌우를 바르게 비교: 걸음의 97%가 냄새 길 위 (냄새 &gt; 0.5)
+좌우를 뒤바꾸면: 0% — 길에서 튕겨 나감</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_06_ant/blob/main/python/notebooks/ch03_antenna.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch03_antenna.webp" alt="두 더듬이로 길을 더듬다 — 삼각함수 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch03_antenna.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;두 더듬이로 냄새 길을 따라가는 개미&#x27;를 만드는 코드를 써 줘.
+- 더듬이 길이 1.2, 벌어진 각도 35도. 머리 (x, z), 방향 h일 때 왼쪽 끝 = (x + 1.2·cos(h + 35°), z + 1.2·sin(h + 35°)), 오른쪽은 −35°.
+- 머리 방향 0도와 90도일 때 두 끝 좌표를 소수 셋째 자리까지 출력한다.
+- 냄새 길은 trail(x, z) = exp(−(z − 2·sin(x/3))² ÷ 0.8).
+- 개미를 (−9, 1), 방향 0에서 출발시켜 260걸음 걷게 한다. 한 걸음마다 두 끝의 냄새를 비교해 왼쪽이 진하면 0.35라디안 왼쪽으로, 오른쪽이 진하면 오른쪽으로 돈 뒤 0.1만큼 간다.
+- 걸음 중 냄새가 0.5보다 큰 곳에 있던 비율(%)을 출력하고, 왼쪽·오른쪽을 뒤바꾼 경우의 비율도 출력한다.
+- 그림: 냄새 지도 위에 두 경로와 몇 군데의 더듬이 선을 그린다. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>왼쪽과 오른쪽의 부호를 뒤바꾸는지(h − θ를 왼쪽으로) — 그러면 진한 쪽을 피해 가서 길 위 비율이 0% 근처가 됩니다.</li><li>35를 도 그대로 cos에 넣는지 — np.cos는 라디안을 받으므로 np.radians(35)로 바꿔야 끝 좌표가 (0.983, 0.688)이 됩니다.</li><li>머리 방향 h를 빼먹고 늘 (x + 1.2·cos 35°, …)로 계산하는지 — 개미가 돌아도 더듬이는 오른쪽만 봐서, 90도일 때 좌표가 (−0.688, 0.983)이 나오지 않습니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch03 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 가로 1.2 × 0.819 = 0.983, 세로 1.2 × 0.574 = 0.688입니다. 왼쪽은 각도가 +35°라 세로가 양수예요." data-wrong="가로는 cos, 세로는 sin이에요. 왼쪽은 각도가 +35°라 세로가 양수입니다."><b>질문 1. 머리가 0도(오른쪽)를 향할 때 길이 1.2, 각도 35도인 왼쪽 더듬이 끝은? (cos 35° ≈ 0.819, sin 35° ≈ 0.574)</b><div class="opts"><button class="opt" data-ok="1">(0.983, 0.688)</button><button class="opt" data-ok="0">(0.688, 0.983)</button><button class="opt" data-ok="0">(0.983, −0.688)</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 두 끝이 거의 같은 자리라 차이가 작아서, 길이 굽을 때 늦게 알아챕니다." data-wrong="두 더듬이 끝이 거의 붙어 있으면 두 냄새 값이 어떨지 생각해 보세요."><b>질문 2. 더듬이 각도를 5도로 아주 좁히면 어떻게 될까요?</b><div class="opts"><button class="opt" data-ok="0">길을 더 잘 따라간다</button><button class="opt" data-ok="1">두 끝 냄새 차이가 작아 굽은 길에서 놓치기 쉽다</button><button class="opt" data-ok="0">개미가 멈춘다</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 왼쪽은 h + θ = 90 + 35 = 125도입니다. 그래서 끝 좌표가 (−0.688, 0.983)이에요." data-wrong="왼쪽 더듬이는 머리 방향에 θ를 더한 각도예요."><b>질문 3. 머리 방향 h = 90도, θ = 35도일 때 왼쪽 더듬이의 각도는?</b><div class="opts"><button class="opt" data-ok="0">55도</button><button class="opt" data-ok="1">125도</button><button class="opt" data-ok="0">90도</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch03.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>더듬이 둘로 길을 따라갈 수 있습니다. 그런데 갈림길에서 두 길 모두 냄새가 나면 어떻게 할까요? 늘 진한 쪽만 가면 될까요? 다음 장에서 &#x27;확률로 고르기&#x27;를 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch02.html"><small>← 앞 장</small>2장 증발</a><a class="next" href="ch04.html"><small>다음 장 →</small>4장 갈림길 확률</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>삼각비</dt><dd>각도에서 가로(cos)와 세로(sin) 길이의 비를 정하는 값</dd><dt>센서 비교 조향</dt><dd>좌우 센서 두 개의 값을 비교해 큰 쪽(또는 작은 쪽)으로 도는 방법</dd><dt>더듬이</dt><dd>곤충 머리의 감각 기관. 냄새·촉감·맛을 느낌</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/ant-core.js">ant-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch03.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

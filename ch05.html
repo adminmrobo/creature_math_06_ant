@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5장 짧은 길이 이기는 이유 — 되먹임 · 개미 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="집과 먹이 사이에 짧은 다리와 긴 다리를 놓으면, 처음엔 반반이던 개미가 점점 짧은 다리로 모입니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="5장 짧은 길이 이기는 이유 — 되먹임">
+<meta property="og:description" content="집과 먹이 사이에 짧은 다리와 긴 다리를 놓으면, 처음엔 반반이던 개미가 점점 짧은 다리로 모입니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_06_ant/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "짧은 길이 이기는 이유 — 되먹임", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "개미 수학 연구실"}, "teaches": ["양의 되먹임", "두 다리 실험", "점화식"], "url": "https://adminmrobo.github.io/creature_math_06_ant/ch05.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 무작위 걷기</a><a href="ch02.html">2 증발</a><a href="ch03.html">3 더듬이</a><a href="ch04.html">4 갈림길 확률</a><a href="ch05.html" class=on>5 되먹임</a><a href="ch06.html">6 균형</a><a href="ch07.html">7 최단 경로</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">개미 수학 연구실 · 5장</div>
+<h1>짧은 길이 이기는 이유 — 되먹임</h1>
+<figure class="hero"><img src="img/preview_bridge.webp" alt="두 갈래 다리: 바위벽의 가까운 틈(짧은 길)과 먼 틈(긴 길). 개미 대부분이 짧은 틈으로 다닌다." width="1200" height="675"><figcaption>두 갈래 다리: 바위벽의 가까운 틈(짧은 길)과 먼 틈(긴 길). 개미 대부분이 짧은 틈으로 다닌다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 집과 먹이 사이에 짧은 다리와 긴 다리를 놓으면, 처음엔 반반이던 개미가 점점 짧은 다리로 모입니다.</li><li><b>왜 중요한가:</b> 짧은 다리는 같은 시간에 더 자주 오갈 수 있어 냄새가 더 빨리 쌓이고, 냄새가 진하니 더 많이 고르고, 그러면 더 쌓입니다. 이 되먹임이 &#x27;짧은 길 찾기&#x27;의 비밀입니다.</li><li><b>현장에서는:</b> 인기 있는 가게에 줄이 더 길어지는 일, 많이 밟힌 잔디밭에 길이 나는 일, 소셜 미디어의 쏠림이 같은 되먹임입니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 무작위 걷기</span><i>→</i><span class="">2 증발</span><i>→</i><span class="">3 더듬이</span><i>→</i><span class="">4 갈림길 확률</span><i>→</i><span class="on">5 되먹임</span><i>→</i><span class="">6 균형</span><i>→</i><span class="">7 최단 경로</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 공원 잔디밭에 사람들이 다니는 지름길이 생기는 걸 본 적 있나요?</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>네! 한두 사람이 가로질러 가면 풀이 눕고, 그걸 보고 또 사람들이 그리로 가서 길이 돼요.</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>바로 그겁니다. 개미는 아무도 &#x27;짧은 길로 가자&#x27;고 말하지 않는데, 무리 전체가 짧은 길을 고릅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 개미 한 마리는 두 길의 길이를 비교할 수 없습니다. 지도도 자도 없습니다. 그런데 무리는 짧은 길을 찾아냅니다.</p>
+      <p><b>앞 방법의 한계</b> — 개미마다 두 길을 다 걸어 보고 비교하게 하면 시간이 두 배로 들고, 길을 기억하는 머리도 필요합니다.</p>
+      <p><b>해법</b> — 길을 걸을 때마다 냄새를 남기기만 하면 됩니다. 짧은 길은 한 번 왕복이 빨리 끝나, 같은 시간에 더 많은 개미가 지나가며 냄새를 쌓습니다. 냄새가 진하면 4장의 확률로 더 많이 고르고, 그만큼 더 진해집니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 눈사람을 굴리면 클수록 눈이 더 많이 붙어 더 빨리 커지는 것과 같습니다. 조금 앞선 쪽이 점점 더 앞서 갑니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> τ가 왼쪽에도 오른쪽에도 있어요. &#x27;←&#x27;는 무슨 뜻이에요?</div></div>
+      <p class="school">학교 수학으로 보면: 수열(점화식), 비례와 반비례</p>
+      <div class="formula">매 회: 짧은 길 τS ← 0.9 × τS + (짧은 길로 간 개미 수) ÷ 1<br>      긴 길 τL ← 0.9 × τL + (긴 길로 간 개미 수) ÷ 2<br>다음 회 확률은 4장 식 (k = 1, α = 2)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>←</b></td><td>오른쪽으로 계산한 새 값을 왼쪽에 넣기. 지난 회 값에서 이번 회 값을 만듦</td></tr><tr><td><b>0.9 ×</b></td><td>2장의 증발. 지난 냄새의 90%가 남음</td></tr><tr><td><b>÷ 길이</b></td><td>같은 시간에 오가는 횟수는 길이에 반비례. 긴 길(길이 2)은 반만 쌓임</td></tr><tr><td><b>개미 수</b></td><td>10마리 중 4장 확률로 그 길을 고른 수</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>1회: 둘 다 냄새 0이라 반반 → 짧은 길 10 × 0.5 ÷ 1 = <b>5</b>, 긴 길 10 × 0.5 ÷ 2 = <b>2.5</b></li><li>2회: p = (1 + 5)² ÷ ((1 + 5)² + (1 + 2.5)²) = 36 ÷ 48.25 = <b>0.746</b></li><li>3회 <b>0.892</b>, 5회 <b>0.974</b>, 10회 <b>0.997</b> — 거의 모두 짧은 길</li><li>길이가 같으면 평균은 계속 0.5. 그래도 개미 하나하나가 확률로 고르는 실험을 200번 하면 97%가 한쪽으로 쏠림</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.png" alt="모아"><div><b>모아</b> 길이 차이는 조금인데, 되먹임이 몇 번 돌면 확 갈리네요. 길이가 같으면 우연이 어느 쪽인지 정하고요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="집과 먹이 사이 짧은 위 다리와 긴 아래 다리, 그 아래 냄새가 쌓이고 더 많이 고르고 다시 더 쌓이는 되먹임 고리">
+<rect width="860" height="300" fill="#fff"/>
+<rect x="30" y="110" width="60" height="40" rx="10" fill="#8a6fd1"/><text x="46" y="136" font-size="15" fill="#fff">집</text>
+<rect x="420" y="110" width="70" height="40" rx="10" fill="#2e9d6a"/><text x="436" y="136" font-size="15" fill="#fff">먹이</text>
+<path d="M90 125 C180 60 330 60 420 125" fill="none" stroke="#e2577f" stroke-width="16"/>
+<path d="M90 140 C120 280 390 280 420 140" fill="none" stroke="#f3c6d3" stroke-width="5"/>
+<text x="210" y="70" font-size="14" fill="#e2577f">짧은 길 (길이 1)</text><text x="200" y="262" font-size="14" fill="#5b6878">긴 길 (길이 2)</text>
+<g font-size="14" fill="#1b2430"><rect x="560" y="40" width="220" height="36" rx="18" fill="#fde8ee"/><text x="584" y="64">짧은 길에 냄새가 더 쌓임</text>
+<rect x="560" y="132" width="220" height="36" rx="18" fill="#eef5fb"/><text x="584" y="156">진하니 더 많이 고름 (4장)</text>
+<rect x="560" y="224" width="220" height="36" rx="18" fill="#fff4e3"/><text x="584" y="248">같은 시간에 더 자주 오감</text></g>
+<path d="M800 64 C850 100 850 120 790 150" fill="none" stroke="#e0952f" stroke-width="2.5" marker-end="url(#a5)"/>
+<path d="M790 160 C850 190 850 220 790 242" fill="none" stroke="#e0952f" stroke-width="2.5" marker-end="url(#a5)"/>
+<path d="M556 242 C500 200 500 100 556 64" fill="none" stroke="#e0952f" stroke-width="2.5" marker-end="url(#a5)"/>
+<defs><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#e0952f"/></marker></defs>
+</svg><figcaption>쌓임 → 더 많이 고름 → 더 자주 오감 → 더 쌓임. 고리가 한 번 돌 때마다 짧은 길이 더 앞섭니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>긴 길을 짧은 길의 2배로 두고 지켜보세요. 짧은 길을 고를 확률(오른쪽 그래프)이 어떻게 변할까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>개미들이 길이를 재서 짧은 쪽을 고르는 겁니다. 그러니 길이가 같으면 영원히 반반입니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>&#x27;긴 길 ÷ 짧은 길&#x27;을 1로 내려 봐. 정말 반반으로 남아?</div></div><div class="say "><img src="img/cast/moa.png" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>아니요, 한쪽으로 쏠려요! 처음에 우연히 조금 앞선 쪽이 이겨요. 개미는 길이를 재는 게 아니었어요.</div></div></div>
+  <div id="anim" data-hint="긴 길의 배율과 개미 수를 바꿔 보세요. 60초가 지나면 처음부터 다시 합니다." data-alt="짧은 길이 이기는 이유 — 되먹임 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?bridge=1">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch5.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch5.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="5장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>잔디밭의 지름길, 붐비는 식당에 사람이 더 몰리는 일, 많이 팔린 책이 더 잘 보이는 자리에 놓여 더 팔리는 일이 모두 되먹임입니다. 되먹임은 좋은 길을 빨리 찾게도 하지만, 처음의 우연을 굳혀 버리기도 합니다.</p></div><div><h3>현장에서는</h3><p>두 다리 실험은 실제 아르헨티나개미로 한 유명한 실험입니다(Goss 외, 1989). 인터넷 라우팅에서 빠른 경로에 신호를 더 보내는 방법(AntNet), 시장 점유율의 쏠림을 설명하는 경제학 모형, 신경망의 &#x27;함께 켜지면 함께 강해지는&#x27; 학습 규칙이 같은 되먹임입니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>실제 실험에서는 짧은 다리를 나중에 놓으면 개미들이 이미 굳은 긴 다리를 계속 쓰는 경우가 많았습니다. 되먹임이 강하면 늦게 나온 좋은 길을 놓칩니다. 이 모형은 개미 수, 걸음 속도, 증발을 모두 같게 두고 &#x27;1회&#x27;라는 단위로 단순하게 셌습니다.</p><p class="kicker" style="margin:6px 0 0">실험 원문: Goss, S., Aron, S., Deneubourg, J.-L. & Pasteels, J. M. (1989) Self-organized shortcuts in the Argentine ant, Naturwissenschaften 76</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch05_bridge.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>ts = 0.9 * ts + ants * p / Ls</code></td><td>짧은 길: 증발 + 이번 회에 쌓인 양 (길이로 나눔)</td></tr><tr><td><code>tl = 0.9 * tl + ants * (1 - p) / Ll</code></td><td>긴 길: 나머지 개미, 길이 2로 나눔</td></tr><tr><td><code>rng.binomial(ants, p)</code></td><td>개미 하나하나가 확률로 고른 결과 (우연 포함)</td></tr></table>
+    <pre class="code"><code># 5장 짧은 길이 이기는 이유 — 두 다리 실험. 짧은 길은 같은 시간에 더 자주 왕복해 냄새가 더 빨리 쌓인다(되먹임).
+# 매 회: τ ← 0.9 × τ + (그 길로 간 개미 수) ÷ (길이),  다음 회 확률은 4장 식 (k = 1, α = 2)
+# 실행: python ch05_bridge.py  →  ch05_bridge.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def p_choose(ta, tb, k=1.0, a=2.0):
+    return (k + ta) ** a / ((k + ta) ** a + (k + tb) ** a)
+def bridge(Ls=1.0, Ll=2.0, ants=10, rounds=30):
+    ts = tl = 0.0; P = []
+    for _ in range(rounds):
+        p = p_choose(ts, tl); P.append(p)
+        ts = 0.9 * ts + ants * p / Ls
+        tl = 0.9 * tl + ants * (1 - p) / Ll
+    return np.array(P), ts, tl
+P, ts, tl = bridge()
+print(f&quot;1회: 짧은 길 확률 {P[0]:.3f} → 짧은 길 냄새 {10 * 0.5 / 1:.1f}, 긴 길 냄새 {10 * 0.5 / 2:.1f}&quot;)
+for r in (2, 3, 5, 10, 20):
+    print(f&quot;{r:&gt;2}회: 짧은 길을 고를 확률 {P[r - 1]:.3f}&quot;)
+print(f&quot;30회 뒤 냄새: 짧은 길 {ts:.1f}, 긴 길 {tl:.2f}&quot;)
+Pe, _, _ = bridge(Ll=1.0)
+print(f&quot;두 길 길이가 같으면(평균만 보면) 확률은 계속 {Pe[-1]:.3f} — 한쪽이 이기려면 우연이 필요&quot;)
+
+rng = np.random.default_rng(11)
+def bridge_random(Ls, Ll, ants=10, rounds=30):
+    ts = tl = 0.0
+    for _ in range(rounds):
+        n = rng.binomial(ants, p_choose(ts, tl))     # 개미 한 마리씩 확률로 고름
+        ts = 0.9 * ts + n / Ls; tl = 0.9 * tl + (ants - n) / Ll
+    return p_choose(ts, tl)
+same = [bridge_random(1, 1) for _ in range(200)]
+diff = [bridge_random(1, 2) for _ in range(200)]
+print(f&quot;같은 길이, 200번 실험: 한쪽이 90% 넘게 이긴 실험 {np.mean([max(s, 1 - s) &gt; 0.9 for s in same]) * 100:.0f}%&quot;)
+print(f&quot;길이 1 대 2, 200번 실험: 짧은 길이 90% 넘게 이긴 실험 {np.mean([d &gt; 0.9 for d in diff]) * 100:.0f}%&quot;)
+
+fig, ax = plt.subplots(figsize=(6.4, 4), dpi=110)
+ax.plot(np.arange(1, 31), P, &quot;o-&quot;, color=&quot;#2f7fb8&quot;, lw=2, label=&quot;short 1 vs long 2&quot;)
+for k in range(6):
+    ts = tl = 0.0; Q = []
+    for _ in range(30):
+        Q.append(p_choose(ts, tl)); n = rng.binomial(10, Q[-1]); ts = 0.9 * ts + n; tl = 0.9 * tl + (10 - n)
+    ax.plot(np.arange(1, 31), Q, color=&quot;#e0952f&quot;, alpha=.45, lw=1, label=&quot;equal lengths (random runs)&quot; if k == 0 else None)
+ax.axhline(0.5, color=&quot;#5b6878&quot;, ls=&quot;:&quot;); ax.set_ylim(0, 1.02)
+ax.set_xlabel(&quot;round&quot;); ax.set_ylabel(&quot;probability of choosing branch 1&quot;); ax.legend(fontsize=8)
+ax.set_title(&quot;Double bridge: positive feedback picks the short branch&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch05_bridge.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">1회: 짧은 길 확률 0.500 → 짧은 길 냄새 5.0, 긴 길 냄새 2.5
+ 2회: 짧은 길을 고를 확률 0.746
+ 3회: 짧은 길을 고를 확률 0.892
+ 5회: 짧은 길을 고를 확률 0.974
+10회: 짧은 길을 고를 확률 0.997
+20회: 짧은 길을 고를 확률 1.000
+30회 뒤 냄새: 짧은 길 95.2, 긴 길 0.28
+두 길 길이가 같으면(평균만 보면) 확률은 계속 0.500 — 한쪽이 이기려면 우연이 필요
+같은 길이, 200번 실험: 한쪽이 90% 넘게 이긴 실험 97%
+길이 1 대 2, 200번 실험: 짧은 길이 90% 넘게 이긴 실험 98%</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_06_ant/blob/main/python/notebooks/ch05_bridge.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch05_bridge.webp" alt="짧은 길이 이기는 이유 — 되먹임 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch05_bridge.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 &#x27;개미 두 다리 실험&#x27;의 간단한 모형을 만드는 코드를 써 줘.
+- 짧은 길 길이 1, 긴 길 길이 2. 매 회 개미 10마리가 나간다.
+- 짧은 길을 고를 확률 p = (1 + τS)² ÷ ((1 + τS)² + (1 + τL)²).
+- 매 회 τS ← 0.9·τS + 10·p ÷ 1, τL ← 0.9·τL + 10·(1 − p) ÷ 2. 처음 τ는 둘 다 0.
+- 1, 2, 3, 5, 10, 20회의 p를 소수 셋째 자리까지, 30회 뒤 두 냄새를 출력한다.
+- 길이가 같을 때(1과 1) 평균 모형의 30회 뒤 p도 출력한다.
+- 난수 씨앗 11로, 개미 수를 이항분포로 뽑는 실험을 길이 같음/1 대 2 각각 200번 하고, 한쪽이 90% 넘게 이긴 비율을 출력한다.
+- 그림: 회차별 p 곡선과, 길이가 같을 때의 무작위 실험 6줄. 그래프 글자는 영어로.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>길이로 나누지 않고 개미 수만 더하는지 — 그러면 1회 뒤 두 냄새가 5와 5로 같아 p가 계속 0.5에 머뭅니다.</li><li>증발(0.9 ×)을 빼먹는지 — 결과는 비슷해 보여도 30회 뒤 짧은 길 냄새가 95.2가 아니라 300 가까이로 끝없이 커집니다.</li><li>확률을 4장 식이 아니라 단순 비율 τS ÷ (τS + τL)로 쓰는지 — 처음 τ가 0일 때 0으로 나누기 오류가 납니다. k = 1이 그걸 막아 줍니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch05 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 5 ÷ 1 = 5, 5 ÷ 2 = 2.5. 같은 시간에 긴 길은 반만 오가니 반만 쌓입니다." data-wrong="개미 수를 길이로 나눠야 해요. 긴 길은 왕복에 두 배 걸려서 같은 시간에 반만 쌓여요."><b>질문 1. 1회째 개미 10마리가 반반 나뉘었습니다. 짧은 길(길이 1)과 긴 길(길이 2)에 쌓인 냄새는?</b><div class="opts"><button class="opt" data-ok="0">5와 5</button><button class="opt" data-ok="1">5와 2.5</button><button class="opt" data-ok="0">10과 5</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 냄새 5와 2.5에서 36 ÷ 48.25 = 0.746입니다." data-wrong="1회 뒤 냄새 5와 2.5를 4장 식에 넣어 보세요: (1 + 5)²과 (1 + 2.5)²."><b>질문 2. 두 다리 모형에서 2회째 짧은 길을 고를 확률은 약 얼마였나요?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">0.746</button><button class="opt" data-ok="0">0.997</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 200번 실험의 97%에서 한쪽이 90% 넘게 이겼습니다. 어느 쪽인지는 그때그때 달라요." data-wrong="개미 하나하나가 확률로 고르면 작은 차이가 생기고, 되먹임이 그 차이를 키워요."><b>질문 3. 두 다리의 길이가 같으면 어떻게 될까요?</b><div class="opts"><button class="opt" data-ok="0">영원히 반반</button><button class="opt" data-ok="1">우연히 앞선 쪽으로 대부분 쏠린다</button><button class="opt" data-ok="0">개미가 다리를 건너지 않는다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>짧은 길이 이깁니다. 그런데 먹이가 다 떨어지거나 자리를 옮기면, 굳어 버린 옛길은 어떻게 될까요? 다음 장에서 &#x27;쌓임과 날아감의 균형&#x27;을 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch04.html"><small>← 앞 장</small>4장 갈림길 확률</a><a class="next" href="ch06.html"><small>다음 장 →</small>6장 균형</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>양의 되먹임</dt><dd>결과가 원인을 더 키워, 앞선 쪽이 점점 더 앞서는 고리</dd><dt>두 다리 실험</dt><dd>집과 먹이 사이에 길이가 다른 다리 둘을 놓고 개미가 어느 쪽으로 모이는지 본 실험</dd><dt>점화식</dt><dd>앞의 값으로 다음 값을 만드는 식. τ(n+1) = 0.9·τ(n) + 쌓인 양</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/ant-core.js">ant-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>
