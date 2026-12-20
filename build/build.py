@@ -339,7 +339,7 @@ def index_page():
   </div>"""
     if exists("video/shorts/short_ch1.mp4"):
         vid += '\n  <p style="font-size:14px;margin-top:12px">장별 15초 쇼츠: ' + " · ".join(f'<a href="video/shorts/short_ch{k}.mp4">{k}장</a>' for k in range(1, 8)) + ' (각 장 페이지 실험 아래에도 있습니다)</p>'
-    refs = "".join(f'<li><span class="rch">{n}장</span> <a href="{u}">{E(t)}</a><small>{E(why)}</small></li>' for n, t, u, why in REFS)
+    refs = "".join(f'<tr><td>{n}장</td><td><a href="{u}">{E(t)}</a></td><td>{E(why)}</td></tr>' for n, t, u, why in REFS)
     series = " · ".join(f'<a href="{u}">{E(t)}</a>' if u else f'<b>{E(t)}</b>' for t, u in SERIES_LINKS)
     return head + f"""</style>
 </head>
@@ -383,9 +383,12 @@ def index_page():
 
   {gal}
 
-  <h2 id="refs">함께 보면 좋은 참고 학습</h2>
-  <p class="toc-lead">이 연구실의 수학을 다른 각도에서 다룬 해설입니다. 장 번호는 이어지는 장입니다. 전체 목록은 <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz · Article &amp; Study</a>와 <a href="https://adminmrobo.github.io/">adminmrobo.github.io</a>에 있습니다.</p>
-  <ul class="refs">{refs}</ul>
+  <h2 id="more">참고 학습 — 함께 읽으면 좋은 글</h2>
+  <p style="font-size:14px;color:var(--sub);margin:0 0 8px">같은 연구실의 다른 해설 가운데, 이 편의 장과 이어지는 글을 골랐습니다(목록 기준 2026-12-19).</p>
+  <table class="refs">
+    <tr><th>장</th><th>글</th><th>이어지는 점</th></tr>{refs}
+  </table>
+  <p style="font-size:14px;margin-top:10px"><b>더 보기</b>: <a href="https://adminmrobo.github.io/">adminmrobo.github.io 전체 해설</a> · <a href="https://ahnboat.xyz/articlestudy/">ahnboat.xyz 글 모음 (Article &amp; Study)</a></p>
 
   <h2>연구실 식구</h2>
   <div class="crew">
