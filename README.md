@@ -62,7 +62,11 @@ python3 -m http.server 8000
 
 ## 그림
 
-표지와 장면 그림 4장은 GPT 이미지 생성(CHIBI 스타일)으로 만듭니다. 요청 목록은 `img/jobs/gpt_jobs_r1.jsonl`이고, 연구실 공통 수위 기준을 따릅니다. 그림이 들어오기 전에는 첫 화면과 장 페이지에 3D 놀이터 캡처가 대신 표시됩니다.
+`img/`의 표지와 장면 그림 4장은 GPT 이미지 생성(CHIBI 스타일)으로 만들었습니다(요청 목록 `img/jobs/gpt_jobs_r1.jsonl`, 개미 봇 설정 시트 `img/refs/ref_antbot_sheet.png`). 연구실 공통 수위 기준을 따랐습니다.
+
+![연구실 식구 표지](img/cover_ant.webp)
+
+![모아가 놓은 짧은 다리와 긴 다리 가운데 개미 봇들이 짧은 다리로 건너는 장면](img/scene_03_moa_bridge.webp)
 
 ## 참고
 
