@@ -51,6 +51,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="css/lab.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "여러 곳을 들르는 가장 짧은 길 — 경우의 수와 개미 군집 최적화", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "개미 수학 연구실"}, "teaches": ["외판원 문제", "팩토리얼", "개미 군집 최적화"], "url": "https://adminmrobo.github.io/creature_math_06_ant/ch07.html"}</script>
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Chương 7 Đường ngắn nhất đi qua nhiều nơi — đếm trường hợp và tối ưu đàn kiến · Phòng thí nghiệm Toán học Kiến">
 <meta name="dc.title" content="Chương 7 Đường ngắn nhất đi qua nhiều nơi — đếm trường hợp và tối ưu đàn kiến · Phòng thí nghiệm Toán học Kiến">
@@ -100,7 +101,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <table class="parts"><tr><th>Mảnh ghép</th><th>Cách đọc và ý nghĩa</th></tr><tr><td><b>n!</b></td><td>n × (n − 1) × … × 1. 5! = 120</td></tr><tr><td><b>(n − 1)! ÷ 2</b></td><td>Cố định nhà làm điểm xuất phát nên (n − 1)!, và đi ngược lại cũng cùng một đường nên ÷ 2</td></tr><tr><td><b>τ(i, j)</b></td><td>Mùi trên đường nối chỗ i và j</td></tr><tr><td><b>β (bê-ta)</b></td><td>Mức độ thích chỗ gần. Bằng 0 thì không xét khoảng cách, chỉ xét mùi</td></tr><tr><td><b>1 ÷ độ dài một vòng</b></td><td>Con kiến đi ngắn hơn để lại nhiều mùi hơn (chương 5)</td></tr></table>
       <h3 style="margin-top:12px">Thử tính bằng số</h3>
       <ul class="calc"><li>4 chỗ: 3! ÷ 2 = <b>3</b> cách, 5 chỗ: 4! ÷ 2 = <b>12</b> cách, 8 chỗ: <b>2.520</b> cách</li><li>10 chỗ (nhà + 9 chỗ thức ăn): 9! ÷ 2 = <b>181.440</b> cách — đếm hết thì đường ngắn nhất là <b>50,68</b></li><li>20 chỗ: 19! ÷ 2 = <b>60.822.550.204.416.000</b> cách (khoảng 6 tỉ tỉ)</li><li>10 con kiến × <b>17</b> lần = <b>170</b> lần đi, tìm ra 50,68 (đường tốt nhất của lần đầu là 68,13)</li></ul>
-      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru:</b> Thay vì đếm hết 18 vạn cách, mình chỉ thử 170 lần mà vẫn ra cùng đáp án. Hóa ra mùi nào cũng gom lại những “ký ức tốt” về đường đi.</div></div>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> Thay vì đo hết 180.000 khả năng, mới đi thử 170 lượt mà đã ra cùng một đáp án. Ra là mùi hương gom lại những "ký ức tốt" nhỉ.</div></div>
     </div>
   </div>
   <p class="relax">Bạn có thể dừng ở đây một chút. Phép tính trên sẽ xuất hiện lại đúng giá trị đó trong bảng thí nghiệm và code Python bên dưới.</p>

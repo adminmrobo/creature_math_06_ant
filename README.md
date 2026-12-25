@@ -251,7 +251,7 @@ The cover and four scene illustrations in `img/` were made with GPT image genera
 | `js/ant-render.js` | 用 Three.js 为每个点绘制字符并加上光晕效果 |
 | `js/vendor/three/` | Three.js r187 (MIT) — 随包提供，无需联网即可打开 |
 
-蚂蚁由头 ㅇ、胸 ㅁ、腹 ㅎ，脚 ㅣ 组成，气味的路线用数字 0~9 表示。走近看就能看到。
+蚂蚁由头 ㅇ · 胸 ㅁ · 腹 ㅎ 和腿 ㅣ 组成，气味路径则是数字 0~9。凑近看就能看到。
 
 ![靠近观看](img/preview_zoom.webp)
 
@@ -457,7 +457,7 @@ Bu seriyani koreys asl nusxasi va 6 ta chet el tilidagi variantda koʻrish mumki
 | `js/ant-render.js` | Three.js bilan har bir nuqtaga harf chizilib, nur porlashi qoʻshiladi |
 | `js/vendor/three/` | Three.js r187 (MIT) — internet ulanmasdan ham ochilishi uchun birga joylashtirilgan |
 
-Chumolilar boshi ㅇ · ko‘kragi ㅁ · qorni ㅎ, oyoqlari ㅣ bilan, hid yo‘llari esa 0~9 raqamlari bilan ifodalangan. Yaqinroq borsangiz, ko‘rinadi.
+Chumoli boshi ㅇ · koʻkragi ㅁ · qorni ㅎ va ㅣ oyoqlaridan, hid izi esa 0–9 raqamlaridan yasalgan. Yaqinroq borsangiz, koʻrasiz.
 
 ![Yaqindan koʻrish](img/preview_zoom.webp)
 
@@ -509,10 +509,10 @@ Manzil oxiriga `?n=300` qoʻshsangiz 300 chumoli bilan, `?bridge=1` qoʻshsangiz
 
 ## Adabiyot
 
-- Deneubourg, J.-L., Aron, S., Goss, S. & Pasteels, J. M. (1990). The self-organizing exploratory pattern of the Argentine ant. *Journal of Insect Behavior* 3, 159–168. — ayrilish joyidagi tanlov ehtimoli
-- Goss, S., Aron, S., Deneubourg, J.-L. & Pasteels, J. M. (1989). Self-organized shortcuts in the Argentine ant. *Naturwissenschaften* 76, 579–581. — ikki tarmoqli tajriba
-- Dorigo, M., Maniezzo, V. & Colorni, A. (1996). Ant System: optimization by a colony of cooperating agents. *IEEE Trans. SMC-B* 26(1), 29–41. — chumolilar koloniyasi optimallashtirishi
-- Pearson, K. (1905). The Problem of the Random Walk. *Nature* 72, 294. — tasodifiy yurish
+- Deneubourg, J.-L., Aron, S., Goss, S. & Pasteels, J. M. (1990). The self-organizing exploratory pattern of the Argentine ant. *Journal of Insect Behavior* 3, 159–168. — ikki yo'lda tanlash ehtimoli
+- Goss, S., Aron, S., Deneubourg, J.-L. & Pasteels, J. M. (1989). Self-organized shortcuts in the Argentine ant. *Naturwissenschaften* 76, 579–581. — ikki ko'prikli tajriba
+- Dorigo, M., Maniezzo, V. & Colorni, A. (1996). Ant System: optimization by a colony of cooperating agents. *IEEE Trans. SMC-B* 26(1), 29–41. — chumolilar koloniyasi bilan optimallashtirish
+- Pearson, K. (1905). The Problem of the Random Walk. *Nature* 72, 294. — 무작위 걷기
 - three.js — https://threejs.org (MIT)
 
 ---
@@ -560,7 +560,7 @@ Manzil oxiriga `?n=300` qoʻshsangiz 300 chumoli bilan, `?bridge=1` qoʻshsangiz
 | `js/ant-render.js` | Three.js: каждая точка выводится как символ, с ореолом свечения |
 | `js/vendor/three/` | Three.js r187 (MIT) — включён в комплект, чтобы открываться без интернета |
 
-Муравей устроен так: голова — ㅇ, грудь — ㅁ, брюшко — ㅎ, ноги — ㅣ, а следы запаха — цифры от 0 до 9. Подойдите поближе — и всё станет видно.
+Муравей состоит из головы ㅇ · груди ㅁ · брюшка ㅎ и ножек ㅣ, а тропа запаха — из цифр 0–9. Если подойти поближе, всё видно.
 
 ![Крупный план](img/preview_zoom.webp)
 
@@ -663,7 +663,7 @@ Loạt bài này có bản gốc tiếng Hàn và 6 bản tiếng nước ngoài
 | `js/ant-render.js` | Vẽ bằng Three.js từng chấm chữ và thêm hiệu ứng tỏa sáng |
 | `js/vendor/three/` | Three.js r187 (MIT) — đi kèm để mở được cả khi không có Internet |
 
-Kiến được tạo từ đầu ㅇ · ngực ㅁ · bụng ㅎ, chân ㅣ, và đường mùi bằng số 0~9. Lại gần sẽ thấy rõ.
+Kiến gồm đầu ㅇ · ngực ㅁ · bụng ㅎ và chân ㅣ, còn vệt mùi là các chữ số 0~9. Lại gần là sẽ thấy.
 
 ![Nhìn gần](img/preview_zoom.webp)
 
