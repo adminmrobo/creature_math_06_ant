@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "playground.html", "en": "playground.en.html", "zh": "playground.zh.html", "ja": "playground.ja.html", "uz": "playground.uz.html", "ru": "playground.ru.html", "vi": "playground.vi.html"}, "cur": "uz", "auto": true, "key": "creature_math_06_ant_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg">
+<title>Chumoli oʻyin maydoni · creature_math_06_ant</title>
+<meta name="author" content="Ahn Sangsun (M-Robo kompaniyasi rahbari)">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; --amber:#e0952f; --coral:#e2577f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+  header { padding:22px 28px 10px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:-0.3px; }
+  header p { margin:6px 0 0; color:var(--sub); font-size:14px; }
+  .wrap { display:grid; grid-template-columns: minmax(0,1fr) 330px; gap:22px; padding:10px 28px 28px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .stage { position:relative; height:min(78vh, 860px); min-height:460px; border-radius:16px; overflow:hidden; background:#02060b; box-shadow:0 6px 24px rgba(10,30,50,.18); }
+  .stage canvas { display:block; cursor:grab; }
+  .status { margin-top:10px; font-family:'JetBrains Mono','D2Coding',ui-monospace,monospace; font-size:13px; color:var(--sub); display:flex; flex-wrap:wrap; gap:18px; }
+  .status b { color:var(--ink); font-weight:600; }
+  .status .live { color:var(--accent); }
+  .panel { border:1px solid var(--line); border-radius:14px; padding:16px 16px 10px; align-self:start; }
+  .panel h2 { font-size:15px; margin:0 0 4px; }
+  .panel h2 + p { margin:0 0 12px; font-size:12.5px; color:var(--sub); line-height:1.5; }
+  .group { border-top:1px solid var(--line); padding:10px 0 4px; }
+  .group h3 { margin:0 0 6px; font-size:12.5px; color:var(--sub); font-weight:600; }
+  .row { margin:8px 0 10px; }
+  .row label { display:flex; justify-content:space-between; font-size:13px; }
+  .row label code { font-size:11.5px; color:var(--sub); margin-left:6px; }
+  .row label span.v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .row input[type=range] { width:100%; accent-color:var(--accent); }
+  .row small.hint { display:block; font-size:11.5px; color:var(--sub); line-height:1.45; margin-top:-2px; }
+  .row small.hint a { color:var(--accent); }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
+  button { border:1px solid var(--line); background:#f7f9fb; color:var(--ink); border-radius:8px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  canvas#graph { width:100%; height:86px; display:block; border:1px solid var(--line); border-radius:8px; background:#fbfcfd; }
+  .hint { font-size:12px; color:var(--sub); line-height:1.5; margin:6px 0 0; }
+  footer { padding:0 28px 26px; font-size:12px; color:var(--sub); }
+  footer a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./js/vendor/three/build/three.module.js",
+  "three/addons/": "./js/vendor/three/addons/"
+} }
+</script>
+<link rel="icon" href="img/favicon.svg">
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chumoli oʻyin maydoni · creature_math_06_ant">
+<meta name="dc.title" content="Chumoli oʻyin maydoni · creature_math_06_ant">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="1-bob: Yo‘l bilmasang, istalgan tomonga — tasodifiy yurish · Chumolilar matematikasi laboratoriyasi">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="playground.html"><link rel="alternate" hreflang="en" href="playground.en.html"><link rel="alternate" hreflang="zh-CN" href="playground.zh.html"><link rel="alternate" hreflang="ja" href="playground.ja.html"><link rel="alternate" hreflang="uz" href="playground.uz.html"><link rel="alternate" hreflang="ru" href="playground.ru.html"><link rel="alternate" hreflang="vi" href="playground.vi.html"><link rel="alternate" hreflang="x-default" href="playground.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<header>
+  <h1>Chumoli oʻyin maydoni <span style="font-weight:400;color:var(--sub);font-size:15px">· raqam va harflardan yasalgan chumolilar uyasi</span></h1>
+  <p>Chumoli undosh harflar (bosh ㅇ · ko‘krak ㅁ · qorin ㅎ) va unli oyoqlar (ㅣ) bilan tuzilgan; poldagi hid yo‘li esa 0–9 raqamlari bilan ko‘rsatilgan — raqam qancha katta bo‘lsa, hid shuncha kuchli. Ko‘k raqamlar «uy hidi», pushti raqamlar «oziq hidi». Sudrasangiz aylanadi; g‘ildirak yoki ikki barmoq bilan yaqinlashasiz. Poldagi nuqtani bossangiz, o‘sha joyga oziq qo‘yiladi.</p>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="stage" id="stage"></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <aside class="panel">
+    <h2>Qiymatlarni sinab koʻring</h2>
+    <p>Qavs ichidagi inglizcha nomlar dvigatel (<code>js/ant-core.js</code>) dagi nomlar.</p>
+
+    <div class="group">
+      <h3>Chumolilar soni · tashilgan oziq grafigi</h3>
+      <div class="btns" id="countBtns">
+        <button data-n="30">30 ta</button><button data-n="120" class="on">120 ta</button><button data-n="300">300 ta</button>
+      </div>
+      <canvas id="graph"></canvas>
+      <small class="hint">Koʻk = soniyasiga uyaga olib kelingan oziq (oxirgi 10 soniya oʻrtachasi). Yoʻl paydo boʻlsa koʻtariladi · <a href="ch05.html">5-bob</a></small>
+    </div>
+
+    <div class="group">
+      <h3>Razvedka · 1-bob tasodifiy yurish</h3>
+      <div class="row"><label>Tebranish<code>wander</code><span class="v" id="v-wander"></span></label><input type="range" id="wander" min="0" max="3" step="0.05"><small class="hint">0 — toʻgʻri, 3 — mast odamdek egri-bugri · <a href="ch01.html">1-bob</a></small></div>
+      <div class="row"><label>Yurish tezligi<code>speed</code><span class="v" id="v-speed"></span></label><input type="range" id="speed" min="0.5" max="6" step="0.1"><small class="hint">Soniyada bosib oʻtiladigan masofa</small></div>
+    </div>
+
+    <div class="group">
+      <h3>Hid · 2-bob bugʻlanish / 6-bob muvozanat</h3>
+      <div class="row"><label>Soniyada uchib ketish nisbati<code>evap</code><span class="v" id="v-evap"></span></label><input type="range" id="evap" min="0" max="0.5" step="0.01"><small class="hint">0 — eski yoʻl abadiy qoladi, 0.5 — yoʻl paydo boʻlguncha ham yoʻqoladi · <a href="ch02.html">2-bob</a></small></div>
+      <div class="row"><label>Soniyada qoldiriladigan miqdor<code>deposit</code><span class="v" id="v-deposit"></span></label><input type="range" id="deposit" min="0" max="3" step="0.05"><small class="hint">Yigʻilgan balandlik taxminan qoldirilgan miqdor ÷ uchib ketish nisbati · <a href="ch06.html">6-bob</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>Antenna · 3-bob / Ayrilish · 4-bob</h3>
+      <div class="row"><label>Antenna burchagi (daraja)<code>sensorAngle</code><span class="v" id="v-sensorAngle"></span></label><input type="range" id="sensorAngle" min="5" max="90" step="1"><small class="hint">Tor boʻlsa yoʻlni yoʻqotish oson, keng boʻlsa chalkashadi · <a href="ch03.html">3-bob</a></small></div>
+      <div class="row"><label>Antenna uzunligi<code>sensorDist</code><span class="v" id="v-sensorDist"></span></label><input type="range" id="sensorDist" min="0.3" max="4" step="0.05"><small class="hint">Uzoqroq koʻrsa egri yoʻlni oldindan sezadi</small></div>
+      <div class="row"><label>Hid farqini kuchaytirish<code>alpha</code><span class="v" id="v-alpha"></span></label><input type="range" id="alpha" min="0" max="6" step="0.1"><small class="hint">0 — hidni eʼtiborsiz qoldirib istalgan tomon. Katta boʻlsa faqat kuchli tomon · <a href="ch04.html">4-bob</a></small></div>
+      <div class="row"><label>Asosiy ball<code>k</code><span class="v" id="v-k"></span></label><input type="range" id="k" min="0" max="3" step="0.05"><small class="hint">Hidsiz tomonga ham beriladigan ball. Katta boʻlsa yangi yoʻllar tez-tez sinaladi</small></div>
+    </div>
+
+    <div class="group">
+      <h3>Yoʻl yaratish · 5-bob mustahkamlash / 7-bob eng qisqa yoʻl</h3>
+      <div class="btns"><button id="bridge">Ikki koʻprik qurish</button><button id="move">Oziq olib kelish</button><button id="clear">Hidni tozalash</button></div>
+      <small class="hint">Ikki koʻprik: toshdan qisqa va uzun yoʻl yasaladi. Avvaliga teng, keyin qisqa yoʻlga yigʻiladi · <a href="ch05.html">5-bob</a></small>
+    </div>
+
+    <div class="group">
+      <h3>Koʻrinish</h3>
+      <div class="btns"><button id="showHome" class="on">Uya hidi (koʻk)</button><button id="showFood" class="on">Oziq hidi (pushti)</button></div>
+      <div class="row"><label>Yorugʻlik xiraligi<code>glow</code><span class="v" id="v-glow"></span></label><input type="range" id="glow" min="0" max="2" step="0.05"></div>
+    </div>
+
+    <div class="group">
+      <div class="btns">
+        <button id="pause">Pauza</button>
+        <button id="zoom">Bitta chumolini kuzatish</button>
+        <button id="reset">Boshlangʻich qiymatlarga</button>
+      </div>
+      <p class="hint">Drosofila kabi qiymatlarni oxirigacha suring. Uchib ketish nisbatini 0 qilib, oziqni olib keling — chumolilar boʻsh joyga tobora toʻplanadi. Sababini 6-bobda koʻrasiz.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "playground", "nodes": [{"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "playground", "anchor": "#countBtns", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:method/shortest-path", "type": "Method", "label": {"ko": "최단 경로(다익스트라)", "en": "shortest path (Dijkstra)"}, "page": "playground", "anchor": "#countBtns", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가까운 점부터 차례로 꺼내며 거리를 갱신해, 구간 수가 아니라 총 이동 시간이 가장 적은 길을 찾는다."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "playground", "anchor": "#status", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "playground", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/gnn", "type": "Topic", "label": {"ko": "그래프 신경망", "en": "Graph neural networks"}, "page": "playground", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "playground", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#countBtns", "confidence": "medium"}, {"s": "lab:method/shortest-path", "p": "lab:broader", "o": "lab:topic/gnn", "anchor": "#countBtns", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#status", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/09","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"개미 놀이터 · creature_math_06_ant","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실","schema:about":[{"@id":"lab:concept/norm"},{"@id":"lab:method/shortest-path"},{"@id":"lab:concept/model-as-engine"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"playground","lab:anchor":"#countBtns","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:method/shortest-path","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"최단 경로(다익스트라)","@language":"ko"},{"@value":"shortest path (Dijkstra)","@language":"en"}],"skos:definition":[{"@value":"가까운 점부터 차례로 꺼내며 거리를 갱신해, 구간 수가 아니라 총 이동 시간이 가장 적은 길을 찾는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"playground","lab:anchor":"#countBtns","lab:broader":[{"@id":"lab:topic/gnn"}],"skos:broader":[{"@id":"lab:topic/gnn"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"playground","lab:anchor":"#status","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"playground","lab:anchor":"#kg"},{"@id":"lab:topic/gnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"그래프 신경망","@language":"ko"},{"@value":"Graph neural networks","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"playground","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"playground","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chumoli oʻyin maydoni · creature_math_06_ant", "number": "09", "series": "1-bob: Yo‘l bilmasang, istalgan tomonga — tasodifiy yurish · Chumolilar matematikasi laboratoriyasi", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/norm", "lab:method/shortest-path", "lab:concept/model-as-engine"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_06_ant/playground.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 개미 놀이터 · creature_math_06_ant. 1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실, v1.1.", "title_ko": "개미 놀이터 · creature_math_06_ant", "series_ko": "1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실", "suggestedCitation_ko": "안상선 (2026). 개미 놀이터 · creature_math_06_ant. 1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실, v1.1.", "language": ["uz"], "translationOf": "playground.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  creature_math_06_ant · matn · Ahn Sangsun (M-Robo kompaniyasi rahbari) · dvigatel <a href="js/ant-core.js">ant-core.js</a> · chizish Three.js (MIT) · <a href="index.html">bosh sahifa</a>
+</footer>
+
+<script type="module">
+import { Colony, DEFAULTS } from './js/ant-core.js';
+import { createView } from './js/ant-render.js';
+
+const Q = new URLSearchParams(location.search);
+const capture = Q.has('capture');
+const keys = ['wander', 'speed', 'evap', 'deposit', 'sensorAngle', 'sensorDist', 'alpha', 'k', 'glow'];
+const fmt = { wander: 2, speed: 1, evap: 2, deposit: 2, sensorAngle: 0, sensorDist: 2, alpha: 1, k: 2, glow: 2 };
+const preset = {};                                   // 주소로 값 미리 정하기: playground.html?evap=0&alpha=4
+for (const k of keys) if (Q.has(k) && isFinite(+Q.get(k))) preset[k] = +Q.get(k);
+if (Q.has('n')) preset.ants = Math.max(1, Math.min(400, +Q.get('n') || 120));
+// 두 갈래 다리: 가운데 바위벽에 틈이 둘 — 가까운 틈(세로 2~4.5)은 짧은 길, 먼 틈(-12~-9.5)은 긴 길 (약 17 대 27)
+const BRIDGE_ROCKS = [{ x: 0, z: -3.75, w: 1.5, h: 11.5 }, { x: 0, z: 8.25, w: 1.5, h: 7.5 }];
+const newColony = (p, bridge) => bridge
+  ? new Colony(p, { nestX: -9, nestZ: 0, foods: [{ x: 9, z: 0, amount: 3000 }], rocks: BRIDGE_ROCKS })
+  : new Colony(p, { foods: [{ x: 13, z: 7, amount: 1500 }, { x: 11, z: -8, amount: 1500 }] });
+let col = newColony({ ...DEFAULTS, ...preset }, Q.has('bridge'));
+const view = createView(document.getElementById('stage'), col, { capture, pixelRatio: capture ? 1 : undefined });
+// 그리기 쪽은 만들 때의 col을 붙잡고 있으므로, 새 무리로 바꿀 땐 같은 객체의 속을 바꿔 끼운다
+function swap(next) { Object.keys(col).forEach(k => delete col[k]); Object.assign(col, next); for (const a of col.ants) a.c = col; }
+addEventListener('resize', view.resize);
+const hist = [];
+
+function syncUI() { for (const k of keys) { document.getElementById(k).value = col.p[k]; document.getElementById('v-' + k).textContent = (+col.p[k]).toFixed(fmt[k]); } }
+for (const k of keys) document.getElementById(k).addEventListener('input', e => { col.p[k] = +e.target.value; document.getElementById('v-' + k).textContent = (+col.p[k]).toFixed(fmt[k]); });
+syncUI();
+function setCount(n) { col.setCount(n); document.querySelectorAll('#countBtns button').forEach(x => x.classList.toggle('on', +x.dataset.n === n)); }
+document.querySelectorAll('#countBtns button').forEach(b => b.addEventListener('click', () => setCount(+b.dataset.n)));
+setCount(col.p.ants);
+let paused = false, following = false;
+document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? 'Harakatni davom ettirish' : 'Pauza'; e.target.classList.toggle('on', paused); };
+document.getElementById('zoom').onclick = e => {
+  following = !following; e.target.classList.toggle('on', following);
+  if (following) { const a = col.ants.find(x => x.carry) || col.ants[0]; view.follow(a); view.lookAt(a.x, a.z, 7, 0.8); }
+  else { view.follow(null); view.lookAt(0, 0, 40, 0.86); }
+};
+let bridgeOn = Q.has('bridge');
+document.getElementById('bridge').onclick = e => {
+  bridgeOn = !bridgeOn; swap(newColony({ ...col.p }, bridgeOn)); hist.length = 0; e.target.classList.toggle('on', bridgeOn); e.target.textContent = bridgeOn ? 'Ikki koʻprikni olib tashlash' : 'Ikki koʻprik qurish';
+};
+document.getElementById('move').onclick = () => {
+  for (const f of col.foods) { f.x = -8 + col.R() * 24; f.z = (col.R() - 0.5) * 20; if (Math.hypot(f.x - col.nest.x, f.z - col.nest.z) < 8) f.x += 10; while (col.blocked(f.x, f.z)) f.x += 2.5; }
+};
+document.getElementById('clear').onclick = () => col.clearTrails();
+document.getElementById('showHome').onclick = e => { view.show.home = !view.show.home; e.target.classList.toggle('on', view.show.home); };
+document.getElementById('showFood').onclick = e => { view.show.food = !view.show.food; e.target.classList.toggle('on', view.show.food); };
+document.getElementById('reset').onclick = () => { swap(newColony({ ...DEFAULTS }, false)); bridgeOn = false; document.getElementById('bridge').classList.remove('on'); document.getElementById('bridge').textContent = 'Ikki koʻprik qurish'; hist.length = 0; syncUI(); setCount(120); };
+// 바닥을 누르면 먹이 놓기 (끌기와 구분: 거의 안 움직였을 때만)
+const cv = view.renderer.domElement; let down = null;
+cv.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+cv.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  const p = view.pick(e.clientX, e.clientY); if (!p || Math.abs(p.x) > 19 || Math.abs(p.z) > 11 || col.blocked(p.x, p.z)) return;
+  col.foods.push({ x: p.x, z: p.z, r: 1.2, amount: 600 }); if (col.foods.length > 6) col.foods.shift();
+});
+
+// 나른 먹이 그래프
+const gc = document.getElementById('graph'), g = gc.getContext('2d');
+function drawGraph() {
+  const w = gc.clientWidth, h = gc.clientHeight, dpr = devicePixelRatio || 1;
+  if (gc.width !== w * dpr) { gc.width = w * dpr; gc.height = h * dpr; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const pad = 8, top = 10, bot = h - 16, T = Math.max(60, col.time + 5), top_ = Math.max(4, ...hist.map(x => x[1])) * 1.1;
+  const Y = v => bot - v / top_ * (bot - top), X = t => pad + t / T * (w - 2 * pad);
+  g.strokeStyle = '#e3e8ee'; g.beginPath(); g.moveTo(pad, bot); g.lineTo(w - pad, bot); g.stroke();
+  g.strokeStyle = '#2f7fb8'; g.lineWidth = 2; g.beginPath(); hist.forEach(([t, v], i) => i ? g.lineTo(X(t), Y(v)) : g.moveTo(X(t), Y(v))); g.stroke(); g.lineWidth = 1;
+  g.fillStyle = '#5b6878'; g.font = '11px sans-serif';
+  g.fillText(`Vertikal = soniyasiga olib kelingan oziq (yuqori chegara ${top_.toFixed(1)})`, pad, h - 3);
+}
+const statusEl = document.getElementById('status');
+let fps = 30, last = performance.now();
+function status() {
+  statusEl.innerHTML =
+    `<span>Chumolilar <b>${col.ants.length}</b></span>` +
+    `<span>Olib ketayotgan <b>${col.carrying()}</b></span>` +
+    `<span>Uyaga yetib kelgan oziq <b>${col.delivered}</b></span>` +
+    `<span>Soniyada <b>${col.rate().toFixed(2)}</b> ta</span>` +
+    `<span class="live">● ${paused ? '멈춤' : '움직이는 중'} · ${Math.round(fps)} fps</span>`;
+}
+const DT = 1 / 30; let acc = 0;
+function tick() { col.step(DT); if (!hist.length || col.time - hist[hist.length - 1][0] > 0.5) hist.push([col.time, col.rate()]); }
+function loop(now) {
+  const real = Math.min(0.1, (now - last) / 1000); last = now;
+  fps = fps * 0.95 + (1 / Math.max(real, 1e-3)) * 0.05;
+  if (!paused) { acc += real; let k = 0; while (acc >= DT && k++ < 3) { tick(); acc -= DT; } if (k >= 3) acc = 0; }
+  view.render(); drawGraph(); status();
+  requestAnimationFrame(loop);
+}
+view.lookAt(0, 0, 40, 0.86);
+if (Q.has('zoom')) { view.lookAt(-6, 0, 9, 0.75); }
+if (capture) {
+  window.ANT = { col: () => col, view, step(n = 1) { for (let i = 0; i < n; i++) tick(); }, render() { view.render(); drawGraph(); status(); } };
+  window.ANT.render();
+} else requestAnimationFrame(loop);
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

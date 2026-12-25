@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch07.html", "en": "ch07.en.html", "zh": "ch07.zh.html", "ja": "ch07.ja.html", "uz": "ch07.uz.html", "ru": "ch07.ru.html", "vi": "ch07.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_06_ant_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 7 Đường ngắn nhất đi qua nhiều nơi — đếm trường hợp và tối ưu đàn kiến · Phòng thí nghiệm Toán học Kiến</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc điều hành M-Robo)">
+<meta name="description" content="Đi qua cả chín chỗ thức ăn rồi về tổ có 181.440 cách. Với mười chín chỗ thì vượt quá sáu nghìn tỷ cách, máy tính cũng không đếm hết.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chương 7 Đường ngắn nhất ghé nhiều nơi — tổ hợp và tối ưu bầy kiến">
+<meta property="og:description" content="Đi qua cả chín chỗ thức ăn rồi về tổ có 181.440 cách. Với mười chín chỗ thì vượt quá sáu nghìn tỷ cách, máy tính cũng không đếm hết.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_06_ant/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "여러 곳을 들르는 가장 짧은 길 — 경우의 수와 개미 군집 최적화", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "개미 수학 연구실"}, "teaches": ["외판원 문제", "팩토리얼", "개미 군집 최적화"], "url": "https://adminmrobo.github.io/creature_math_06_ant/ch07.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chương 7 Đường ngắn nhất đi qua nhiều nơi — đếm trường hợp và tối ưu đàn kiến · Phòng thí nghiệm Toán học Kiến">
+<meta name="dc.title" content="Chương 7 Đường ngắn nhất đi qua nhiều nơi — đếm trường hợp và tối ưu đàn kiến · Phòng thí nghiệm Toán học Kiến">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Chương 1 Nếu không biết đường, cứ đi đâu cũng được — Bước đi ngẫu nhiên · Phòng thí nghiệm toán học kiến">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch07.html"><link rel="alternate" hreflang="en" href="ch07.en.html"><link rel="alternate" hreflang="zh-CN" href="ch07.zh.html"><link rel="alternate" hreflang="ja" href="ch07.ja.html"><link rel="alternate" hreflang="uz" href="ch07.uz.html"><link rel="alternate" hreflang="ru" href="ch07.ru.html"><link rel="alternate" hreflang="vi" href="ch07.vi.html"><link rel="alternate" hreflang="x-default" href="ch07.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh sách chương"><a href="index.html">Trang đầu</a><a href="ch01.html">1 Đi bộ ngẫu nhiên</a><a href="ch02.html">2 Bay hơi</a><a href="ch03.html">3 Râu</a><a href="ch04.html">4 Xác suất ngã rẽ</a><a href="ch05.html">5 Phản hồi</a><a href="ch06.html">6 Cân bằng</a><a href="ch07.html" class=on>7 Đường ngắn nhất</a><a href="practice/">Chương cuối: Sân luyện tập</a><a href="playground.html">Sân chơi</a></nav>
+<div class="kicker">Phòng thí nghiệm Toán học Kiến · Chương 7</div>
+<h1>Đường ngắn nhất đi qua nhiều nơi — đếm trường hợp và tối ưu đàn kiến</h1>
+<figure class="hero"><img src="img/scene_04_route_map.webp" alt="Trên bản đồ sàn lớn, các kiến robot nối thành hàng đi qua chín chỗ thức ăn. Chú Abacus vừa gảy bàn tính vừa đếm trường hợp rồi mệt, ruồi giấm ôm đầu, Tiến sĩ mỉm cười chỉ tay." width="1200" height="675"><figcaption>Trên bản đồ sàn lớn, các kiến robot nối thành hàng đi qua chín chỗ thức ăn. Chú Abacus vừa gảy bàn tính vừa đếm trường hợp rồi mệt, ruồi giấm ôm đầu, Tiến sĩ mỉm cười chỉ tay.</figcaption></figure>
+
+<div class="three">
+  <h3>Gửi bạn mới đến — tóm tắt chương này trong 3 dòng</h3>
+  <ol><li><b>Đếm cái gì:</b> Đi qua cả chín chỗ thức ăn rồi về tổ có 181.440 cách. Với mười chín chỗ thì vượt quá sáu nghìn tỷ cách, máy tính cũng không đếm hết.</li><li><b>Vì sao quan trọng:</b> Đàn kiến không đếm hết. Chỉ với lựa chọn theo xác suất (chương 4), bay hơi (chương 2) và 'ngắn thì tích lũy nhiều hơn' (chương 5), chúng tìm ra đường ngắn nhất sau vài trăm lần đi.</li><li><b>Ngoài hiện trường:</b> Tối ưu đàn kiến được dùng cho lộ trình giao hàng, đi dây mạch điện, thứ tự thao tác robot trong nhà máy và tìm đường trong mạng viễn thông.</li></ol>
+  <p class="note">Bạn không cần biết code hay công thức. Code Python nằm trong hộp gấp ở cuối trang.</p>
+  <div class="map" aria-label="Bản đồ toàn bộ"><span class="">1 Đi bộ ngẫu nhiên</span><i>→</i><span class="">2 Bay hơi</span><i>→</i><span class="">3 Râu</span><i>→</i><span class="">4 Xác suất ngã rẽ</span><i>→</i><span class="">5 Phản hồi</span><i>→</i><span class="">6 Cân bằng</span><i>→</i><span class="on">7 Đường ngắn nhất</span></div>
+</div>
+<nav class="jump" aria-label="Đường tắt trong chương này"><a href="#situation">① Tình huống</a><a href="#why">② Vì sao</a><a href="#diagram">③ Hình</a><a href="#experiment">④ Thí nghiệm</a><a href="#meaning">⑤ Ý nghĩa</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Câu hỏi</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Tình huống — câu hỏi hôm nay</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Haru, nếu bác tài giao hàng phải đi qua chín nhà rồi quay về, có thể nghĩ ra bao nhiêu thứ tự?</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>Nhà đầu tiên có chín cách, nhà kế tiếp tám cách… nhân lại thì nhiều quá!</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>9 × 8 × … × 1 chia 2 là 181.440 cách. Kiến không cần đi thử hết mà vẫn tìm được đáp án. Hôm nay ta xem bí quyết đó.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Vì sao dùng cách này</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Vì sao dùng cách này</h3>
+      <p><b>Tình huống</b> — Muốn tìm thứ tự ngắn nhất để đi qua nhiều chỗ thức ăn, mỗi chỗ một lần, rồi về nhà (bài toán người bán hàng rong).</p>
+      <p><b>앞 방법의 한계</b> — 모든 순서를 다 재 보면 확실하지만, 곳이 하나 늘 때마다 가짓수가 그 수만큼 곱해집니다. 10곳은 18만 가지로 금방이지만, 20곳은 6경 가지라 1초에 10억 개를 재도 2년 가까이 걸립니다.</p>
+      <p><b>Cách giải</b> — Thả 10 con kiến. Mỗi con chọn chỗ tiếp theo trong số chỗ chưa đến, với xác suất tỉ lệ thuận với điểm 'mùi × gần' (chương 4). Hết một vòng thì cho mùi bay hơi (chương 2), rồi trên đường mỗi con kiến đã đi thêm mùi 1 ÷ (độ dài một vòng) (chương 5). Lặp lại việc này.</p>
+      <div class="easy"><b>Nói đơn giản</b> Cho mười bạn trong lớp, mỗi bạn tự đi theo một thứ tự hợp lý, rồi dán thêm sticker lên con đường của bạn đi ngắn hơn. Lặp lại vài lần, con đường có nhiều sticker sẽ gần đáp án.</div>
+    </div>
+    <div class="box math">
+      <h3>Trợ lý không giỏi công thức sẽ hỏi thay bạn</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> Có dấu chấm than sau con số à. Không phải là ngạc nhiên đâu nhỉ?</div></div>
+      <p class="school">Nhìn theo toán học ở trường: đếm trường hợp, hoán vị, giai thừa (!)</p>
+      <div class="formula">Số cách một vòng = (n − 1)! ÷ 2     (n = số chỗ kể cả nhà)<br>Xác suất chọn chỗ j tiếp theo ∝ τ(i, j)^α × (1 ÷ khoảng cách(i, j))^β<br>Sau một vòng: τ ← (1 − ρ) τ, trên đường đi thêm 1 ÷ (độ dài một vòng)</div>
+      <table class="parts"><tr><th>Mảnh ghép</th><th>Cách đọc và ý nghĩa</th></tr><tr><td><b>n!</b></td><td>n × (n − 1) × … × 1. 5! = 120</td></tr><tr><td><b>(n − 1)! ÷ 2</b></td><td>Cố định nhà làm điểm xuất phát nên (n − 1)!, và đi ngược lại cũng cùng một đường nên ÷ 2</td></tr><tr><td><b>τ(i, j)</b></td><td>Mùi trên đường nối chỗ i và j</td></tr><tr><td><b>β (bê-ta)</b></td><td>Mức độ thích chỗ gần. Bằng 0 thì không xét khoảng cách, chỉ xét mùi</td></tr><tr><td><b>1 ÷ độ dài một vòng</b></td><td>Con kiến đi ngắn hơn để lại nhiều mùi hơn (chương 5)</td></tr></table>
+      <h3 style="margin-top:12px">Thử tính bằng số</h3>
+      <ul class="calc"><li>4 chỗ: 3! ÷ 2 = <b>3</b> cách, 5 chỗ: 4! ÷ 2 = <b>12</b> cách, 8 chỗ: <b>2.520</b> cách</li><li>10 chỗ (nhà + 9 chỗ thức ăn): 9! ÷ 2 = <b>181.440</b> cách — đếm hết thì đường ngắn nhất là <b>50,68</b></li><li>20 chỗ: 19! ÷ 2 = <b>60.822.550.204.416.000</b> cách (khoảng 6 tỉ tỉ)</li><li>10 con kiến × <b>17</b> lần = <b>170</b> lần đi, tìm ra 50,68 (đường tốt nhất của lần đầu là 68,13)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru:</b> Thay vì đếm hết 18 vạn cách, mình chỉ thử 170 lần mà vẫn ra cùng đáp án. Hóa ra mùi nào cũng gom lại những “ký ức tốt” về đường đi.</div></div>
+    </div>
+  </div>
+  <p class="relax">Bạn có thể dừng ở đây một chút. Phép tính trên sẽ xuất hiện lại đúng giá trị đó trong bảng thí nghiệm và code Python bên dưới.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Xem bằng hình</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Bên trái là biểu đồ cột: khi số chỗ tăng, số cách tăng vọt 3, 12, 2520, 181440. Bên phải là một vòng nối nhà với chín chỗ thức ăn, và đường có mùi dày đặc">
+<rect width="860" height="300" fill="#fff"/>
+<g font-size="13" fill="#5b6878">
+<rect x="70" y="236" width="50" height="4" fill="#2f7fb8"/><text x="72" y="258">4 chỗ</text><text x="80" y="228" fill="#2f7fb8">3</text>
+<rect x="140" y="230" width="50" height="10" fill="#2f7fb8"/><text x="142" y="258">5 chỗ</text><text x="150" y="222" fill="#2f7fb8">12</text>
+<rect x="210" y="180" width="50" height="60" fill="#2f7fb8"/><text x="212" y="258">8 chỗ</text><text x="206" y="172" fill="#2f7fb8">2,520</text>
+<rect x="280" y="40" width="50" height="200" fill="#e2577f"/><text x="280" y="258">10 chỗ</text><text x="268" y="32" fill="#e2577f">181,440</text>
+<text x="60" y="290">Mỗi khi thêm một chỗ, số cách nhân thêm lên (cột dùng thang logarit)</text></g>
+<g transform="translate(480,30)">
+<path d="M20 200 L80 60 L160 20 L220 100 L280 20 L300 180 L220 240 L140 280 L40 290 Z" fill="none" stroke="#f3c6d3" stroke-width="12" stroke-linejoin="round"/>
+<path d="M20 200 L80 60 L160 20 L220 100 L280 20 L300 180 L220 240 L140 280 L40 290 Z" fill="none" stroke="#1b2430" stroke-width="1.5" stroke-dasharray="5 4"/>
+<g fill="#2e9d6a"><circle cx="80" cy="60" r="7"/><circle cx="160" cy="20" r="7"/><circle cx="220" cy="100" r="7"/><circle cx="280" cy="20" r="7"/><circle cx="300" cy="180" r="7"/><circle cx="220" cy="240" r="7"/><circle cx="140" cy="280" r="7"/><circle cx="40" cy="290" r="7"/><circle cx="160" cy="150" r="7"/></g>
+<rect x="8" y="188" width="24" height="24" rx="5" fill="#8a6fd1"/><text x="11" y="205" font-size="12" fill="#fff">Tổ</text>
+<text x="60" y="-6" font-size="13" fill="#5b6878">Đường có mùi tập trung = một vòng ngắn mà kiến tìm được</text>
+</g>
+</svg><figcaption>Thay vì đếm hết mọi thứ tự, đàn kiến dùng xác suất, bay hơi và phản hồi để gom mùi vào một vòng ngắn.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Thử tự tay điều khiển</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>10 con kiến mỗi lần đi một vòng. Sau bao nhiêu lần thì chạm tới đáp án đúng 50,68?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">Chú Abacus</span>Chỉ nhìn khoảng cách rồi lúc nào cũng đi đến chỗ gần nhất thì đó là đường ngắn nhất. Không cần mùi đâu!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Ruồi giấm" width="52" height="52"><div class="b"><span class="who">Ruồi giấm</span>Tăng β lên thật to để nó chỉ chọn chỗ gần. Rồi thử cho ρ bằng 0 nữa.</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>Nếu chỉ đi đến chỗ gần nhất thì cuối cùng phải quay lại xa, đường lại dài. Còn bay hơi bằng 0 thì bị kẹt mãi ở đường đầu tiên. Phải có đủ cả ba mới được!</div></div></div>
+  <div id="anim" data-hint="β(가까운 곳 좋아하기)와 ρ(증발)를 바꿔 보세요. 굵은 분홍 선이 냄새, 흰 점선이 지금까지 가장 짧은 한 바퀴입니다." data-alt="여러 곳을 들르는 가장 짧은 길 — 경우의 수와 개미 군집 최적화 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?n=300">Đổi các giá trị này trên sân chơi 3D →</a>
+  <details class="fold"><summary>Xem lại bằng video ngắn 15 giây <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Video ngắn 15 giây chương 7: câu hỏi, màn hình thí nghiệm, và ba phụ đề số"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Con số này có ý nghĩa gì</h2>
+  <div class="cols"><div><h3>Trong đời thường</h3><p>Thứ tự giao hàng của bác tài, thứ tự đi qua nhiều điểm tham quan trong kế hoạch du lịch, thứ tự đi qua danh sách mua sắm trong siêu thị đều là cùng một bài toán. Các ứng dụng bản đồ khi lập lộ trình 'đi qua nhiều điểm' cũng dùng cách xấp xỉ như vậy.</p></div><div><h3>Ngoài hiện trường</h3><p>Tối ưu đàn kiến (ACO) do Dorigo đề xuất trong luận án tiến sĩ năm 1992. Nó được dùng cho lộ trình giao hàng, đi dây mạch bán dẫn, thứ tự công việc trong nhà máy, tìm đường mạng viễn thông (AntNet) và dự đoán gấp protein. Cùng họ 'trí tuệ bầy đàn' còn có tối ưu bầy hạt (PSO).</p></div></div>
+  <div class="limit"><h3>Giới hạn của cách này — ở đây ta chỉ xét đơn giản</h3><p>Tối ưu đàn kiến không 'đảm bảo' tìm được đường ngắn nhất. Lần này nó tìm ra đáp án đúng sau 170 lần, nhưng tùy hạt giống ngẫu nhiên hoặc β, ρ mà có khi dừng ở đường hơi dài. Vì vậy trong thực tế, khi không biết đáp án đúng, người ta dùng nó để có 'đáp án đủ tốt một cách nhanh chóng'. Đáp án đúng chỉ kiểm chứng được bằng cách đếm hết trong bài toán nhỏ như 10 chỗ này.</p><p class="kicker" style="margin:6px 0 0">Đề xuất đầu tiên: Dorigo, M. (1992) Optimization, Learning and Natural Algorithms, luận án tiến sĩ, Politecnico di Milano · Dorigo, M., Maniezzo, V. & Colorni, A. (1996) Ant System, IEEE Trans. SMC-B 26(1)</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Kiểm tra cùng giá trị bằng Python</h2>
+  <p>Đoạn code dưới đây chép đúng phép tính của chương này. Kèm theo là kết quả đã chạy thực tế và hình vẽ.</p>
+  <details class="fold"><summary>Xem mã Python trong giáo án (không biết cũng không sao) <span class="sub">python/ch07_shortest.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Một dòng code</th><th>Ý nghĩa</th></tr><tr><td><code>math.factorial(n - 1) // 2</code></td><td>Số cách một vòng (n − 1)! ÷ 2</td></tr><tr><td><code>tau[i, j] ** alpha * eta[i, j] ** beta</code></td><td>Điểm chọn chỗ tiếp theo: mùi × gần</td></tr><tr><td><code>tau *= 1 - rho;  tau[a, b] += 1 / L</code></td><td>Sau khi bay hơi, con đi ngắn hơn được cộng nhiều hơn</td></tr></table>
+    <pre class="code"><code># Chương 7 Đường đi ngắn nhất — Số cách đi qua n chỗ thức ăn rồi về tổ là (n−1)! ÷ 2. Đàn kiến không đếm hết mà vẫn tìm được đường ngắn.
+# Chạy: python ch07_shortest.py  →  ch07_shortest.png
+import itertools, math
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+for n in (4, 5, 8, 10, 20):
+    print(f&quot;{n:&gt;2} chỗ: số cách (n−1)! ÷ 2 = {math.factorial(n - 1) // 2:,}&quot;)
+
+P = np.array([[0, 0], [3, 7], [7, 9], [10, 5], [12, 9], [13, 1], [9, -2], [5, -4], [1, -6], [6, 3]], float)   # 0 = tổ kiến, 9 chỗ thức ăn
+n = len(P); D = np.hypot(*(P[:, None, :] - P[None, :, :]).transpose(2, 0, 1))
+length = lambda r: sum(D[r[i], r[(i + 1) % n]] for i in range(n))
+best = min(((0,) + p for p in itertools.permutations(range(1, n)) if p[0] &lt; p[-1]), key=length)
+print(f&quot;Đếm hết 10 chỗ ({math.factorial(n - 1) // 2:,} cách): đường ngắn nhất {length(best):.2f}&quot;)
+
+rng = np.random.default_rng(1)
+tau = np.ones((n, n)); alpha, beta, rho, ants = 1.0, 2.0, 0.1, 10
+eta = 1 / (D + np.eye(n))                       # càng gần càng hấp dẫn (1 ÷ khoảng cách)
+found, hist, gbest = None, [], (None, 1e9)
+for it in range(1, 51):
+    tours = []
+    for _ in range(ants):
+        r = [0]
+        while len(r) &lt; n:
+            i = r[-1]; cand = [j for j in range(n) if j not in r]
+            w = np.array([tau[i, j] ** alpha * eta[i, j] ** beta for j in cand])
+            r.append(cand[rng.choice(len(cand), p=w / w.sum())])      # lựa chọn theo xác suất ở chương 4
+        tours.append((r, length(r)))
+    tau *= 1 - rho                                                    # chương 2: mùi bay hơi
+    for r, L in tours:
+        for i in range(n):
+            a, b = r[i], r[(i + 1) % n]; tau[a, b] += 1 / L; tau[b, a] += 1 / L   # chương 5: đường ngắn thì mùi nhiều hơn
+    rb = min(tours, key=lambda x: x[1])
+    if rb[1] &lt; gbest[1]: gbest = rb
+    hist.append(gbest[1])
+    if found is None and abs(gbest[1] - length(best)) &lt; 1e-9: found = it
+print(f&quot;10 con kiến × {found} lượt = {10 * found} lần thử, tìm được đường dài {gbest[1]:.2f} giống đường ngắn nhất (đếm hết là {math.factorial(n - 1) // 2:,} cách)&quot;)
+print(f&quot;Lượt 1 đường tốt nhất {hist[0]:.2f} → sau 50 lượt {hist[-1]:.2f}&quot;)
+
+fig, ax = plt.subplots(1, 2, figsize=(10, 4.2), dpi=110)
+m = tau.max()
+for i in range(n):
+    for j in range(i + 1, n):
+        ax[0].plot(P[[i, j], 0], P[[i, j], 1], color=&quot;#e2577f&quot;, lw=6 * tau[i, j] / m, alpha=.5)
+r = list(gbest[0]) + [0]; ax[0].plot(P[r, 0], P[r, 1], color=&quot;#2f7fb8&quot;, lw=1.5, ls=&quot;--&quot;)
+ax[0].plot(P[1:, 0], P[1:, 1], &quot;o&quot;, color=&quot;#e0952f&quot;, ms=9); ax[0].plot(*P[0], &quot;s&quot;, color=&quot;#1b2430&quot;, ms=11)
+ax[0].set_aspect(&quot;equal&quot;); ax[0].set_title(&quot;Pheromone on edges after 50 rounds (nest = square)&quot;)
+ax[1].plot(range(1, 51), hist, color=&quot;#2f7fb8&quot;, lw=2, label=&quot;best tour so far&quot;); ax[1].axhline(length(best), color=&quot;#e0952f&quot;, ls=&quot;--&quot;, label=&quot;true shortest (brute force)&quot;)
+ax[1].set_xlabel(&quot;round (10 ants each)&quot;); ax[1].set_ylabel(&quot;tour length&quot;); ax[1].legend(); ax[1].set_title(&quot;Ant colony search vs checking every tour&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch07_shortest.png&quot;)
+</code></pre>
+    <h3>Kết quả in ra khi chạy</h3>
+    <div class="out">4 chỗ: số cách (n−1)! ÷ 2 = 3
+ 5 chỗ: số cách (n−1)! ÷ 2 = 12
+ 8 chỗ: số cách (n−1)! ÷ 2 = 2.520
+10 chỗ: số cách (n−1)! ÷ 2 = 181.440
+20 chỗ: số cách (n−1)! ÷ 2 = 60.822.550.204.416.000
+Đếm hết 10 chỗ (181.440 cách): đường ngắn nhất 50,68
+10 con kiến × 17 lần = 170 lần đi, tìm ra cùng đường 50,68 (đếm hết 181.440 cách)
+Đường tốt nhất sau lần 1 68,13 → sau 50 lần 50,68</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_06_ant/blob/main/python/notebooks/ch07_shortest.ipynb">Chạy ngay trên Colab (không cần cài đặt) →</a></p>
+  <figure class="result"><img src="img/py/ch07_shortest.webp" alt="Đường ngắn nhất đi qua nhiều nơi — biểu đồ kết quả chạy Python đếm trường hợp và tối ưu đàn kiến" loading="lazy"><figcaption class="kicker">Kết quả chạy python/ch07_shortest.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Nếu muốn AI viết đoạn code này thì sao</h2>
+  <div class="prompt"><h3>Prompt để AI tạo code</h3><button class="btn copy">Sao chép prompt</button><pre>Hãy viết mã Python (numpy, matplotlib) tìm 'đường ngắn nhất đi qua nhiều nơi' bằng tối ưu đàn kiến.
+- In số cách đi một vòng (n − 1)! ÷ 2 khi có 4, 5, 8, 10, 20 chỗ.
+- 10 chỗ: (0, 0), (3, 7), (7, 9), (10, 5), (12, 9), (13, 1), (9, −2), (5, −4), (1, −6), (6, 3). Điểm 0 là nhà.
+- Đếm hết mọi thứ tự xuất phát từ nhà, in độ dài vòng ngắn nhất đến hai chữ số thập phân.
+- Tối ưu đàn kiến: mùi τ ban đầu đều bằng 1, α = 1, β = 2, ρ = 0.1, mỗi lần 10 con kiến.
+  Kiến xuất phát từ nhà, chọn chỗ j chưa đến với xác suất tỉ lệ thuận với τ(i,j)^α × (1 ÷ khoảng cách)^β.
+  Hết mỗi lần, nhân τ với (1 − ρ), rồi trên đường mỗi con kiến đã đi (hai chiều) cộng thêm 1 ÷ (độ dài vòng).
+- Chạy 50 lần với hạt giống ngẫu nhiên 1, in lần đầu tìm ra đáp án đúng, số lần đi cho đến lúc đó, và độ dài đường tốt nhất ở lần 1 và sau 50 lần.
+- Hình: vẽ đường theo độ dày của mùi và vòng tốt nhất, bên phải là đường tốt nhất theo lần và đáp án đúng. Chữ trên đồ thị bằng tiếng Anh.</pre></div>
+  <div class="aicheck"><h3>Góc phán đoán AI — kiểm tra điều này đầu tiên trong code AI đưa ra</h3><ol><li>Có bỏ sót đoạn cuối quay về nhà trong một vòng không — nếu độ dài ra ngắn hơn 50,68 thì đã thiếu khoảng cách chỗ cuối → nhà.</li><li>Có đếm số cách bằng n! thay vì (n − 1)! ÷ 2 không — với 10 chỗ sẽ ra 3.628.800 thay vì 181.440. Tức là đã đếm trùng các đường có cùng điểm xuất phát và chiều ngược nhau.</li><li>Có cho mùi chỉ cho con kiến tốt nhất hay cho mọi con kiến mỗi con 1 ÷ độ dài không — cả hai đều là cách dùng thật, nhưng số lần đi để ra kết quả sẽ khác. Hãy kiểm tra xem có làm đúng theo yêu cầu (mọi con kiến) không.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Danh sách trên là các loại lỗi thường gặp khi viết mã như thế này. Để kiểm chứng thực tế, hãy lưu mã do AI viết thành <code>ai.py</code> rồi đối chiếu với giá trị chuẩn bằng <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Câu hỏi kiểm tra</h2>
+  <div class="quiz" data-right="맞아요. 집을 고정하면 나머지 4곳의 순서 4! = 24가지, 거꾸로 돌아도 같은 길이라 ÷ 2 = 12가지입니다." data-wrong="집은 출발점으로 고정하고 나머지 4곳의 순서를 세어 보세요(4!). 같은 길을 거꾸로 도는 것은 한 가지로 칩니다."><b>Câu hỏi 1. Có bao nhiêu vòng khác nhau đi qua đủ 5 chỗ kể cả nhà rồi quay về nhà?</b><div class="opts"><button class="opt" data-ok="0">120</button><button class="opt" data-ok="0">24</button><button class="opt" data-ok="1">12</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 9! ÷ 2에서 10! ÷ 2가 되니 10배(181,440 → 1,814,400)입니다." data-wrong="(n − 1)!에서 n이 하나 늘면 새로 곱해지는 수를 생각해 보세요."><b>Câu hỏi 2. Khi số chỗ tăng từ 10 lên 11, số cách một vòng sẽ tăng gấp bao nhiêu lần?</b><div class="opts"><button class="opt" data-ok="0">1,1 lần</button><button class="opt" data-ok="0">2 lần</button><button class="opt" data-ok="1">10 lần</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. (1 ÷ 거리)⁰ = 1이라 거리가 사라지고 냄새 τ만 남습니다." data-wrong="무엇이든 0제곱은 1이에요."><b>Câu hỏi 3. Nếu cho β = 0, kiến chọn chỗ tiếp theo dựa vào điều gì?</b><div class="opts"><button class="opt" data-ok="0">Chỗ gần nhất</button><button class="opt" data-ok="1">Chỉ dựa vào mùi (không xét khoảng cách)</button><button class="opt" data-ok="0">Luôn là nhà số 0</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">Phiếu hoạt động in được (3 câu hỏi · bảng ghi thí nghiệm · bảng kiểm kết quả AI · đáp án giáo viên) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Tiến sĩ" width="52" height="52"><div class="b"><span class="who">Tiến sĩ</span>Với toán học của bảy chương, đàn kiến đã hoàn thiện. Ở sân luyện tập cuối cùng, chúng ta trộn bảy điều này lại để vận hành trung tâm logistics, đội thám hiểm robot và lộ trình khu vui chơi.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch06.html"><small>← Chương trước</small>Chương 6 Cân bằng</a><a class="next" href="practice/"><small>Chương cuối →</small>Sân luyện tập</a></div>
+
+<section id="kg" aria-label="Chỉ mục tri thức">
+  <h3>Chỉ mục tri thức</h3>
+  <dl><dt>Bài toán người bán hàng rong</dt><dd>Bài toán tìm thứ tự ngắn nhất để đi qua nhiều chỗ, mỗi chỗ đúng một lần, rồi quay về</dd><dt>Giai thừa</dt><dd>n! = n × (n − 1) × … × 1. Con số đếm thứ tự</dd><dt>Tối ưu đàn kiến</dt><dd>Phương pháp tìm đường tốt bằng cách lặp lại lựa chọn theo xác suất, bay hơi và tích lũy thêm trên đường ngắn (ACO)</dd></dl>
+  <p class="kicker">Mọi khái niệm và quan hệ của các chương có thể tải về từ <a href="index.html#export">gói dữ liệu ở trang chủ</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Chỉ mục tri thức — tra cứu trong trang này</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Gói bản thể học · thư mục — mang tri thức của trang này đi</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch07", "nodes": [{"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/optimization", "type": "Concept", "label": {"ko": "최적화(최솟값 찾기)", "en": "Optimization"}, "page": "ch07", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가장 좋은(여기서는 가장 낮은) 곳을 찾는 일."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch07", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/feedback", "type": "Concept", "label": {"ko": "되먹임", "en": "Feedback", "vi": "Hồi tiếp"}, "page": "ch07", "anchor": "#diagram", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 측정을 다음 계산에 다시 넣는 것. 바람 같은 방해에 버티게 한다."}}, {"id": "lab:method/shortest-path", "type": "Method", "label": {"ko": "최단 경로(다익스트라)", "en": "shortest path (Dijkstra)"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가까운 점부터 차례로 꺼내며 거리를 갱신해, 구간 수가 아니라 총 이동 시간이 가장 적은 길을 찾는다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch07", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch07", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch07", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch07", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/optimal-control", "type": "Topic", "label": {"ko": "최적제어(폰트랴긴)", "en": "Optimal control (Pontryagin)"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/gnn", "type": "Topic", "label": {"ko": "그래프 신경망", "en": "Graph neural networks"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch07", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch07", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}], "edges": [{"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/optimization", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/feedback", "p": "lab:broader", "o": "lab:topic/optimal-control", "anchor": "#diagram", "confidence": "medium"}, {"s": "lab:method/shortest-path", "p": "lab:broader", "o": "lab:topic/gnn", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/07","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"7장 여러 곳을 들르는 가장 짧은 길 — 경우의 수와 개미 군집 최적화 · 개미 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실","schema:about":[{"@id":"lab:concept/norm"},{"@id":"lab:concept/optimization"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/feedback"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/optimization","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"최적화(최솟값 찾기)","@language":"ko"},{"@value":"Optimization","@language":"en"}],"skos:definition":[{"@value":"가장 좋은(여기서는 가장 낮은) 곳을 찾는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/feedback","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"되먹임","@language":"ko"},{"@value":"Feedback","@language":"en"}],"skos:definition":[{"@value":"새 측정을 다음 계산에 다시 넣는 것. 바람 같은 방해에 버티게 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#diagram","lab:broader":[{"@id":"lab:topic/optimal-control"}],"skos:broader":[{"@id":"lab:topic/optimal-control"}]},{"@id":"lab:method/shortest-path","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"최단 경로(다익스트라)","@language":"ko"},{"@value":"shortest path (Dijkstra)","@language":"en"}],"skos:definition":[{"@value":"가까운 점부터 차례로 꺼내며 거리를 갱신해, 구간 수가 아니라 총 이동 시간이 가장 적은 길을 찾는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/gnn"}],"skos:broader":[{"@id":"lab:topic/gnn"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch07","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/optimal-control","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"최적제어(폰트랴긴)","@language":"ko"},{"@value":"Optimal control (Pontryagin)","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/gnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"그래프 신경망","@language":"ko"},{"@value":"Graph neural networks","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch07","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chương 7 Đường ngắn nhất đi qua nhiều nơi — đếm trường hợp và tối ưu đàn kiến · Phòng thí nghiệm Toán học Kiến", "number": "07", "series": "Chương 1 Nếu không biết đường, cứ đi đâu cũng được — Bước đi ngẫu nhiên · Phòng thí nghiệm toán học kiến", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/norm", "lab:concept/optimization", "lab:concept/prompt", "lab:term/judgment", "lab:concept/feedback"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_06_ant/ch07.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 7장 여러 곳을 들르는 가장 짧은 길 — 경우의 수와 개미 군집 최적화 · 개미 수학 연구실. 1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실, v1.1.", "title_ko": "7장 여러 곳을 들르는 가장 짧은 길 — 경우의 수와 개미 군집 최적화 · 개미 수학 연구실", "series_ko": "1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실", "suggestedCitation_ko": "안상선 (2026). 7장 여러 곳을 들르는 가장 짧은 길 — 경우의 수와 개미 군집 최적화 · 개미 수학 연구실. 1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실, v1.1.", "language": ["vi"], "translationOf": "ch07.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Viết bởi Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu</a>) · Giám đốc điều hành M-Robo · Hình minh họa: GPT Image · Engine <a href="js/ant-core.js">ant-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.vi.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

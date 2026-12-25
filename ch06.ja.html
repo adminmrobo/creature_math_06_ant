@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch06.html", "en": "ch06.en.html", "zh": "ch06.zh.html", "ja": "ch06.ja.html", "uz": "ch06.uz.html", "ru": "ch06.ru.html", "vi": "ch06.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_06_ant_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第6章 溜まることと消えることのつり合い ── 等比級数・アリの数学研究室</title>
+<meta name="author" content="アン・サンソン（株式会社M-Robo 代表）">
+<meta name="description" content="毎秒においをΔずつ足し、割合ρで消えていくと、においは際限なく大きくなるのではなく、Δ ÷ ρで止まります。1を足して10%が消えるなら10です。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="6章 溜まりと飛び去りのバランス — 等比級数">
+<meta property="og:description" content="毎秒においをΔずつ足し、割合ρで消えていくと、においは際限なく大きくなるのではなく、Δ ÷ ρで止まります。1を足して10%が消えるなら10です。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_06_ant/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "쌓임과 날아감의 균형 — 등비급수", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "개미 수학 연구실"}, "teaches": ["등비급수", "평형", "망각"], "url": "https://adminmrobo.github.io/creature_math_06_ant/ch06.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第6章 溜まることと消えることのつり合い ── 等比級数・アリの数学研究室">
+<meta name="dc.title" content="第6章 溜まることと消えることのつり合い ── 等比級数・アリの数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="第1章 道がわからなければ、どこへでも — ランダムウォーク・アリ数学研究室">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch06.html"><link rel="alternate" hreflang="en" href="ch06.en.html"><link rel="alternate" hreflang="zh-CN" href="ch06.zh.html"><link rel="alternate" hreflang="ja" href="ch06.ja.html"><link rel="alternate" hreflang="uz" href="ch06.uz.html"><link rel="alternate" hreflang="ru" href="ch06.ru.html"><link rel="alternate" hreflang="vi" href="ch06.vi.html"><link rel="alternate" hreflang="x-default" href="ch06.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章のリスト"><a href="index.html">はじめに</a><a href="ch01.html">1 ランダムウォーク</a><a href="ch02.html">2 蒸発</a><a href="ch03.html">3 触角</a><a href="ch04.html">4 分かれ道の確率</a><a href="ch05.html">5 フィードバック</a><a href="ch06.html" class=on>6 つり合い</a><a href="ch07.html">7 最短経路</a><a href="practice/">最終章の練習場</a><a href="playground.html">プレイグラウンド</a></nav>
+<div class="kicker">アリの数学研究室 · 第6章</div>
+<h1>溜まることと消えることのつり合い ── 等比級数</h1>
+<figure class="hero"><img src="img/preview_many.webp" alt="アリ300匹が二つのえさ場へ太い道を作った様子。" width="1200" height="675"><figcaption>アリ300匹が二つのえさ場へ太い道を作った様子。</figcaption></figure>
+
+<div class="three">
+  <h3>初めての方へ — この章を3行で</h3>
+  <ol><li><b>何を:</b> 毎秒においをΔずつ足し、割合ρで消えていくと、においは際限なく大きくなるのではなく、Δ ÷ ρで止まります。1を足して10%が消えるなら10です。</li><li><b>なぜ大事か:</b> 蒸発があるから古い道は忘れられ、新しい道が勝てます。蒸発が0だと、えさが消えた空き場所へアリが集まり続けてしまいます。</li><li><b>現場では:</b> 浴槽に水を出しっぱなしにして栓を少し開けておくと、水位は決まって落ち着きます。毎日同じ量ずつ飲む薬の体内濃度、人口の出生と死亡のバランスも、同じ数学です。</li></ol>
+  <p class="note">コードや数式を知らなくても大丈夫です。Pythonコードは一番下の折りたたみ欄にあります。</p>
+  <div class="map" aria-label="全体マップ"><span class="">1 ランダムウォーク</span><i>→</i><span class="">2 蒸発</span><i>→</i><span class="">3 触角</span><i>→</i><span class="">4 分かれ道の確率</span><i>→</i><span class="">5 フィードバック</span><i>→</i><span class="on">6 つり合い</span><i>→</i><span class="">7 最短経路</span></div>
+</div>
+<nav class="jump" aria-label="この章の中のショートカット"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 確認</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 — 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>シアさん、浴槽に水を出しっぱなしにして栓を少し開けておいたら、水はあふれるでしょうか？</div></div><div class="say "><img src="img/cast/sia.png" alt="シア" width="52" height="52"><div class="b"><span class="who">シア</span>水が多くなるほど穴からも早く抜けるから…どこかの高さで止まりそうです。</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>その止まる高さを計算するのが、今日の数学、等比級数です。そして、その「穴」がなぜ必要なのかも見ていきます。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うのか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> — アリが通る道には毎秒においが足されます。そのままにすると、においは際限なく大きくなるでしょうか？また、えさがなくなったら、その道はどうなるでしょうか？</p>
+      <p><b>前の方法の限界</b> — 蒸発がない（ρ = 0）と、通られた道のにおいは増え続け、えさがなくなった後も残ります。新しいえさへの道は一から溜めなければならず、古い道に勝てません。</p>
+      <p><b>解決策</b> — 蒸発を入れます。においが多いほど多く消えるので、足す量と消える量が等しくなる高さΔ ÷ ρで止まります。誰も通らなくなった古い道は、第2章の半減期の通りに減って、新しい道に場所を譲ります。</p>
+      <div class="easy"><b>簡単に言うと</b>「足すこと」は蛇口、「蒸発」は浴槽の栓の穴です。穴があるから水位が決まり、蛇口を閉めれば水は抜けていきます。</div>
+    </div>
+    <div class="box math">
+      <h3>数式が苦手な助手が代わりに聞きます</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="シア"><div><b>シア</b> 点々（…）が際限なく続くのに、どうして答えがちょうど10と出るんですか？</div></div>
+      <p class="school">学校の数学で見ると：等比数列、等比級数（無限級数）、極限</p>
+      <div class="formula">τ(n) = Δ + Δr + Δr² + … + Δr^(n−1) = Δ(1 − rⁿ) ÷ (1 − r),   r = 1 − ρ<br>nが際限なく大きくなるとき rⁿ → 0  →  τ → Δ ÷ ρ</div>
+      <table class="parts"><tr><th>部品</th><th>読み方と意味</th></tr><tr><td><b>Δ（デルタ）</b></td><td>1秒に足されるにおい。ここでは 1</td></tr><tr><td><b>r = 1 − ρ</b></td><td>1秒後に残る割合 0.9</td></tr><tr><td><b>Δr^k</b></td><td>k秒前に残したにおいが今残っている量（第2章）</td></tr><tr><td><b>Δ ÷ ρ</b></td><td>足す量と消える量（ρ × τ）が等しくなる高さ</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>1秒後: <b>1</b>、2秒後: 0.9 × 1 + 1 = <b>1.9</b></li><li>10秒後: 10 × (1 − 0.9¹⁰) = 10 × 0.6513 = <b>6.513</b>、30秒後: <b>9.576</b></li><li>際限なく: 1 ÷ (1 − 0.9) = <b>10</b> ── その高さで消える量も 10 × 0.1 = 1 で、足す量と同じ</li><li>えさがなくなった後、10から1以下まで下がる時間: log 0.1 ÷ log 0.9 = <b>21.85秒</b>。蒸発がなければ30秒後の新しい道の確率は <b>0.205</b>、あれば <b>0.982</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="シア"><div><b>シア</b> 際限なく足しても、rが1より小さいなら和は決まるんですね。そして、その穴のおかげでアリは考えを変えられるんですね。</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで一度止まっても大丈夫です。上の計算は、下の実験パネルとPythonコードで同じ値として再び出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 図で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="左は蛇口と穴の開いた浴槽の水位が10で止まる図、右はにおいが1、1.9、6.5を経て10に近づく曲線">
+<rect width="860" height="300" fill="#fff"/>
+<rect x="80" y="90" width="220" height="160" rx="10" fill="none" stroke="#5b6878" stroke-width="3"/>
+<rect x="83" y="150" width="214" height="97" fill="#d8ecf8"/>
+<path d="M120 40 h50 v20 h-10 v20" fill="none" stroke="#5b6878" stroke-width="4"/><line x1="160" y1="80" x2="160" y2="150" stroke="#2f7fb8" stroke-width="5" stroke-dasharray="4 6"/>
+<text x="180" y="62" font-size="13" fill="#2f7fb8">足す Δ = 1</text>
+<circle cx="270" cy="250" r="6" fill="#fff" stroke="#5b6878" stroke-width="2"/><line x1="270" y1="256" x2="270" y2="285" stroke="#2f7fb8" stroke-width="3" stroke-dasharray="3 4"/>
+<text x="285" y="280" font-size="13" fill="#2f7fb8">消える ρ × τ</text>
+<line x1="70" y1="150" x2="310" y2="150" stroke="#e0952f" stroke-dasharray="5 4"/><text x="90" y="144" font-size="13" fill="#e0952f">止まる高さ Δ ÷ ρ = 10</text>
+<line x1="500" y1="250" x2="820" y2="250" stroke="#c9d3dd"/><line x1="500" y1="250" x2="500" y2="40" stroke="#c9d3dd"/>
+<line x1="500" y1="60" x2="820" y2="60" stroke="#e0952f" stroke-dasharray="5 4"/><text x="770" y="54" font-size="13" fill="#e0952f">10</text>
+<path d="M500 250 C560 150 640 85 820 64" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<circle cx="510" cy="231" r="4" fill="#e2577f"/><text x="516" y="236" font-size="12" fill="#e2577f">1</text>
+<circle cx="520" cy="214" r="4" fill="#e2577f"/><text x="526" y="219" font-size="12" fill="#e2577f">1.9</text>
+<circle cx="600" cy="126" r="4" fill="#e2577f"/><text x="606" y="122" font-size="12" fill="#e2577f">10秒 6.513</text>
+<text x="500" y="285" font-size="14" fill="#5b6878">1 + 0.9 + 0.81 + … = 1 ÷ (1 − 0.9) = 10</text>
+</svg><figcaption>足す量はいつも同じで、消える量は高さに比例するので、二つが等しくなる高さで止まります。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>古いえさAは6秒後になくなります。新しいえさBへの道が勝つまでどのくらいかかるでしょうか？</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="アバボット" width="52" height="52"><div class="b"><span class="who">アバボット</span>蒸発はにおいを捨てる無駄です。ρを0にすればアリは道を絶対忘れないので最高です！</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="ショウジョウバエ" width="52" height="52"><div class="b"><span class="who">ショウジョウバエ</span>そう？ρを0にしてみてよ。Aが空になった後、アリはどこへ行く？</div></div><div class="say "><img src="img/cast/sia.png" alt="シア" width="52" height="52"><div class="b"><span class="who">シア</span>空いた場所Aへずっと向かい続けます！においが減らないので、新しい道の確率がずっと低いままです。忘れることも本当に必要なんですね。</div></div></div>
+  <div id="anim" data-hint="날아가는 비율을 0부터 0.3까지, 옛 먹이가 떨어지는 때를 바꿔 보세요. 60초가 지나면 처음부터 다시 합니다." data-alt="쌓임과 날아감의 균형 — 등비급수 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?evap=0">3Dプレイグラウンドでこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒ショートで見直す <span class="sub">video/shorts/short_ch6.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch6.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第6章 15秒ショート: 質問、実験の画面、数字の字幕の三つ"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味すること</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>浴槽の水位、毎日同じ量の薬を飲んだときの体内の薬の濃度が一定になること、毎月同じ額を入れて一定の割合で使う通帳の残高は、すべてΔ ÷ ρで決まります。忘れる速さがあるから新しいことを学べるという点は、人の記憶とも似ています。</p></div><div><h3>現場では</h3><p>薬理学の「定常状態濃度」、強化学習や人工知能の「重みの減衰」、割り引かれた将来の報酬の和（1 + γ + γ² + …）、金融の永久年金の価格は、すべて等比級数 Δ ÷ (1 − r) です。アリの群れ最適化も、蒸発のおかげで悪い道に閉じ込められずに済みます。</p></div></div>
+  <div class="limit"><h3>この方法の限界 — ここでは単純化しました</h3><p>ここでは毎秒同じ量が足されると説明しましたが、実際には通るアリの数がにおいによって変わるので（第5章）、足す量も変わります。それでも「多いほど多く消える」という性質のため、どこかで止まるという結論は同じです。エンジンでは1マスの最大値も30で抑えてあります。</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードは、この章の計算をそのまま写したものです。実際に走らせた出力とグラフを一緒に載せています。</p>
+  <details class="fold"><summary>授業用のPythonコードで見ると（知らなくても構いません） <span class="sub">python/ch06_balance.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コードの一行</th><th>意味</th></tr><tr><td><code>tau = (1 - rho) * tau + d</code></td><td>消えて残った量に新しく足す（漸化式）</td></tr><tr><td><code>d / rho</code></td><td>際限なく足した和 = 止まる高さ</td></tr><tr><td><code>10 * (1 - 0.9 ** 10)</code></td><td>10秒後の値を等比級数の公式で直接</td></tr></table>
+    <pre class="code"><code># 6章 蓄積と蒸発のバランス — 1秒ごとに1を足し、10%が蒸発すると: τ → 1 ÷ 0.1 = 10 (等比級数)
+# 実行: python ch06_balance.py  →  ch06_balance.png
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+d, rho = 1.0, 0.1
+tau, T = 0.0, []
+for t in range(60):
+    tau = (1 - rho) * tau + d; T.append(tau)
+print(f&quot;1秒 {T[0]:.3f}, 2秒 {T[1]:.3f}, 10秒 {T[9]:.3f}, 30秒 {T[29]:.3f}&quot;)
+print(f&quot;果てしなく足すと 1 + 0.9 + 0.81 + … = 1 ÷ (1 − 0.9) = {d / rho:.1f}&quot;)
+print(f&quot;10秒の式で: 10 × (1 − 0.9^10) = {10 * (1 - 0.9 ** 10):.3f}&quot;)
+print(f&quot;餌がなくなった後、10から1を下回るまで: log(0.1) ÷ log(0.9) = {math.log(0.1) / math.log(0.9):.2f}秒&quot;)
+# 蒸発がない場合(ρ = 0): 古い道が積み上がり続け、新しい道は勝てない
+old, new = 0.0, 0.0
+for t in range(60): old += 1          # 60秒間、古い餌で通った
+for t in range(30): new += 1          # 餌が移された後、30秒間新しい道に積まれる(古い道はそのまま)
+print(f&quot;蒸発なし: 30秒後の古い道 {old:.0f}, 新しい道 {new:.0f} → 新しい道の確率 {(1 + new) ** 2 / ((1 + new) ** 2 + (1 + old) ** 2):.3f}&quot;)
+old, new = 10 * (1 - 0.9 ** 60), 0.0
+for t in range(30): old *= 0.9; new = 0.9 * new + 1
+print(f&quot;蒸発 0.1: 30秒後の古い道 {old:.2f}, 新しい道 {new:.2f} → 新しい道の確率 {(1 + new) ** 2 / ((1 + new) ** 2 + (1 + old) ** 2):.3f}&quot;)
+
+fig, ax = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
+for r, col in ((0.05, &quot;#2e9d6a&quot;), (0.1, &quot;#2f7fb8&quot;), (0.3, &quot;#e2577f&quot;)):
+    tau, Y = 0.0, []
+    for t in range(60): tau = (1 - r) * tau + 1; Y.append(tau)
+    ax[0].plot(range(1, 61), Y, color=col, lw=2, label=f&quot;rho = {r} -&gt; {1 / r:.1f}&quot;)
+    ax[0].axhline(1 / r, color=col, ls=&quot;:&quot;, lw=1)
+ax[0].set_xlabel(&quot;seconds&quot;); ax[0].set_ylabel(&quot;pheromone&quot;); ax[0].set_ylim(0, 22); ax[0].legend(); ax[0].set_title(&quot;Add 1 per second, lose rho: level = 1 / rho&quot;)
+t = np.arange(0, 90)
+oldE = np.where(t &lt; 60, 10 * (1 - 0.9 ** (t + 1)), 10 * (1 - 0.9 ** 60) * 0.9 ** (t - 59))
+newE = np.where(t &lt; 60, 0, 10 * (1 - 0.9 ** (t - 59)))
+ax[1].plot(t, oldE, color=&quot;#5b6878&quot;, lw=2, label=&quot;old trail (food removed at 60 s)&quot;)
+ax[1].plot(t, newE, color=&quot;#e0952f&quot;, lw=2, label=&quot;new trail&quot;)
+ax[1].plot(t, np.where(t &lt; 60, t + 1, 60), &quot;--&quot;, color=&quot;#5b6878&quot;, lw=1, label=&quot;old trail, no evaporation&quot;)
+ax[1].set_ylim(0, 22); ax[1].set_xlabel(&quot;seconds&quot;); ax[1].legend(fontsize=8); ax[1].set_title(&quot;Evaporation lets a new trail win&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch06_balance.png&quot;)
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">1秒 1.000、2秒 1.900、10秒 6.513、30秒 9.576
+際限なく足すと 1 + 0.9 + 0.81 + … = 1 ÷ (1 − 0.9) = 10.0
+10秒の式で: 10 × (1 − 0.9^10) = 6.513
+えさが消えた後 10 から 1 以下まで: log(0.1) ÷ log(0.9) = 21.85秒
+蒸発なし: 30秒後 古い道 60、新しい道 30 → 新しい道の確率 0.205
+蒸発 0.1: 30秒後 古い道 0.42、新しい道 9.58 → 新しい道の確率 0.982</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_06_ant/blob/main/python/notebooks/ch06_balance.ipynb">Colabですぐ実行する（インストール不要）→</a></p>
+  <figure class="result"><img src="img/py/ch06_balance.webp" alt="溜まることと消えることのつり合い ── 等比級数 Pythonの実行結果グラフ" loading="lazy"><figcaption class="kicker">python/ch06_balance.py の実行結果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作るプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Python（numpy、matplotlib）で「フェロモンが溜まり消えるつり合い」を計算するコードを書いてください。
+- 毎秒 τ ← (1 − ρ)·τ + Δ、Δ = 1、ρ = 0.1、最初のτ = 0。
+- 1、2、10、30秒後のτを小数第3位まで、際限なく足した値 Δ ÷ ρ と公式 10·(1 − 0.9¹⁰) も出力する。
+- えさが消えた後、10から1以下まで下がる時間 log 0.1 ÷ log 0.9 を出力する。
+- 古い道（60秒溜まった）と新しい道（えさが移された後30秒溜まった）を比べる：蒸発がないときと ρ = 0.1 のときそれぞれ、
+  新しい道の確率 (1 + τ新)² ÷ ((1 + τ新)² + (1 + τ旧)²) を小数第3位まで出力する。
+- グラフ: ρ = 0.05、0.1、0.3 でτが1/ρへ近づく曲線、右に古い道と新しい道の時間変化。グラフの文字は英語で。</pre></div>
+  <div class="aicheck"><h3>AIの判断コーナー — AIが出したコードでまず確認すること</h3><ol><li>足してから蒸発させているか、蒸発させてから足しているか、順序を入れ替えていないか ── 順序が変わると1秒後の値が1ではなく0.9に、最終値が10ではなく9になります。どちらか出力で確かめてください。</li><li>蒸発がないときの古い道を60ではなく10にしていないか ── 蒸発がないと止まる高さがないので、60秒の間に60まで溜まります。</li><li>等比級数の公式を Δ ÷ ρ ではなく Δ ÷ (1 + ρ) のように書いていないか ── 最終値が10ではなく0.91になります。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上の一覧は、このようなコードを作るときによくあるミスの種類です。実際に確かめるには、AIが作ったコードを <code>ai.py</code> として保存し、<a href="python/check_ai.py">check_ai.py</a> で基準値と照合してください: <code>python check_ai.py ch06 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認問題</h2>
+  <div class="quiz" data-right="맞아요. Δ ÷ ρ = 2 ÷ 0.2 = 10입니다. 그 높이에서 날아가는 양 10 × 0.2 = 2가 더하는 양과 같아요." data-wrong="더하는 양 Δ를 날아가는 비율 ρ로 나눠 보세요. 그 높이에서 &#x27;빠지는 양 = 더하는 양&#x27;이 됩니다."><b>質問1. 毎秒においを2ずつ足し、20%ずつ飛んでいくなら、長い時間たって止まる高さは？</b><div class="opts"><button class="opt" data-ok="0">2.4</button><button class="opt" data-ok="1">10</button><button class="opt" data-ok="0">40</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 6.513 ÷ 10 = 65%입니다. 끝값에 다가갈수록 천천히 오릅니다." data-wrong="6.513을 끝값 10으로 나눠 보세요."><b>質問2. ρ = 0.1のとき、10秒後のにおいは最終値10の何%くらいでしょうか？（10 × (1 − 0.9¹⁰) = 6.513）</b><div class="opts"><button class="opt" data-ok="0">35%</button><button class="opt" data-ok="1">65%</button><button class="opt" data-ok="0">100%</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 옛길 냄새가 줄지 않아, 30초가 지나도 새 길 확률이 0.205에 그쳤습니다(증발 0.1이면 0.982)." data-wrong="옛길의 냄새가 줄어들 방법이 있을까요?"><b>質問3. 蒸発が0なら、えさを運んだときに何が起こるでしょうか？</b><div class="opts"><button class="opt" data-ok="0">アリはすぐに新しいえさへ向かう</button><button class="opt" data-ok="1">空になった古い場所へ、ずっと集まり続ける</button><button class="opt" data-ok="0">においがすべて消える</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">印刷用の活動シート（質問3つ・実験記録表・AI結果確認表・教師用の答え）→</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>積もる、飛ぶ、確率で選ぶ。この3つのルールだけで、アリは近道を見つけ、変わった環境にも適応します。最後の章では、このルールをそのまま使って、人にも解くのが難しい「複数の場所を回る最短経路」を探します。</div></div></div>
+</section>
+
+<div class="pager"><a href="ch05.html"><small>← 前の章</small>5章 フィードバック</a><a class="next" href="ch07.html"><small>次の章 →</small>7章 最短経路</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>等比級数</dt><dd>同じ割合で小さくなる数を無限に足した和。a ÷ (1 − r)（|r| &lt; 1）</dd><dt>平衡</dt><dd>入る量と出る量が同じで、それ以上変わらない状態</dd><dt>忘却</dt><dd>古い情報を減らし、新しい情報が勝てるようにする仕組み。ここでは蒸発</dd></dl>
+  <p class="kicker">すべての章の概念と関係は<a href="index.html#export">はじめのページのパッケージ</a>から受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch06", "nodes": [{"id": "lab:concept/geometric-series", "type": "Concept", "label": {"ko": "등비급수", "en": "Geometric series", "ja": "等比級数"}, "page": "ch06", "anchor": "#situation", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "등비수열을 끝없이 더한 것. |r| < 1이면 1/(1 − r)로 수렴한다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch06", "anchor": "#experiment", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch06", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/feedback", "type": "Concept", "label": {"ko": "되먹임", "en": "Feedback", "ja": "フィードバック"}, "page": "ch06", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 측정을 다음 계산에 다시 넣는 것. 바람 같은 방해에 버티게 한다."}}, {"id": "lab:method/shortest-path", "type": "Method", "label": {"ko": "최단 경로(다익스트라)", "en": "shortest path (Dijkstra)"}, "page": "ch06", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가까운 점부터 차례로 꺼내며 거리를 갱신해, 구간 수가 아니라 총 이동 시간이 가장 적은 길을 찾는다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch06", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:term/sorry-placeholder", "type": "Term", "label": {"ko": "빈자리(sorry)", "en": "sorry-placeholder"}, "page": "ch06", "anchor": "#experiment", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["art", "math", "logic"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "나중에 채우겠다고 표시만 해 둔 곳으로, 하나라도 있으면 완성된 증명이 아니다."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch06", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/series-convergence", "type": "Topic", "label": {"ko": "급수와 수렴", "en": "Series and convergence"}, "page": "ch06", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch06", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/optimal-control", "type": "Topic", "label": {"ko": "최적제어(폰트랴긴)", "en": "Optimal control (Pontryagin)"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/gnn", "type": "Topic", "label": {"ko": "그래프 신경망", "en": "Graph neural networks"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch06", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/direct-proof", "type": "Topic", "label": {"ko": "직접 증명", "en": "Direct proof"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["logic"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch06", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/geometric-series", "p": "lab:broader", "o": "lab:topic/series-convergence", "anchor": "#situation", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#experiment", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/feedback", "p": "lab:broader", "o": "lab:topic/optimal-control", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:method/shortest-path", "p": "lab:broader", "o": "lab:topic/gnn", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/sorry-placeholder", "p": "lab:broader", "o": "lab:topic/direct-proof", "anchor": "#experiment", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#meaning", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/06","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"6장 쌓임과 날아감의 균형 — 등비급수 · 개미 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실","schema:about":[{"@id":"lab:concept/geometric-series"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/norm"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/feedback"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/geometric-series","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"등비급수","@language":"ko"},{"@value":"Geometric series","@language":"en"}],"skos:definition":[{"@value":"등비수열을 끝없이 더한 것. |r| < 1이면 1/(1 − r)로 수렴한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#situation","lab:broader":[{"@id":"lab:topic/series-convergence"}],"skos:broader":[{"@id":"lab:topic/series-convergence"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#experiment","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/feedback","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"되먹임","@language":"ko"},{"@value":"Feedback","@language":"en"}],"skos:definition":[{"@value":"새 측정을 다음 계산에 다시 넣는 것. 바람 같은 방해에 버티게 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/optimal-control"}],"skos:broader":[{"@id":"lab:topic/optimal-control"}]},{"@id":"lab:method/shortest-path","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"최단 경로(다익스트라)","@language":"ko"},{"@value":"shortest path (Dijkstra)","@language":"en"}],"skos:definition":[{"@value":"가까운 점부터 차례로 꺼내며 거리를 갱신해, 구간 수가 아니라 총 이동 시간이 가장 적은 길을 찾는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/gnn"}],"skos:broader":[{"@id":"lab:topic/gnn"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch06","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/sorry-placeholder","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"빈자리(sorry)","@language":"ko"},{"@value":"sorry-placeholder","@language":"en"}],"skos:definition":[{"@value":"나중에 채우겠다고 표시만 해 둔 곳으로, 하나라도 있으면 완성된 증명이 아니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#experiment","lab:broader":[{"@id":"lab:topic/direct-proof"}],"skos:broader":[{"@id":"lab:topic/direct-proof"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/series-convergence","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"급수와 수렴","@language":"ko"},{"@value":"Series and convergence","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/optimal-control","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"최적제어(폰트랴긴)","@language":"ko"},{"@value":"Optimal control (Pontryagin)","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/gnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"그래프 신경망","@language":"ko"},{"@value":"Graph neural networks","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/direct-proof","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"직접 증명","@language":"ko"},{"@value":"Direct proof","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch06","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第6章 溜まることと消えることのつり合い ── 等比級数・アリの数学研究室", "number": "06", "series": "第1章 道がわからなければ、どこへでも — ランダムウォーク・アリ数学研究室", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/geometric-series", "lab:concept/prompt", "lab:concept/norm", "lab:term/judgment", "lab:concept/feedback"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_06_ant/ch06.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 6장 쌓임과 날아감의 균형 — 등비급수 · 개미 수학 연구실. 1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실, v1.1.", "title_ko": "6장 쌓임과 날아감의 균형 — 등비급수 · 개미 수학 연구실", "series_ko": "1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실", "suggestedCitation_ko": "안상선 (2026). 6장 쌓임과 날아감의 균형 — 등비급수 · 개미 수학 연구실. 1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실, v1.1.", "language": ["ja"], "translationOf": "ch06.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文・アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>）· 株式会社M-Robo 代表 · 絵：GPT画像 · エンジン <a href="js/ant-core.js">ant-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

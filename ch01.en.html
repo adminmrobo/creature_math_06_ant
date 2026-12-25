@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch01.html", "en": "ch01.en.html", "zh": "ch01.zh.html", "ja": "ch01.ja.html", "uz": "ch01.uz.html", "ru": "ch01.ru.html", "vi": "ch01.vi.html"}, "cur": "en", "auto": true, "key": "creature_math_06_ant_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1: If you don't know the way, go anywhere — random walk · Ant Math Lab</title>
+<meta name="author" content="Ahn Sangsun (CEO, M-Robo Inc.)">
+<meta name="description" content="A scout ant that doesn't know the way moves one step at a time in any direction. Still, it slowly gets farther from home.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chapter 1 Without a map, go anywhere — random walk">
+<meta property="og:description" content="A scout ant that doesn't know the way moves one step at a time in any direction. Still, it slowly gets farther from home.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_06_ant/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "길을 모르면 아무 데로나 — 무작위 걷기", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "개미 수학 연구실"}, "teaches": ["무작위 걷기", "제곱 평균 거리", "확산"], "url": "https://adminmrobo.github.io/creature_math_06_ant/ch01.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chapter 1: If you don't know the way, go anywhere — random walk · Ant Math Lab">
+<meta name="dc.title" content="Chapter 1: If you don't know the way, go anywhere — random walk · Ant Math Lab">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Chapter 1: If you don't know the way, go anywhere — random walk · Ant Math Lab">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch01.html"><link rel="alternate" hreflang="en" href="ch01.en.html"><link rel="alternate" hreflang="zh-CN" href="ch01.zh.html"><link rel="alternate" hreflang="ja" href="ch01.ja.html"><link rel="alternate" hreflang="uz" href="ch01.uz.html"><link rel="alternate" hreflang="ru" href="ch01.ru.html"><link rel="alternate" hreflang="vi" href="ch01.vi.html"><link rel="alternate" hreflang="x-default" href="ch01.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Chapter list"><a href="index.html">Home</a><a href="ch01.html" class=on>1 Random walk</a><a href="ch02.html">2 Evaporation</a><a href="ch03.html">3 Antennae</a><a href="ch04.html">4 Fork probability</a><a href="ch05.html">5 Feedback</a><a href="ch06.html">6 Balance</a><a href="ch07.html">7 Shortest path</a><a href="practice/">Final chapter practice</a><a href="playground.html">Playground</a></nav>
+<div class="kicker">Ant Math Lab · Chapter 1</div>
+<h1>If you don't know the way, go anywhere — random walk</h1>
+<figure class="hero"><img src="img/scene_01_haru_scouts.webp" alt="While Haru crouches and watches, ant-bot scouts leave the nest and wander off in twisting, random paths. The glowing trail they leave behind fades the farther back it is." width="1200" height="675"><figcaption>While Haru crouches and watches, ant-bot scouts leave the nest and wander off in twisting, random paths. The glowing trail they leave behind fades the farther back it is.</figcaption></figure>
+
+<div class="three">
+  <h3>For first-time readers — this chapter in three lines</h3>
+  <ol><li><b>What:</b> A scout ant that doesn't know the way moves one step at a time in any direction. Still, it slowly gets farther from home.</li><li><b>Why it matters:</b> Even after n steps, the distance from home is about √n, not n. After 100 steps, it's about 10 steps' distance. This is why a colony has to &#x27;build&#x27; a path.</li><li><b>In the field:</b> Ink dropping into water spreading out, pollen's Brownian motion, and stock price models all use the same math.</li></ol>
+  <p class="note">You don't need to know code or formulas. The Python code is in the collapsible box at the bottom.</p>
+  <div class="map" aria-label="Overall map"><span class="on">1 Random walk</span><i>→</i><span class="">2 Evaporation</span><i>→</i><span class="">3 Antennae</span><i>→</i><span class="">4 Fork probability</span><i>→</i><span class="">5 Feedback</span><i>→</i><span class="">6 Balance</span><i>→</i><span class="">7 Shortest path</span></div>
+</div>
+<nav class="jump" aria-label="Jump within this chapter"><a href="#situation">① Situation</a><a href="#why">② Why</a><a href="#diagram">③ Diagram</a><a href="#experiment">④ Experiment</a><a href="#meaning">⑤ Meaning</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Quiz</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Situation — today's question</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Haru, suppose you close your eyes and take 100 steps, each in a random direction. How far from the starting point would you be?</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>I walked 100 steps, so at most 100, and probably around 50?</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>It's actually about 10. The steps keep canceling each other out as you go back and forth. Today we'll see where that &#x27;10&#x27; comes from.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Why use this method?</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Why use this method?</h3>
+      <p><b>Problem</b> — A scout ant that goes out first doesn't know where food is. There's no scent trail yet. It still has to go somewhere to find food.</p>
+      <p><b>Limit of the previous method</b> — If it goes straight in one direction, it will never find food if none is there. Even if all ants go the same way, the same problem occurs.</p>
+      <p><b>Solution</b> — Pick a random direction at each step. Each ant spreads out along a different path and covers the area around the nest evenly. The trade-off is that distance grows slowly, like √n.</p>
+      <div class="easy"><b>In simple terms</b> It's like a blindfolded player in blind man's bluff waving their hands around as they walk. They can reach anywhere eventually, but it takes a long time.</div>
+    </div>
+    <div class="box math">
+      <h3>The assistant, who finds math formulas hard, asks for you</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> There's a √ symbol. Why is it a square root and not just the number of steps?</div></div>
+      <p class="school">In school math: the Pythagorean theorem (distance² = horizontal² + vertical²), square roots, averages</p>
+      <div class="formula">One step = (cos θ, sin θ),  θ is a random angle from 0 to 360 degrees<br>After n steps, (distance²’s average) = n   →   typical distance ≈ √n</div>
+      <table class="parts"><tr><th>Pieces</th><th>How to read it and what it means</th></tr><tr><td><b>θ (theta)</b></td><td>The direction of one step. Newly drawn for each step</td></tr><tr><td><b>(cos θ, sin θ)</b></td><td>One step of exactly length 1. cos θ horizontally, sin θ vertically</td></tr><tr><td><b>distance²</b></td><td>horizontal² + vertical² (Pythagoras). Since directions differ between steps, the &#x27;mismatched parts&#x27; average out to 0 and cancel</td></tr><tr><td><b>√n</b></td><td>Since the average of distance² is n, the distance is roughly its square root</td></tr></table>
+      <h3 style="margin-top:12px">Try it with numbers</h3>
+      <ul class="calc"><li>1 step: distance <b>1</b> (always 1)</li><li>4 steps: √4 = <b>2</b> (measured with 4,000 ants, 2.03)</li><li>100 steps: √100 = <b>10</b> (measured 10.03). If it went straight, 100</li><li>400 steps: √400 = <b>20</b>. To double the distance, you need four times the steps</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Haru"><div><b>Haru</b> So walking randomly means you search near home thoroughly and far away only slowly. To find distant food, they'll need a path.</div></div>
+    </div>
+  </div>
+  <p class="relax">It's fine to pause here. The calculations above come out to the same values in the experiment panel and the Python code below.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Look at it as a picture</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Left: five random-walk paths from home and a circle of radius 10. Right: a graph of distance against number of steps, split between the straight line n and the square-root curve.">
+<rect width="860" height="300" fill="#fff"/>
+<circle cx="210" cy="150" r="110" fill="#f6f8fb" stroke="#e0952f" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M210 150 l14 -10 l-6 18 l20 4 l-8 -22 l18 -8 l6 20 l14 -6 l-4 -24 l16 2" fill="none" stroke="#2f7fb8" stroke-width="2"/>
+<path d="M210 150 l-16 6 l-4 -18 l-20 8 l6 22 l-22 10 l-4 18 l-18 -6" fill="none" stroke="#e2577f" stroke-width="2"/>
+<path d="M210 150 l4 20 l18 4 l-2 22 l-16 10 l8 16 l-20 8" fill="none" stroke="#2e9d6a" stroke-width="2"/>
+<rect x="200" y="140" width="20" height="20" rx="4" fill="#8a6fd1"/><text x="202" y="155" font-size="12" fill="#fff">Nest</text>
+<text x="300" y="70" font-size="13" fill="#e0952f">√100 = 10</text>
+<text x="60" y="290" font-size="14" fill="#5b6878">Even after 100 steps, most ants are near the radius-10 circle</text>
+<line x1="520" y1="250" x2="820" y2="250" stroke="#c9d3dd"/><line x1="520" y1="250" x2="520" y2="30" stroke="#c9d3dd"/>
+<line x1="520" y1="250" x2="640" y2="40" stroke="#e2577f" stroke-width="2.5"/><text x="600" y="40" font-size="13" fill="#e2577f">Straight: n</text>
+<path d="M520 250 C540 200 600 175 820 140" fill="none" stroke="#2f7fb8" stroke-width="3"/><text x="730" y="132" font-size="13" fill="#2f7fb8">Random: √n</text>
+<text x="700" y="270" font-size="12" fill="#5b6878">Number of steps n →</text>
+<text x="500" y="290" font-size="14" fill="#5b6878">Distance grows only by the square root of the number of steps</text>
+</svg><figcaption>Steps with random directions partly cancel each other out. That's why distance is √n, not n.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Try it yourself</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Let's release 120 scout ants. How closely does the white dot (actual distance) match the orange dashed line (√n)?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>Pick horizontal and vertical each between −1 and 1, and one random step is complete!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Fruit Fly" width="52" height="52"><div class="b"><span class="who">Fruit fly researcher</span>Really? Turn on &#x27;draw horizontal and vertical separately&#x27; and look at the number after 100 steps.</div></div><div class="say "><img src="img/cast/haru.png" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>It's about 8.2, not 10! Because the average step length is about 0.8, not 1.</div></div></div>
+  <div id="anim" data-hint="개미 수와 걷는 빠르기를 바꿔 보세요. 400걸음이 되면 처음부터 다시 걷습니다." data-alt="길을 모르면 아무 데로나 — 무작위 걷기 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?wander=1.5">Change this value in the 3D playground →</a>
+  <details class="fold"><summary>Watch the 15-second Short again <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Chapter 1 15-second Short: a question, the experiment screen, and three number captions"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ What this number means</h2>
+  <div class="cols"><div><h3>In everyday terms</h3><p>When ink drops into water, each ink particle walks randomly as it bumps around among water molecules. So the spread area grows in proportion to time (radius ∝ √time), spreading quickly at first and then more slowly.</p></div><div><h3>In the field</h3><p>Pollen's Brownian motion (Einstein, 1905), the movement of proteins inside cells, stock price fluctuation models, and the &#x27;random cleaning mode&#x27; of robot vacuums are all explained by random walks. In search and rescue, when there are no clues, the basic search method is a random walk.</p></div></div>
+  <div class="limit"><h3>Limits of this method — here we kept it simple</h3><p>Real ants don't walk completely at random. They keep their heading to some degree (engines also wobble their direction only slightly), and some species use the sun's direction or count steps to return home (desert ants). Here we looked at the simplest case: a new random direction at every step.</p><p class="kicker" style="margin:6px 0 0">Further reading: Pearson, K. (1905) The Problem of the Random Walk, Nature 72 — the origin of the name random walk</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Checking the same values with Python</h2>
+  <p>The code below is a direct translation of this chapter's calculations. The output and figure from an actual run are included.</p>
+  <details class="fold"><summary>Looking at the Python code in the lesson (you don't need to understand it) <span class="sub">python/ch01_walk.py</span></summary><div class="in">
+    <table class="parts"><tr><th>One line of code</th><th>Meaning</th></tr><tr><td><code>rng.random(...) * 2 * np.pi</code></td><td>Random direction from 0 to 360 degrees for each step</td></tr><tr><td><code>np.cumsum(np.cos(ang), axis=1)</code></td><td>Add up the steps in order to find the current position</td></tr><tr><td><code>np.sqrt(np.mean(d ** 2))</code></td><td>Average of distance², then square root (root-mean-square distance)</td></tr></table>
+    <pre class="code"><code># Chapter 1 random walk — a scout ant that doesn't know the way moves one step at a time in any direction. After n steps, distance is about √n
+# Run: python ch01_walk.py  →  ch01_walk.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+rng = np.random.default_rng(6)
+ANTS, N = 4000, 400
+ang = rng.random((ANTS, N)) * 2 * np.pi                 # any direction per step (0 ~ 360 degrees)
+x = np.cumsum(np.cos(ang), axis=1); z = np.cumsum(np.sin(ang), axis=1)
+d = np.hypot(x, z)                                       # distance from nest (0, 0)
+for n in (1, 4, 25, 100, 400):
+    rms = np.sqrt(np.mean(d[:, n - 1] ** 2))
+    print(f&quot;{n:&gt;3} steps: RMS distance {rms:.2f} (√{n} = {np.sqrt(n):.2f}), typical distance {d[:, n - 1].mean():.2f}&quot;)
+print(f&quot;100-step theory: RMS √100 = 10, typical distance √(π·100)/2 = {np.sqrt(np.pi * 100) / 2:.3f}&quot;)
+# Common mistake: if horizontal and vertical are drawn separately from -1 to 1, step length is not 1 (mean square 2/3)
+sx, sz = rng.uniform(-1, 1, (ANTS, 100)).sum(1), rng.uniform(-1, 1, (ANTS, 100)).sum(1)
+print(f&quot;(mistake) drawing horizontal and vertical separately, 100-step RMS distance {np.sqrt(np.mean(sx**2 + sz**2)):.2f} (theory √(2/3 × 100) = {np.sqrt(200 / 3):.2f})&quot;)
+print(f&quot;Walking straight gives 100 after 100 steps; randomly it's about 10 → to go 10× farther you need 100× the steps&quot;)
+
+fig, ax = plt.subplots(1, 2, figsize=(10, 4.4), dpi=110)
+for k, col in zip(range(5), [&quot;#2f7fb8&quot;, &quot;#e0952f&quot;, &quot;#e2577f&quot;, &quot;#2e9d6a&quot;, &quot;#8a6fd1&quot;]):
+    ax[0].plot(np.r_[0, x[k, :100]], np.r_[0, z[k, :100]], color=col, lw=1.2)
+ax[0].add_patch(plt.Circle((0, 0), 10, fill=False, ls=&quot;--&quot;, color=&quot;#5b6878&quot;))
+ax[0].plot(0, 0, &quot;ks&quot;); ax[0].set_aspect(&quot;equal&quot;); ax[0].set_title(&quot;5 scouts, 100 random steps (circle r = 10)&quot;)
+n = np.arange(1, N + 1)
+ax[1].plot(n, np.sqrt(np.mean(d ** 2, axis=0)), color=&quot;#2f7fb8&quot;, lw=2, label=&quot;simulated RMS distance&quot;)
+ax[1].plot(n, np.sqrt(n), &quot;--&quot;, color=&quot;#e0952f&quot;, label=&quot;sqrt(n)&quot;)
+ax[1].plot(n[:25], n[:25], &quot;:&quot;, color=&quot;#e2577f&quot;, label=&quot;straight line (= n)&quot;)
+ax[1].set_xlabel(&quot;steps n&quot;); ax[1].set_ylabel(&quot;distance from nest&quot;); ax[1].set_ylim(0, 25); ax[1].legend()
+ax[1].set_title(&quot;Random walk: distance grows like sqrt(n)&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch01_walk.png&quot;)
+</code></pre>
+    <h3>Output when you run it</h3>
+    <div class="out">1 step: RMS distance 1.00 (√1 = 1.00), typical distance 1.00
+  4 steps: RMS distance 2.03 (√4 = 2.00), typical distance 1.82
+ 25 steps: RMS distance 4.94 (√25 = 5.00), typical distance 4.39
+100 steps: RMS distance 10.03 (√100 = 10.00), typical distance 8.89
+400 steps: RMS distance 20.28 (√400 = 20.00), typical distance 17.98
+100-step theory: RMS √100 = 10, typical distance √(π·100)/2 = 8.862
+(mistake) drawing horizontal and vertical separately, 100-step RMS distance 8.27 (theory √(2/3 × 100) = 8.16)
+Walking straight gives 100 after 100 steps; randomly it's about 10 → to go 10× farther you need 100× the steps</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_06_ant/blob/main/python/notebooks/ch01_walk.ipynb">Run it right away in Colab (no installation) →</a></p>
+  <figure class="result"><img src="img/py/ch01_walk.webp" alt="Chapter 1: If you don't know the way, go anywhere — random walk, Python output graph" loading="lazy"><figcaption class="kicker">Result of running python/ch01_walk.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ To have AI generate this code</h2>
+  <div class="prompt"><h3>Prompt for generating the code</h3><button class="btn copy">Copy prompt</button><pre>Write code in Python (numpy, matplotlib) that checks a 2D random walk.
+- 4000 ants start at (0, 0) and walk 400 steps each. Each step has length 1, and direction is chosen uniformly at random from 0 to 360 degrees.
+- After 1, 4, 25, 100, and 400 steps, print the square root of the average of distance², alongside √n, and the typical average distance, to two decimal places.
+- For comparison, also print the RMS distance after 100 steps when horizontal and vertical are each drawn separately from −1 to 1.
+- Figure: on the left, the 100-step paths of 5 ants and a circle of radius 10; on the right, the RMS distance against number of steps with the √n curve. Labels in English.
+- Fix the random seed at 6.</pre></div>
+  <div class="aicheck"><h3>AI verdict corner — check these first in AI-generated code</h3><ol><li>Does it draw horizontal and vertical separately from −1 to 1? Then step length is not 1, and the 100-step distance comes out near 8.16 instead of 10.</li><li>Does it mix &#x27;average distance&#x27; with &#x27;square root of the average of distance²&#x27;? At 100 steps, the first is 8.86 and the second is 10. The second matches √n.</li><li>Does it draw angles in degrees (0–360) and pass them straight into cos and sin? Python's cos expects radians, so you must multiply by 2π.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">The list above shows typical mistakes when writing this kind of code. To check actual AI output, save the AI's code as <code>ai.py</code> and compare it with the reference values using <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Check questions</h2>
+  <div class="quiz" data-right="맞아요. 거리²의 평균이 100이라 거리는 √100 = 10 정도입니다." data-wrong="걸음들이 서로 다른 방향이라 일부가 지워져요. 거리²의 평균이 걸음 수 n과 같다는 것을 떠올려 보세요."><b>Question 1. You take 100 steps of length 1 in random directions. About how far are you from home?</b><div class="opts"><button class="opt" data-ok="0">100</button><button class="opt" data-ok="0">50</button><button class="opt" data-ok="1">10</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. √400 = 20입니다. 걸음을 4배 늘렸더니(100 → 400) 거리는 2배(10 → 20)가 되었어요." data-wrong="거리²의 평균이 400이에요. 그 제곱근을 구해 보세요."><b>Question 2. If you walk 400 random steps, about how far are you typically?</b><div class="opts"><button class="opt" data-ok="1">20</button><button class="opt" data-ok="0">40</button><button class="opt" data-ok="0">200</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 한 걸음 길이의 제곱 평균이 2/3라 √(2/3 × 100) ≈ 8.16입니다." data-wrong="그렇게 뽑은 한 걸음의 길이는 1이 아니에요. 대부분 1보다 짧습니다."><b>Question 3. If horizontal and vertical are each drawn separately from −1 to 1, what is the 100-step distance?</b><div class="opts"><button class="opt" data-ok="0">Greater than 10</button><button class="opt" data-ok="1">About 8.2, less than 10</button><button class="opt" data-ok="0">Exactly 10</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">Printable worksheet (3 questions · experiment record sheet · AI result check sheet · teacher's answers) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>The scout ant eventually finds food. But should the next ant have to wander around from scratch? In the next chapter, we look at the scent ants leave behind and the math of how that scent fades away.</div></div></div>
+</section>
+
+<div class="pager"><a href="index.html"><small>← Home</small>Ant Math Lab</a><a class="next" href="ch02.html"><small>Next chapter →</small>Chapter 2: Evaporation</a></div>
+
+<section id="kg" aria-label="Knowledge index">
+  <h3>Knowledge index</h3>
+  <dl><dt>Random walk</dt><dd>Movement where each step picks a random direction. After n steps, distance ≈ √n</dd><dt>Root-mean-square distance</dt><dd>The square root of the average of squared distances. In a random walk, equal to √n</dd><dt>Diffusion</dt><dd>The phenomenon of many particles spreading out by random walks. The spread area grows in proportion to time</dd></dl>
+  <p class="kicker">The concepts and relationships of every chapter are available in the <a href="index.html#export">bundle on the home page</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch01", "nodes": [{"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch01", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/array-axis", "type": "Concept", "label": {"ko": "축(axis)", "en": "Axis"}, "page": "ch01", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "배열의 방향. 요약 함수에서 axis는 '사라지는 축'을 고른다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/distance", "type": "Concept", "label": {"ko": "거리", "en": "distance"}, "page": "ch01", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "두 데이터가 얼마나 다른지 나타내는 숫자."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/random-walk", "type": "Concept", "label": {"ko": "임의보행", "en": "random walk"}, "page": "ch01", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["fin", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "다음 값 = 지금 값 + 예측할 수 없는 충격. 주가가 이에 가까움."}}, {"id": "lab:method/s09-01", "type": "Method", "label": {"ko": "SUM", "en": "SUM"}, "page": "ch01", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "crime", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "범위의 숫자를 더하거나 평균을 구해요."}}, {"id": "lab:concept/feedback", "type": "Concept", "label": {"ko": "되먹임", "en": "Feedback"}, "page": "ch01", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 측정을 다음 계산에 다시 넣는 것. 바람 같은 방해에 버티게 한다."}}, {"id": "lab:method/shortest-path", "type": "Method", "label": {"ko": "최단 경로(다익스트라)", "en": "shortest path (Dijkstra)"}, "page": "ch01", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가까운 점부터 차례로 꺼내며 거리를 갱신해, 구간 수가 아니라 총 이동 시간이 가장 적은 길을 찾는다."}}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch01", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/distance-angle", "type": "Topic", "label": {"ko": "거리와 각", "en": "Distance and angle"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/efficient-market-hypothesis", "type": "Topic", "label": {"ko": "효율적 시장 가설(논쟁 표시)", "en": "Efficient market hypothesis (contested)"}, "page": "ch01", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["fin"], "match": []}, {"id": "lab:topic/spreadsheets-automation", "type": "Topic", "label": {"ko": "스프레드시트 자동화", "en": "Spreadsheet automation"}, "page": "ch01", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/optimal-control", "type": "Topic", "label": {"ko": "최적제어(폰트랴긴)", "en": "Optimal control (Pontryagin)"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/gnn", "type": "Topic", "label": {"ko": "그래프 신경망", "en": "Graph neural networks"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/distance", "p": "lab:broader", "o": "lab:topic/distance-angle", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/random-walk", "p": "lab:broader", "o": "lab:topic/efficient-market-hypothesis", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:method/s09-01", "p": "lab:broader", "o": "lab:topic/spreadsheets-automation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/feedback", "p": "lab:broader", "o": "lab:topic/optimal-control", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:method/shortest-path", "p": "lab:broader", "o": "lab:topic/gnn", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/array-axis", "p": "lab:prerequisiteOf", "o": "lab:concept/mean", "anchor": "#python", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실","schema:about":[{"@id":"lab:concept/mean"},{"@id":"lab:concept/norm"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/array-axis"},{"@id":"lab:term/judgment"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/array-axis","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"축(axis)","@language":"ko"},{"@value":"Axis","@language":"en"}],"skos:definition":[{"@value":"배열의 방향. 요약 함수에서 axis는 '사라지는 축'을 고른다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#python","lab:prerequisiteOf":[{"@id":"lab:concept/mean"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/distance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"거리","@language":"ko"},{"@value":"distance","@language":"en"}],"skos:definition":[{"@value":"두 데이터가 얼마나 다른지 나타내는 숫자.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/distance-angle"}],"skos:broader":[{"@id":"lab:topic/distance-angle"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/random-walk","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"임의보행","@language":"ko"},{"@value":"random walk","@language":"en"}],"skos:definition":[{"@value":"다음 값 = 지금 값 + 예측할 수 없는 충격. 주가가 이에 가까움.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/efficient-market-hypothesis"}],"skos:broader":[{"@id":"lab:topic/efficient-market-hypothesis"}]},{"@id":"lab:method/s09-01","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"SUM","@language":"ko"},{"@value":"SUM","@language":"en"}],"skos:definition":[{"@value":"범위의 숫자를 더하거나 평균을 구해요.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/spreadsheets-automation"}],"skos:broader":[{"@id":"lab:topic/spreadsheets-automation"}]},{"@id":"lab:concept/feedback","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"되먹임","@language":"ko"},{"@value":"Feedback","@language":"en"}],"skos:definition":[{"@value":"새 측정을 다음 계산에 다시 넣는 것. 바람 같은 방해에 버티게 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/optimal-control"}],"skos:broader":[{"@id":"lab:topic/optimal-control"}]},{"@id":"lab:method/shortest-path","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"최단 경로(다익스트라)","@language":"ko"},{"@value":"shortest path (Dijkstra)","@language":"en"}],"skos:definition":[{"@value":"가까운 점부터 차례로 꺼내며 거리를 갱신해, 구간 수가 아니라 총 이동 시간이 가장 적은 길을 찾는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/gnn"}],"skos:broader":[{"@id":"lab:topic/gnn"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/distance-angle","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"거리와 각","@language":"ko"},{"@value":"Distance and angle","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/efficient-market-hypothesis","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"효율적 시장 가설(논쟁 표시)","@language":"ko"},{"@value":"Efficient market hypothesis (contested)","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/spreadsheets-automation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"스프레드시트 자동화","@language":"ko"},{"@value":"Spreadsheet automation","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/optimal-control","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"최적제어(폰트랴긴)","@language":"ko"},{"@value":"Optimal control (Pontryagin)","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/gnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"그래프 신경망","@language":"ko"},{"@value":"Graph neural networks","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chapter 1: If you don't know the way, go anywhere — random walk · Ant Math Lab", "number": "01", "series": "Chapter 1: If you don't know the way, go anywhere — random walk · Ant Math Lab", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mean", "lab:concept/norm", "lab:concept/prompt", "lab:concept/array-axis", "lab:term/judgment"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_06_ant/ch01.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실. 1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실, v1.1.", "title_ko": "1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실", "series_ko": "1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실", "suggestedCitation_ko": "안상선 (2026). 1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실. 1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실, v1.1.", "language": ["en"], "translationOf": "ch01.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Text · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about</a>) · CEO, M-Robo Inc. · Illustrations: GPT Image · Engine <a href="js/ant-core.js">ant-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

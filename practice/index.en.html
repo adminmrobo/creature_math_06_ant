@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "creature_math_06_ant_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final chapter · Practice room · Ant math lab</title>
+<meta name="author" content="Ahn Sangsun (CEO, M-Robo Inc.)">
+<meta name="description" content="Logistics center, robot scouting team, amusement park route office — a practice room where you run ant math yourself in virtual workplaces">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Practice room · Ant math lab">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_06_ant/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  @media (max-width:640px){ .graphs svg text { font-size:15px; } }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Chapter list">
+  <a href="../index.html">Home</a><a href="../ch01.html">1 Random walk</a><a href="../ch02.html">2 Evaporation</a><a href="../ch03.html">3 Antennae</a><a href="../ch04.html">4 Fork probability</a><a href="../ch05.html">5 Feedback</a><a href="../ch06.html">6 Balance</a><a href="../ch07.html">7 Shortest route</a><a class="on" href="./">Final practice room</a><a href="../playground.html">Playground</a>
+</nav>
+<div class="kicker">Ant math lab · Final chapter</div>
+<h1>Practice room — run a workplace with ant math</h1>
+<p class="lead">Use the calculations you learned directly in three virtual workplaces. Green boxes are fixed <b>environment conditions</b>, blue boxes are <b>decisions</b> you set. Missions are only judged after you have moved the values yourself.</p>
+
+<div class="tabs" role="tablist">
+  <a href="#depot" data-tab="depot">① Logistics center</a>
+  <a href="#rover" data-tab="rover">② Robot scouting team</a>
+  <a href="#park" data-tab="park">③ Amusement park route office</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>What the three scenes ask together</h2>
+  <p>In all three places we confirmed that "turning only one knob to the extreme causes trouble elsewhere". At the logistics center, when almost no scent was erased, the ants clung to the first fairly good path they found. For the scouting team, wide antennae saw the sides well but shortened the view ahead. At the amusement park, the longer records were kept, the more guests were sent to rides that had already closed. The habit of checking whether conclusions hold when the environment changes is what you also use when judging numbers an AI gives you.</p>
+  <p class="relax">The numbers in this practice room are educational examples. They are not recommendations for real delivery route design, robot design, amusement park operation, or business and investment decisions. The models are simplified as explained in each chapter (straight-line distance on a flat map, a random walk choosing directions evenly, and guests choosing forks with the same rule). Real ants and real guests move in much more varied ways.</p>
+</div>
+
+<footer class="foot">Text · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About</a>) · CEO, M-Robo Inc. · Records stay only in this tab and are not saved.</footer>
+</main>
+
+<script type="module">
+import { makeACO } from '../js/ant-core.js';
+const CAST = { doctor: ['Doctor', '../img/cast/doctor.png', 'doctor'], bot: ['AbaBot', '../img/cast/jupanbot.png', 'bot'], fly: ['Fruit Fly', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['Haru', '../img/cast/haru.png', ''], sia: ['Sia', '../img/cast/sia.png', ''], moa: ['Moa', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const big = x => x >= 1e6 ? (x / 1e6).toFixed(2) + 'Million' : Math.round(x).toLocaleString();
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} graph"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+// ── 장면 ① 물류 센터 (7장 최단 경로 · 5장 되먹임 · 2장 증발) ───────────
+const STOPS = [[20.7,15.5],[6.6,12.5],[2.6,11.8],[21.6,9.2],[27.2,4.6],[23.4,14.8],[19.8,0.3],[14,6],[26.9,5.8],[22.7,14.5],[7.6,0.4],[23.8,4.2],[8.2,2.5],[14.1,19.8],[7.4,1.6],[25.5,6.3],[12.2,19.7],[8.2,7.7],[6.5,17.4],[21.7,17.6],[15.3,16.1],[19.5,2.8],[19.1,11.6],[9.5,15.6]];
+// 정거장 수별로 아주 오래(개미 50마리 × 500바퀴, 씨앗 4개) 돌려 얻은 가장 짧은 길
+const BEST = { 12: 72.984, 13: 73.439, 14: 77.366, 15: 77.408, 16: 77.457, 17: 78.015, 18: 79.633, 19: 81.559, 20: 83.92, 21: 85.901, 22: 86.65, 23: 89.325, 24: 91.587 };
+const GAP = 3;
+const fact = n => { let p = 1; for (let i = 2; i <= n; i++) p *= i; return p; };
+const sci = x => { if (x < 1e6) return Math.round(x).toLocaleString(); const e = Math.floor(Math.log10(x)); return `${(x / 10 ** e).toFixed(1)}×10^${e}`; };
+function aco(n, ants, rounds, rho, seeds = [1, 2, 3]) {
+  let sum = 0, curve = null, route = null;
+  for (const sd of seeds) {
+    const S = makeACO(STOPS.slice(0, n), { ants, rho, seed: sd }), c = [];
+    for (let i = 0; i < rounds; i++) { S.step(); c.push(S.bestLen); }
+    sum += S.bestLen; if (!curve) { curve = c; route = S.best; }
+  }
+  return { len: sum / seeds.length, curve, route };
+}
+const DEPOT = {
+  id: 'depot', title: '① Logistics center', learn: [['../ch07.html', 'Ch. 7 shortest route'], ['../ch05.html', 'Ch. 5 feedback'], ['../ch02.html', 'Ch. 2 evaporation']],
+  situation: `A delivery truck leaves the logistics center (black square), visits every stop once, and returns. The route planning program uses the ant colony method (Ch. 7) to have "virtual ants" walk and find a short path. The program has a budget on how many walks it can make (virtual ant walks) before the morning departure. The path found with the current settings is much longer than the shortest path. Keep the gap from the shortest path to ${GAP}% or less, and keep the number of walks within budget. (Results are the average of 3 seeds)`,
+  env: [{ k: 'n', label: 'Number of stops (including the center)', min: 12, max: 24, step: 1, v: 20, d: 0 },
+        { k: 'budget', label: 'Walk budget (times)', min: 200, max: 1500, step: 50, v: 600, d: 0 }],
+  dec: [{ k: 'ants', label: 'Virtual ants sent per loop', min: 2, max: 40, step: 1, v: 10, d: 0 },
+        { k: 'rounds', label: 'Number of loops', min: 5, max: 100, step: 1, v: 20, d: 0 },
+        { k: 'rho', label: 'Fraction of scent erased per loop ρ', min: 0.005, max: 0.9, step: 0.005, v: 0.1, d: 3 }],
+  compute(v) {
+    const n = v.n, walks = v.ants * v.rounds, r = aco(n, v.ants, v.rounds, v.rho), gap = 100 * (r.len / BEST[n] - 1);
+    const low = aco(n, v.ants, v.rounds, 0.005, [1]);
+    const brute = fact(n - 1) / 2, ok = gap <= GAP && walks <= v.budget;
+    // 구조 그림: 지도와 찾은 길
+    const W = 420, H = 280, X = x => 22 + x * 12.6, Y = y => H - 22 - y * 11.6;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Stop map and route found"><rect width="${W}" height="${H}" fill="#fff"/>`;
+    svg += `<polygon points="${r.route.map(i => `${X(STOPS[i][0]).toFixed(1)},${Y(STOPS[i][1]).toFixed(1)}`).join(' ')}" fill="none" stroke="#b5651d" stroke-width="2.2" stroke-linejoin="round"/>`;
+    STOPS.slice(0, n).forEach((p, i) => { svg += i ? `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="#2f7fb8" stroke="#fff" stroke-width="1.5"/>` : `<rect x="${X(p[0]) - 7}" y="${Y(p[1]) - 7}" width="14" height="14" fill="#1b2430"/>`; });
+    svg += `<text x="${W - 10}" y="16" font-size="12" fill="#5b6878" text-anchor="end">Route found ${f(r.curve[r.curve.length - 1], 1)} km · shortest route ${f(BEST[n], 1)} km</text></svg>`;
+    const xs = r.curve.map((_, i) => i + 1), top = Math.max(...r.curve, ...low.curve);
+    return {
+      res: { gap, walks, ok },
+      cards: [
+        { l: `How much longer than the shortest route (${GAP}% or less)`, v: f(gap, 1) + '%', good: gap <= GAP },
+        { l: 'Walks = ants × loops', v: walks.toLocaleString() + 'times', good: walks <= v.budget },
+        { l: 'Against budget', v: f(100 * walks / v.budget, 0) + '%', good: walks <= v.budget },
+        { l: `Comparing all routes would be (${n - 1})! ÷ 2`, v: sci(brute), good: true },
+      ],
+      g1: svg, g1c: 'Structure: the path found (brown, seed 1). The black square is the distribution center, and the blue dots are stops.',
+      g2: chart({ xs, series: [{ c: '#b5651d', y: r.curve }, { c: '#8a96a3', y: low.curve }], xmin: 1, xmax: Math.max(2, v.rounds), ymin: BEST[n] * 0.98, ymax: top * 1.02,
+        marks: [{ x: v.rounds, y: r.curve[r.curve.length - 1], c: '#1b2430', t: 'My choice' }], vlines: [], xlabel: 'Trips', ylabel: 'Shortest path found so far (km) · Gray = ρ 0.005' }),
+      g2c: `Result: the path found gets shorter as the trips add up. The gray line is when the scent barely fades (ρ = 0.005). The shortest path is ${f(BEST[n], 1)} km.`,
+      talk: [
+        ['doctor', ok ? `You walked ${f(100 * walks / v.budget, 0)}% of the budget and are ${f(gap, 1)}% off the shortest path. Checking every option would have meant looking at ${sci(brute)} possibilities.` : walks > v.budget ? `${walks.toLocaleString()} walks exceed the budget of ${v.budget}. Look at which to reduce: the number of ants or the number of trips.` : v.rho <= 0.02 ? `If the scent is wiped out at only ${f(100 * v.rho, 1)}%, the scent of the first path found lingers, and everyone piles onto it, so better paths are never found.` : `Still ${f(gap, 1)}% longer. With few ants, there are few paths to compare per trip; with few trips, the scent doesn't have enough time to build up.`],
+        ['haru', `Report: ${v.ants} ants × ${v.rounds} trips = ${walks.toLocaleString()} walks, and the average path found is ${f(r.len, 1)} km.`],
+        ['fly', v.rho <= 0.01 ? 'If you don\'t wipe out the scent, the memory of good paths lasts longer, so isn\'t that better? Compare it with the gray line.' : 'Without a budget, just send 40 ants on 100 trips, and that\'s it, right?'],
+        ['bot', walks > v.budget ? 'Accuracy comes first! The truck can leave at noon!' : 'If you compare all the stops, there\'s no way to be wrong!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Find a short path within the budget', s: `Within ${GAP}% of the shortest path, walks within the budget`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v, gap: r.gap }; return r.ok; } },
+    { t: 'Trap to observe: without wiping the scent, you get stuck on the first path', s: 'After meeting the goal, keep the number of ants, number of trips, and number of stops the same, lower only ρ to 0.01 or less, and observe the gap exceed 3% and grow by 2 percentage points or more (easily seen with 20+ stops)',
+      check: (v, r, st) => !!st.m1 && v.n === st.m1.n && v.ants === st.m1.ants && v.rounds === st.m1.rounds && v.rho <= 0.01 + 1e-9 && r.gap > GAP && r.gap >= st.m1.gap + 2 },
+    { t: 'Even when the conditions change: when the number of stops increases or decreases', s: 'Change the number of stops by 4 or more from the initial setting, and meet the first mission\'s conditions again',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.n - st.m1.n) >= 4 && r.ok },
+  ],
+};
+
+// ── 장면 ② 로봇 탐사대 (1장 무작위 걷기 · 3장 더듬이) ────────────────
+function rngf(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const ANT_L = 1.2, SPEED = 1;
+const ROVER = {
+  id: 'rover', title: '② Robot search team', learn: [['../ch01.html', 'Chapter 1: Random walk'], ['../ch03.html', 'Chapter 3: Antennae']],
+  situation: `There's no map inside the collapsed warehouse. Small exploration robots that imitate ants set out from the base, repeat "walk a bit, turn in a random direction," and look for rescue markers (strips attached to the floor). The robots move at ${SPEED} m per second, and the antenna length is ${ANT_L} m. While the battery lasts, they must spread out on average to the target distance (Chapter 1); the distance between the two antenna tips must be wider than the marker strip's width so the strip isn't missed (Chapter 3); and the distance per step must not exceed how far the antenna reaches forward. Choose the step length and the antenna spread angle.`,
+  env: [{ k: 'D', label: 'Distance to search (m)', min: 4, max: 12, step: 0.5, v: 8, d: 1 },
+        { k: 'T', label: 'Battery time (s)', min: 60, max: 240, step: 5, v: 120, d: 0 },
+        { k: 'w', label: 'Marker strip width (m)', min: 0.4, max: 1.6, step: 0.05, v: 1 }],
+  dec: [{ k: 's', label: 'Distance per step (steps, m)', min: 0.1, max: 2, step: 0.05, v: 0.3 },
+        { k: 'deg', label: 'Antenna spread angle (°, one side from the front)', min: 5, max: 85, step: 1, v: 20, d: 0 }],
+  compute(v) {
+    const th = v.deg * Math.PI / 180, n = SPEED * v.T / v.s, rms = v.s * Math.sqrt(n), ahead = ANT_L * Math.cos(th), width = 2 * ANT_L * Math.sin(th);
+    const okR = rms >= v.D, okA = v.s <= ahead + 1e-9, okW = width >= v.w - 1e-9, ok = okR && okA && okW;
+    // 구조 그림: 로봇 여섯 대의 무작위 걷기 (같은 씨앗)
+    const W = 420, H = 280, sc = 88 / Math.max(v.D, rms), cx = 128, cy = 126;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Random walk paths of six robots"><defs><clipPath id="rvclip"><rect x="0" y="0" width="272" height="236"/></clipPath></defs><rect width="${W}" height="${H}" fill="#fff"/>`;
+    svg += `<circle cx="${cx}" cy="${cy}" r="${(v.D * sc).toFixed(1)}" fill="none" stroke="#2e9d6a" stroke-width="2" stroke-dasharray="6 4"/>`;
+    svg += `<circle cx="${cx}" cy="${cy}" r="${(rms * sc).toFixed(1)}" fill="none" stroke="#b5651d" stroke-width="2"/>`;
+    const cols = ['#2f7fb8', '#e0952f', '#8a6fd1', '#1b2430', '#0f9aa8', '#c2416b'], steps = Math.min(800, Math.round(n));
+    for (let k = 0; k < 6; k++) { const R = rngf(50 + k); let x = 0, y = 0, p = `${cx},${cy} `; for (let i = 0; i < steps; i++) { const a = R() * 6.283; x += Math.cos(a) * v.s; y += Math.sin(a) * v.s; p += `${(cx + x * sc).toFixed(1)},${(cy - y * sc).toFixed(1)} `; } svg += `<polyline fill="none" stroke="${cols[k]}" stroke-width="1" opacity=".7" clip-path="url(#rvclip)" points="${p}"/>`; }
+    svg += `<rect x="${cx - 5}" y="${cy - 5}" width="10" height="10" fill="#1b2430"/>`;
+    // 더듬이 그림 (오른쪽)
+    const ax = 330, ay = 150, S = 52;
+    svg += `<rect x="${ax - 52}" y="${ay - 92}" width="134" height="190" rx="10" fill="#faf6f1" stroke="#eadfd2"/>`;
+    svg += `<rect x="${ax - 50 + 2}" y="${ay - v.w / 2 * S}" width="128" height="${(v.w * S).toFixed(1)}" fill="#2e9d6a" opacity=".16"/>`;
+    svg += `<line x1="${ax}" y1="${ay}" x2="${(ax + ANT_L * S * Math.cos(th)).toFixed(1)}" y2="${(ay - ANT_L * S * Math.sin(th)).toFixed(1)}" stroke="#b5651d" stroke-width="2.4"/><line x1="${ax}" y1="${ay}" x2="${(ax + ANT_L * S * Math.cos(th)).toFixed(1)}" y2="${(ay + ANT_L * S * Math.sin(th)).toFixed(1)}" stroke="#b5651d" stroke-width="2.4"/>`;
+    svg += `<line x1="${ax}" y1="${ay + 70}" x2="${(ax + Math.min(v.s, 1.55) * S).toFixed(1)}" y2="${ay + 70}" stroke="${okA ? '#2f7fb8' : '#c2416b'}" stroke-width="4"/><circle cx="${ax}" cy="${ay}" r="9" fill="#1b2430"/>`;
+    svg += `<text x="${ax - 46}" y="${ay - 76}" font-size="11.5" fill="#5b6878">Antennae (seen from above)</text><text x="${ax - 46}" y="${ay + 88}" font-size="11.5" fill="${okA ? '#2f7fb8' : '#c2416b'}">Step ${f(v.s, 2)} m</text>`;
+    svg += `<rect x="0" y="236" width="270" height="44" fill="#fff"/><text x="10" y="254" font-size="11.5" fill="#2e9d6a">Green dashed = distance to search</text><text x="10" y="270" font-size="11.5" fill="#b5651d">Brown = average spread √(steps) × step length</text></svg>`;
+    const xs = [], am = [], wm = []; for (let d = 5; d <= 85; d += 2) { xs.push(d); am.push(ANT_L * Math.cos(d * Math.PI / 180)); wm.push(v.D * v.D / (SPEED * v.T)); }
+    const minDeg = v.w / (2 * ANT_L) <= 1 ? Math.asin(v.w / (2 * ANT_L)) * 180 / Math.PI : 90;
+    return {
+      res: { rms, ahead, width, ok, okR, okA, okW },
+      cards: [
+        { l: `Average spread (${f(v.D, 1)} m or more)`, v: f(rms, 2) + ' m', good: okR },
+        { l: `Between antenna tips (strip width ${f(v.w, 2)} m or more)`, v: f(width, 2) + ' m', good: okW },
+        { l: `Forward reach (step ${f(v.s, 2)} m or more)`, v: f(ahead, 2) + ' m', good: okA },
+        { l: 'Steps during battery life', v: Math.round(n).toLocaleString() + 'times', good: ok },
+      ],
+      g1: svg, g1c: 'Structure: on the left, the paths six robots walked during the battery time (up to 800 steps shown); on the right, the antennae and the marker strip (green band).',
+      g2: chart({ xs, series: [{ c: '#b5651d', y: am }, { c: '#2e9d6a', y: wm }], xmin: 5, xmax: 85, ymin: 0, ymax: Math.max(ANT_L * 1.1, v.s * 1.2, wm[0] * 1.2), bands: minDeg < 85 ? [[Math.max(5, minDeg), 85, '#8a6fd1']] : [],
+        marks: [{ x: v.deg, y: v.s, c: ok ? '#2e9d6a' : '#c2416b', t: 'My choice' }], xlabel: 'Spread angle (°)', ylabel: 'Step (m): below brown · above green · purple zone' }),
+      g2c: `Result: the step must be below the brown line (forward reach ${ANT_L} × cos angle) and above the green line (required steps = distance² ÷ (speed × time) = ${f(v.D * v.D / (SPEED * v.T), 2)} m), and the angle must be in the purple zone (distance between antenna tips ≥ strip width).`,
+      talk: [
+        ['doctor', ok ? `With ${Math.round(n)} steps, the average spread is √${Math.round(n)} × ${f(v.s, 2)} = ${f(rms, 2)} m. The antennae cover the strip, and you can see far enough ahead.` : !okR ? `The average spread is ${f(rms, 2)} m, short of ${f(v.D, 1)} m. Increasing the steps only grows the spread by √, so increasing the step length is far more effective.` : !okA ? `At a ${v.deg}° spread, you can only reach ${f(ahead, 2)} m forward, yet you move ${f(v.s, 2)} m per step. You're stepping into places you haven't seen.` : `The distance between the two antenna tips is ${f(width, 2)} m, narrower than the strip width ${f(v.w, 2)} m. Both sides feel the same inside the strip, so the strip is missed.`],
+        ['moa', `Report: ${Math.round(n)} steps, forward ${f(ANT_L, 1)} × cos ${v.deg}° = ${f(ahead, 2)} m, side 2 × ${f(ANT_L, 1)} × sin ${v.deg}° = ${f(width, 2)} m.`],
+        ['fly', v.deg >= 70 ? 'With the antennae spread wide, the sides look wide. But what about the front? Compare it with the step.' : 'Isn\'t it most careful to make the steps very short and move densely?'],
+        ['bot', !okR ? 'Double the battery and it\'s solved!' : 'Spread the antennae as wide as possible and nothing gets missed!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Meet all three conditions together', s: 'Average spread ≥ distance to find, distance between antenna tips ≥ strip width, forward reach ≥ step', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: 'Trap to observe: spreading wide shortens the front', s: 'After meeting the goal, keep the steps the same, spread the angle to 70° or more, and observe the sides widen while the front becomes shorter than the step',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.s - st.m1.s) < 1e-9 && v.deg >= 70 && r.okW && !r.okA },
+    { t: 'Even when the conditions change: when the battery drops', s: 'Reduce the battery time to 2/3 or less of the initial setting, and meet all three conditions again',
+      check: (v, r, st) => !!st.m1 && v.T <= st.m1.T * 2 / 3 + 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ③ 놀이공원 동선 관리실 (2장 증발 · 6장 균형 · 4장 갈림길 확률) ─────
+const K = 2, MINLV = 50, SWMAX = 20, MINS = 60;
+function park(F, rho, alpha) {
+  let A = 0, B = F / rho, sw = null, waste = 0; const pa = [];
+  for (let t = 0; t <= MINS; t++) {
+    const wa = (K + A) ** alpha, wb = (K + B) ** alpha, p = wa / (wa + wb); pa.push(p);
+    if (sw === null && p >= 0.9) sw = t;
+    waste += F * (1 - p); A = (A + F * p) * (1 - rho); B = B * (1 - rho);
+  }
+  return { sw, waste, steady: F / rho, pa };
+}
+const PARK = {
+  id: 'park', title: '③ Amusement park route management office', learn: [['../ch02.html', 'Ch. 2 evaporation'], ['../ch06.html', 'Chapter 6: Balance'], ['../ch04.html', 'Chapter 4: Fork probability']],
+  situation: `At each fork in the amusement park there's a "footprint scoreboard." Each time a guest passes, that path's number goes up by 1, and every minute a fixed fraction ρ is erased (Chapter 2). Guests prefer paths with larger numbers (Chapter 4, probability of choosing ∝ (${K} + number)^α). At noon today, the old ride B closed for inspection and the new ride A opened. The scoreboard still holds many numbers pointing to B, so guests waste trips. Get 90% or more of the guests to A within ${SWMAX} minutes, while keeping the usual number (buildup = erasure, Chapter 6) between ${MINLV} and the maximum that's easy for the scoreboard to read.`,
+  env: [{ k: 'F', label: 'Guests passing the fork (people/min)', min: 5, max: 40, step: 1, v: 20, d: 0 },
+        { k: 'max', label: 'Maximum scoreboard number', min: 150, max: 800, step: 10, v: 400, d: 0 }],
+  dec: [{ k: 'rho', label: 'Fraction ρ erased per minute', min: 0.01, max: 0.6, step: 0.01, v: 0.02 },
+        { k: 'alpha', label: 'Strength α of following the numbers', min: 0.5, max: 4, step: 0.1, v: 2, d: 1 }],
+  compute(v) {
+    const r = park(v.F, v.rho, v.alpha), okS = r.sw !== null && r.sw <= SWMAX, okL = r.steady >= MINLV && r.steady <= v.max, ok = okS && okL;
+    const half = park(v.F, v.rho / 2, v.alpha), hl = Math.log(0.5) / Math.log(1 - v.rho);
+    const xs = r.pa.map((_, i) => i);
+    const rx = [], ry = []; for (let q = 0.02; q <= 0.6001; q += 0.02) { const z = park(v.F, q, v.alpha); rx.push(q); ry.push(z.sw === null ? MINS : z.sw); }
+    const lo = v.F / v.max, hi = v.F / MINLV;
+    return {
+      res: { ...r, ok, okS, okL, hl },
+      cards: [
+        { l: `Time to shift 90% to A (within ${SWMAX} min)`, v: r.sw === null ? `Over ${MINS} min` : r.sw + 'min', good: okS },
+        { l: `Usual number F ÷ ρ (${MINLV}~${v.max})`, v: f(r.steady, 0), good: okL },
+        { l: 'Half-life of the number (Chapter 2)', v: f(hl, 1) + 'min', good: okS },
+        { l: 'Guests wasting trips in the first hour', v: Math.round(r.waste).toLocaleString() + 'people', good: r.waste <= v.F * 15 },
+      ],
+      g1: chart({ xs, series: [{ c: '#b5651d', y: r.pa }, { c: '#8a96a3', y: half.pa }], xmin: 0, xmax: MINS, ymin: 0, ymax: 1, bands: [[0, SWMAX, '#2e9d6a']],
+        marks: r.sw !== null ? [{ x: r.sw, y: 0.9, c: '#1b2430', t: r.sw + 'Within 90% by minute' }] : [], vlines: [], xlabel: 'From noon (minutes)', ylabel: 'Ratio choosing the new ride A · Gray = half ρ' }),
+      g1c: `Structure: the ratio choosing A after noon. Gray is when the erasure fraction is halved (${f(v.rho / 2, 3)}). The green zone is the target of ${SWMAX} minutes.`,
+      g2: chart({ xs: rx, series: [{ c: '#2f7fb8', y: ry }], xmin: 0.02, xmax: 0.6, ymin: 0, ymax: MINS, bands: lo < hi ? [[Math.max(0.02, lo), Math.min(0.6, hi), '#2e9d6a']] : [],
+        marks: [{ x: Math.max(0.02, v.rho), y: r.sw === null ? MINS : r.sw, c: ok ? '#2e9d6a' : '#c2416b', t: 'My choice' }], xlabel: 'Erasure fraction ρ', ylabel: `Minutes to shift (upper end = over ${MINS} min)` }),
+      g2c: `Result: the larger ρ is, the faster it shifts. The green zone is the range of ρ (${f(lo, 3)}~${f(hi, 3)}) where the usual number ${v.F} ÷ ρ is between ${MINLV} and ${v.max}.`,
+      talk: [
+        ['doctor', ok ? `90% went to A in ${r.sw} minutes, and the usual number ${f(r.steady, 0)} reads well on the scoreboard. With a half-life of ${f(hl, 1)} min, the old record faded quickly.` : r.steady > v.max ? `The usual number is ${f(r.steady, 0)}, exceeding the scoreboard (maximum ${v.max}). If the erasure fraction is small, buildup and erasure meet at too high a level.` : r.steady < MINLV ? `The usual number is only ${f(r.steady, 1)}. If you erase too quickly, the scoreboard is nearly empty and guests can't trust the numbers.` : `Changes ${r.sw === null ? MINS + '분이 넘어도' : r.sw + '분이 걸려야'}. Halving the old number ${f(r.steady, 0)} takes ${f(hl, 1)} min.`],
+        ['sia', `Report: usual number ${v.F} ÷ ${f(v.rho, 2)} = ${f(r.steady, 0)}, half-life ln 0.5 ÷ ln(1 − ${f(v.rho, 2)}) = ${f(hl, 1)} min.`],
+        ['fly', v.alpha >= 3 ? 'I made the numbers follow strongly, and since B\'s number is big, aren\'t more people flocking to B?' : 'Doesn\'t keeping records longer make them more accurate? Halve ρ and see.'],
+        ['bot', !okS ? 'Just broadcast over the loudspeaker to send everyone to A! No math needed!' : 'Set ρ to 0.6 and it\'s over in 1 minute!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Shift quickly and keep it readable', s: `90% to A within ${SWMAX} minutes, usual number ${MINLV} to the maximum`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v, sw: r.sw }; return r.ok; } },
+    { t: 'Trap to observe: remembering too long sends people to the old path', s: 'After meeting the goal, keep α and the guest count the same, lower only ρ to half or less, and observe the time to shift increase by 1.5 times or more',
+      check: (v, r, st) => !!st.m1 && v.F === st.m1.F && v.alpha === st.m1.alpha && v.rho <= st.m1.rho / 2 + 1e-9 && (r.sw === null || r.sw >= 1.5 * st.m1.sw) },
+    { t: 'Even when the conditions change: when the guests double (or halve)', s: 'Change the guest count to 2 times or more (or 1/2 or less) of the initial setting, and meet the first mission\'s conditions again',
+      check: (v, r, st) => !!st.m1 && (v.F >= 2 * st.m1.F || v.F <= st.m1.F / 2) && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { depot: DEPOT, rover: ROVER, park: PARK };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || DEPOT;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>Environment conditions (green)</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>My decisions (blue)</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">Missions</h2><ul class="missions" id="ms"></ul>
+  <p class="back">Revisit where you learned it: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>The verdict starts once you move the values yourself.</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'depot'); const S = SCENES[id] || DEPOT, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

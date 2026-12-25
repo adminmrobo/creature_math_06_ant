@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch03.html", "en": "ch03.en.html", "zh": "ch03.zh.html", "ja": "ch03.ja.html", "uz": "ch03.uz.html", "ru": "ch03.ru.html", "vi": "ch03.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_06_ant_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3章 2本のアンテナで道をたどる — 三角関数 · アリ数学研究室</title>
+<meta name="author" content="アン・サンソン（株式会社M-Robo 代表）">
+<meta name="description" content="アリの頭から左右にななめに伸びる2本のアンテナの先のにおいを比べ、濃い方へ体を向けます。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="3章 二本の触角で道を探る — 三角関数">
+<meta property="og:description" content="アリの頭から左右にななめに伸びる2本のアンテナの先のにおいを比べ、濃い方へ体を向けます。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_06_ant/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "두 더듬이로 길을 더듬다 — 삼각함수", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "개미 수학 연구실"}, "teaches": ["삼각비", "센서 비교 조향", "더듬이"], "url": "https://adminmrobo.github.io/creature_math_06_ant/ch03.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="3章 2本のアンテナで道をたどる — 三角関数 · アリ数学研究室">
+<meta name="dc.title" content="3章 2本のアンテナで道をたどる — 三角関数 · アリ数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="第1章 道がわからなければ、どこへでも — ランダムウォーク・アリ数学研究室">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch03.html"><link rel="alternate" hreflang="en" href="ch03.en.html"><link rel="alternate" hreflang="zh-CN" href="ch03.zh.html"><link rel="alternate" hreflang="ja" href="ch03.ja.html"><link rel="alternate" hreflang="uz" href="ch03.uz.html"><link rel="alternate" hreflang="ru" href="ch03.ru.html"><link rel="alternate" hreflang="vi" href="ch03.vi.html"><link rel="alternate" hreflang="x-default" href="ch03.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章のリスト"><a href="index.html">はじめに</a><a href="ch01.html">1 ランダムウォーク</a><a href="ch02.html">2 蒸発</a><a href="ch03.html" class=on>3 アンテナ</a><a href="ch04.html">4 分かれ道の確率</a><a href="ch05.html">5 フィードバック</a><a href="ch06.html">6 均衡</a><a href="ch07.html">7 最短経路</a><a href="practice/">最後の章 練習場</a><a href="playground.html">遊び場</a></nav>
+<div class="kicker">アリ数学研究室 · 3章</div>
+<h1>2本のアンテナで道をたどる — 三角関数</h1>
+<figure class="hero"><img src="img/scene_02_sia_fork.webp" alt="シアが虫眼鏡で見る分かれ道で、アリのボットが2本のアンテナで両側の道をたどる。片方の道の光の跡の方が濃い。" width="1200" height="675"><figcaption>シアが虫眼鏡で見る分かれ道で、アリのボットが2本のアンテナで両側の道をたどる。片方の道の光の跡の方が濃い。</figcaption></figure>
+
+<div class="three">
+  <h3>初めての方へ — この章を3行で</h3>
+  <ol><li><b>何を:</b> アリの頭から左右にななめに伸びる2本のアンテナの先のにおいを比べ、濃い方へ体を向けます。</li><li><b>なぜ大事か:</b> アンテナの先がどこにあるかわからないと、その場所のにおいは測れません。頭の向きと角度がわかれば、cos・sinですぐ求まります。</li><li><b>現場では:</b> ロボット掃除機の左右のセンサー、ライン上を追うロボット、音のする方へ向きを変える2つの耳も、同じ仕組みです。</li></ol>
+  <p class="note">コードや数式を知らなくても大丈夫です。Pythonコードは一番下の折りたたみ欄にあります。</p>
+  <div class="map" aria-label="全体マップ"><span class="">1 ランダムウォーク</span><i>→</i><span class="">2 蒸発</span><i>→</i><span class="on">3 アンテナ</span><i>→</i><span class="">4 分かれ道の確率</span><i>→</i><span class="">5 フィードバック</span><i>→</i><span class="">6 均衡</span><i>→</i><span class="">7 最短経路</span></div>
+</div>
+<nav class="jump" aria-label="この章の中のショートカット"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 確認</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 — 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>シアさん、アリはにおいの道の上で、どちら側に曲がればいいかをどうやって知るのでしょう？</div></div><div class="say "><img src="img/cast/sia.png" alt="シア" width="52" height="52"><div class="b"><span class="who">シア</span>アンテナが2本だから…左のアンテナの方が濃く感じたら左へ？</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>そのとおりです。ただしコンピュータの中のアリは、「左のアンテナの先が座標でどこか」を先に計算しなければなりません。今日はその計算を見ていきます。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うのか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> — アリは道全体を見下ろすことはできません。今いる場所の目の前のにおいしか感じられません。</p>
+      <p><b>前の方法の限界</b> — 今立っている1点のにおいを測るだけでは、「濃い・薄い」はわかっても、「どちらへ曲がるか」まではわかりません。</p>
+      <p><b>解決策</b> — 頭の向き h から左へ θ、右へ θ 開いた2点（アンテナの先）のにおいをそれぞれ測ります。左が濃ければ左へ、右が濃ければ右へ少し向きを変えます。</p>
+      <div class="easy"><b>やさしく言うと</b> 目を閉じて両手を前にななめに伸ばし、壁を探りながら歩くのと同じです。左手が先に触れたら、そちら側に壁があります。</div>
+    </div>
+    <div class="box math">
+      <h3>数式が苦手な助手が代わりに聞きます</h3>
+      <div class="qa"><img src="img/cast/sia.png" alt="シア"><div><b>シア</b> cos、sinが出てきますね。角度からどうやって座標が出るんですか？</div></div>
+      <p class="school">学校の数学で見ると：三角比（cos、sin）、座標、角度</p>
+      <div class="formula">左の先 = (x + s·cos(h + θ),  z + s·sin(h + θ))<br>右の先 = (x + s·cos(h − θ),  z + s·sin(h − θ))<br>左のにおいの方が濃い → 左へ曲がる</div>
+      <table class="parts"><tr><th>部品</th><th>読み方と意味</th></tr><tr><td><b>(x, z)</b></td><td>アリの頭の位置</td></tr><tr><td><b>h</b></td><td>頭が向いている方向（角度）</td></tr><tr><td><b>θ（シータ）</b></td><td>アンテナを開く角度。初期値は35度</td></tr><tr><td><b>s</b></td><td>アンテナの長さ。初期値は1.2</td></tr><tr><td><b>cos, sin</b></td><td>長さ1の矢印をその角度に置いたときの横と縦の長さ</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>頭が0度（右）のとき、左の先：(1.2 × cos 35°, 1.2 × sin 35°) = (1.2 × 0.819, 1.2 × 0.574) = <b>(0.983, 0.688)</b></li><li>右の先：角度 −35° → <b>(0.983, −0.688)</b> — 縦の符号だけが逆になります</li><li>頭を90度（上）に向けると、左の先は125度 → <b>(−0.688, 0.983)</b></li><li>においの道に沿って歩くと、歩数の<b>97%</b>が道の上です。左右を入れ替えると<b>0%</b>になります</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.png" alt="シア"><div><b>シア</b> 角度を決めれば、cos・sinがアンテナの先を教えてくれるんですね。頭を回せばアンテナも一緒に回るんですね。</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで一度止まっても大丈夫です。上の計算は、下の実験パネルとPythonコードで同じ値として再び出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 図で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="アリの頭から上下に35度ずつ開いた2本のアンテナと、先の座標0.983、0.688の表示。右は曲がったにおいの道に沿って左へ曲がるアリ">
+<rect width="860" height="300" fill="#fff"/>
+<line x1="120" y1="160" x2="380" y2="160" stroke="#c9d3dd" stroke-dasharray="4 4"/>
+<line x1="150" y1="160" x2="300" y2="55" stroke="#2f7fb8" stroke-width="3"/><circle cx="300" cy="55" r="7" fill="#2f7fb8"/>
+<line x1="150" y1="160" x2="300" y2="265" stroke="#e2577f" stroke-width="3"/><circle cx="300" cy="265" r="7" fill="#e2577f"/>
+<path d="M210 160 A60 60 0 0 0 199 126" fill="none" stroke="#e0952f" stroke-width="2"/><text x="214" y="140" font-size="13" fill="#e0952f">35°</text>
+<text x="310" y="52" font-size="13" fill="#2f7fb8">左 (0.983, 0.688)</text><text x="310" y="270" font-size="13" fill="#e2577f">右 (0.983, −0.688)</text>
+<text x="118" y="166" font-size="22" fill="#b5651d" font-weight="700">ㅁ</text><text x="140" y="168" font-size="18" fill="#b5651d" font-weight="700">ㅇ</text><text x="90" y="168" font-size="24" fill="#b5651d" font-weight="700">ㅎ</text>
+<text x="210" y="190" font-size="13" fill="#5b6878">長さ s = 1.2</text>
+<path d="M520 250 C600 240 640 180 700 120 S780 60 830 50" fill="none" stroke="#f3c6d3" stroke-width="30" stroke-linecap="round"/>
+<path d="M540 252 C590 248 630 220 660 190" fill="none" stroke="#e0952f" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="650" y="230" font-size="13" fill="#5b6878">左の方が濃い → 左へ</text>
+<text x="500" y="290" font-size="14" fill="#5b6878">両端を比べながら少しずつ回ると、曲がった道にもついていける</text>
+</svg><figcaption>アンテナの先の座標は、頭の向き ± 開く角度に cos、sin を使うと求まります。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>アンテナの角度を5度まで狭めてみて、90度まで広げてみてください。アリは道をうまくたどれるでしょうか？</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="アバボット" width="52" height="52"><div class="b"><span class="who">アバボット</span>左が濃ければ右へ曲がって、道の真ん中に合わせるのが正解ですね！</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="ショウジョウバエ" width="52" height="52"><div class="b"><span class="who">ショウジョウバエ</span>じゃあ「左右を入れ替える」をオンにしてみて。アリはどこへ行く？</div></div><div class="say "><img src="img/cast/sia.png" alt="シア" width="52" height="52"><div class="b"><span class="who">シア</span>濃い方を避けて、道の外へはじき出されました！ 道の上にいる歩数の割合が97%から0%に落ちています。</div></div></div>
+  <div id="anim" data-hint="파란 점은 왼쪽, 분홍 점은 오른쪽 더듬이 끝입니다. 주황 화살표는 지금 도는 쪽입니다." data-alt="두 더듬이로 길을 더듬다 — 삼각함수 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?sensorAngle=60">3D遊び場でこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒ショートで見直す <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch3.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="3章 15秒ショート：質問、実験の画面、数字の字幕の3つ"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味すること</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>両耳で音を聞いて、音のする方へ顔を向けるのも同じ仕組みです。左耳に先に、大きく届けば、音は左にあります。</p></div><div><h3>現場では</h3><p>黒い線を追うライントレースロボットは、地面を見る2つのセンサーの明るさを比べて向きを変えます。ブライテンベルクの「乗り物」実験、自動運転車の車線維持、ドローンの左右の距離センサーは、どれも「2つのセンサーを比べる」ことから出発しています。</p></div></div>
+  <div class="limit"><h3>この方法の限界 — ここでは単純化しました</h3><p>実際のアリのアンテナは、においだけでなく触覚や味も感じ、絶えず動いて空間を探ります。ここでは先が固定された2点として単純にしました。エンジンは中央（頭の前）まで3か所を測り、次の章の確率で3つのうち1つを選びます。</p><p class="kicker" style="margin:6px 0 0">さらに読む：Braitenberg, V. (1984) Vehicles: Experiments in Synthetic Psychology, MIT Press — センサー2つで動く乗り物</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードは、この章の計算をそのまま写したものです。実際に走らせた出力とグラフを一緒に載せています。</p>
+  <details class="fold"><summary>授業のPythonコードで見ると（わからなくても大丈夫です） <span class="sub">python/ch03_antenna.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コードの一行</th><th>意味</th></tr><tr><td><code>x + S * np.cos(h + A)</code></td><td>左のアンテナの先の横座標</td></tr><tr><td><code>if L &gt; R: h += turn</code></td><td>左が濃ければ左へ回る（角度を増やす）</td></tr><tr><td><code>np.exp(-((z - 2 * np.sin(x / 3)) ** 2) / 0.8)</code></td><td>曲がったにおいの道：曲線に近いほど濃い</td></tr></table>
+    <pre class="code"><code># 3章 アンテナ — 頭の向きから ±35度、1.2だけ前にアンテナの先がある。2つの先のにおいを比べ、濃い方へ曲がる。
+# 実行: python ch03_antenna.py  →  ch03_antenna.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+S, A = 1.2, np.radians(35)          # アンテナの長さ、開く角度
+def tips(x, z, h):
+    return ((x + S * np.cos(h + A), z + S * np.sin(h + A)),    # 左のアンテナ
+            (x + S * np.cos(h - A), z + S * np.sin(h - A)))    # 右のアンテナ
+(lx, lz), (rx, rz) = tips(0, 0, 0)
+print(f&quot;頭の向き 0度: 左の先 ({lx:.3f}, {lz:.3f}), 右の先 ({rx:.3f}, {rz:.3f})&quot;)
+(lx, lz), (rx, rz) = tips(0, 0, np.radians(90))
+print(f&quot;頭の向き 90度: 左の先 ({lx:.3f}, {lz:.3f}), 右の先 ({rx:.3f}, {rz:.3f})&quot;)
+
+def trail(x, z):                    # においの道: z = 2 sin(x/3) の曲線に沿って濃い
+    return np.exp(-((z - 2 * np.sin(x / 3)) ** 2) / 0.8)
+def walk(turn=0.35, steps=260, flip=False):
+    x, z, h, P = -9.0, 1.0, 0.0, []
+    for _ in range(steps):
+        (lx, lz), (rx, rz) = tips(x, z, h)
+        L, R = trail(lx, lz), trail(rx, rz)
+        if flip: L, R = R, L
+        if L &gt; R: h += turn        # 左が濃ければ左へ
+        elif R &gt; L: h -= turn
+        x += 0.1 * np.cos(h); z += 0.1 * np.sin(h); P.append((x, z))
+    return np.array(P)
+P = walk()
+on = np.mean(trail(P[:, 0], P[:, 1]) &gt; 0.5)
+Pf = walk(flip=True)
+print(f&quot;左右を正しく比べる: 歩数の {on * 100:.0f}% がにおいの道の上 (におい &gt; 0.5)&quot;)
+print(f&quot;左右を入れ替えると: {np.mean(trail(Pf[:, 0], Pf[:, 1]) &gt; 0.5) * 100:.0f}% — 道からはじき出される&quot;)
+
+xs = np.linspace(-10, 10, 300); zs = np.linspace(-5, 5, 160); X, Z = np.meshgrid(xs, zs)
+fig, ax = plt.subplots(figsize=(8, 4.2), dpi=110)
+ax.imshow(trail(X, Z), extent=(-10, 10, -5, 5), origin=&quot;lower&quot;, cmap=&quot;magma&quot;, aspect=&quot;auto&quot;)
+ax.plot(P[:, 0], P[:, 1], color=&quot;#7be0a8&quot;, lw=2, label=&quot;compare left vs right&quot;)
+ax.plot(Pf[:, 0], Pf[:, 1], color=&quot;#7fd3ff&quot;, lw=2, ls=&quot;--&quot;, label=&quot;left/right swapped (bug)&quot;)
+for k in range(0, len(P), 40):
+    x, z = P[k]; h = np.arctan2(*(P[min(k + 1, len(P) - 1)] - P[k])[::-1])
+    for tx, tz in tips(x, z, h): ax.plot([x, tx], [z, tz], color=&quot;white&quot;, lw=1)
+ax.legend(loc=&quot;lower right&quot;, fontsize=8); ax.set_title(&quot;Two antennae at +-35 deg, length 1.2, following a trail&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch03_antenna.png&quot;)
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">頭の向き 0度: 左の先 (0.983, 0.688)、右の先 (0.983, -0.688)
+頭の向き 90度: 左の先 (-0.688, 0.983)、右の先 (0.688, 0.983)
+左右を正しく比べる: 歩数の 97% がにおいの道の上 (におい &gt; 0.5)
+左右を入れ替えると: 0% — 道からはじき出される</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_06_ant/blob/main/python/notebooks/ch03_antenna.ipynb">Colabですぐ実行する（インストール不要） →</a></p>
+  <figure class="result"><img src="img/py/ch03_antenna.webp" alt="2本のアンテナで道をたどる — 三角関数 Pythonの実行結果グラフ" loading="lazy"><figcaption class="kicker">python/ch03_antenna.py の実行結果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作るプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Python（numpy, matplotlib）で「2本のアンテナでにおいの道をたどるアリ」を作るコードを書いてください。
+- アンテナの長さ 1.2、開く角度 35度。頭の位置 (x, z)、向き h のとき、左の先 = (x + 1.2·cos(h + 35°), z + 1.2·sin(h + 35°))、右は −35°。
+- 頭の向きが0度と90度のときの2つの先の座標を小数第3位まで出力する。
+- においの道は trail(x, z) = exp(−(z − 2·sin(x/3))² ÷ 0.8)。
+- アリを (−9, 1)、向き0から出発させ、260歩歩かせる。1歩ごとに2つの先のにおいを比べ、左が濃ければ0.35ラジアン左へ、右が濃ければ右へ向きを変えてから0.1進む。
+- 歩いた中で、においが0.5より大きい場所にいた割合（%）を出力し、左右を入れ替えた場合の割合も出力する。
+- グラフ: においの地図の上に2本の経路と、いくつかの場所のアンテナの線を描く。グラフの文字は英語で。</pre></div>
+  <div class="aicheck"><h3>AIの判断コーナー — AIが出したコードでまず確認すること</h3><ol><li>左と右の符号を入れ替えていないか（h − θ を左へ）— すると濃い方を避けて進むので、道の上の割合が0%近くになります。</li><li>35を度のまま cos に入れていないか — np.cos はラジアンを受け取るので、np.radians(35) に変える必要があります。そうしないと先の座標が (0.983, 0.688) になりません。</li><li>頭の向き h を省いて、いつも (x + 1.2·cos 35°, …) で計算していないか — アリが回っても、アンテナは右向きだけを見るので、90度のとき座標が (−0.688, 0.983) になりません。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上のリストは、この種のコードを作るときによくある間違いの型です。実際に確かめるには、AIが作ったコードを <code>ai.py</code> として保存し、<a href="python/check_ai.py">check_ai.py</a>で基準値と照合してください: <code>python check_ai.py ch03 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認問題</h2>
+  <div class="quiz" data-right="맞아요. 가로 1.2 × 0.819 = 0.983, 세로 1.2 × 0.574 = 0.688입니다. 왼쪽은 각도가 +35°라 세로가 양수예요." data-wrong="가로는 cos, 세로는 sin이에요. 왼쪽은 각도가 +35°라 세로가 양수입니다."><b>質問1. 頭が0度（右）を向いているとき、長さ1.2、角度35度の左のアンテナの先は？（cos 35° ≈ 0.819, sin 35° ≈ 0.574）</b><div class="opts"><button class="opt" data-ok="1">(0.983, 0.688)</button><button class="opt" data-ok="0">(0.688, 0.983)</button><button class="opt" data-ok="0">(0.983, −0.688)</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 두 끝이 거의 같은 자리라 차이가 작아서, 길이 굽을 때 늦게 알아챕니다." data-wrong="두 더듬이 끝이 거의 붙어 있으면 두 냄새 값이 어떨지 생각해 보세요."><b>質問2. アンテナの角度を5度とごく狭くすると、どうなるでしょう？</b><div class="opts"><button class="opt" data-ok="0">道をよりよくたどれる</button><button class="opt" data-ok="1">両端のにおいの差が小さく、曲がった道で見失いやすい</button><button class="opt" data-ok="0">アリが止まる</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 왼쪽은 h + θ = 90 + 35 = 125도입니다. 그래서 끝 좌표가 (−0.688, 0.983)이에요." data-wrong="왼쪽 더듬이는 머리 방향에 θ를 더한 각도예요."><b>質問3. 頭の向き h = 90度、θ = 35度のとき、左のアンテナの角度は？</b><div class="opts"><button class="opt" data-ok="0">55度</button><button class="opt" data-ok="1">125度</button><button class="opt" data-ok="0">90度</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch03.html">印刷用ワークシート（質問3問・実験記録表・AI結果確認表・先生用の答え） →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>2本のアンテナで道をたどることができました。では、分かれ道で両方の道ににおいがあったらどうするでしょう？ いつも濃い方だけ行けばいいのでしょうか？ 次の章では「確率で選ぶ」ことを見ていきます。</div></div></div>
+</section>
+
+<div class="pager"><a href="ch02.html"><small>← 前の章</small>2章 蒸発</a><a class="next" href="ch04.html"><small>次の章 →</small>4章 分かれ道の確率</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>三角比</dt><dd>角度から横（cos）と縦（sin）の長さの比を決める値</dd><dt>センサー比較による操舵</dt><dd>左右のセンサー2つの値を比べて、大きい方（または小さい方）へ曲がる方法</dd><dt>触角</dt><dd>昆虫の頭にある感覚器官。におい・触感・味を感じる</dd></dl>
+  <p class="kicker">すべての章の概念と関係は<a href="index.html#export">はじめのページのパッケージ</a>から受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch03", "nodes": [{"id": "lab:concept/multi-head", "type": "Concept", "label": {"ko": "머리 (멀티헤드)", "en": "Multi-head attention"}, "page": "ch03", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch03", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch03", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/feedback", "type": "Concept", "label": {"ko": "되먹임", "en": "Feedback", "ja": "フィードバック"}, "page": "ch03", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 측정을 다음 계산에 다시 넣는 것. 바람 같은 방해에 버티게 한다."}}, {"id": "lab:concept/radian", "type": "Concept", "label": {"ko": "라디안", "en": "Radian"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "호의 길이로 잰 각도."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch03", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:method/shortest-path", "type": "Method", "label": {"ko": "최단 경로(다익스트라)", "en": "shortest path (Dijkstra)"}, "page": "ch03", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가까운 점부터 차례로 꺼내며 거리를 갱신해, 구간 수가 아니라 총 이동 시간이 가장 적은 길을 찾는다."}}, {"id": "lab:topic/multi-head-attention", "type": "Topic", "label": {"ko": "멀티헤드 어텐션", "en": "Multi-head attention"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch03", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/optimal-control", "type": "Topic", "label": {"ko": "최적제어(폰트랴긴)", "en": "Optimal control (Pontryagin)"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/distance-angle", "type": "Topic", "label": {"ko": "거리와 각", "en": "Distance and angle"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/gnn", "type": "Topic", "label": {"ko": "그래프 신경망", "en": "Graph neural networks"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/multi-head", "p": "lab:broader", "o": "lab:topic/multi-head-attention", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/feedback", "p": "lab:broader", "o": "lab:topic/optimal-control", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/radian", "p": "lab:broader", "o": "lab:topic/distance-angle", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:method/shortest-path", "p": "lab:broader", "o": "lab:topic/gnn", "anchor": "#kg", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"3장 두 더듬이로 길을 더듬다 — 삼각함수 · 개미 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실","schema:about":[{"@id":"lab:concept/multi-head"},{"@id":"lab:concept/norm"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/multi-head","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"머리 (멀티헤드)","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"skos:definition":[{"@value":"셀프 어텐션을 서로 다른 Q·K·V로 여러 번 하는 갈래. 이 편은 머리 4개를 쓴다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/multi-head-attention"}],"skos:broader":[{"@id":"lab:topic/multi-head-attention"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/feedback","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"되먹임","@language":"ko"},{"@value":"Feedback","@language":"en"}],"skos:definition":[{"@value":"새 측정을 다음 계산에 다시 넣는 것. 바람 같은 방해에 버티게 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/optimal-control"}],"skos:broader":[{"@id":"lab:topic/optimal-control"}]},{"@id":"lab:concept/radian","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"라디안","@language":"ko"},{"@value":"Radian","@language":"en"}],"skos:definition":[{"@value":"호의 길이로 잰 각도.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/distance-angle"}],"skos:broader":[{"@id":"lab:topic/distance-angle"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:method/shortest-path","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"최단 경로(다익스트라)","@language":"ko"},{"@value":"shortest path (Dijkstra)","@language":"en"}],"skos:definition":[{"@value":"가까운 점부터 차례로 꺼내며 거리를 갱신해, 구간 수가 아니라 총 이동 시간이 가장 적은 길을 찾는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/gnn"}],"skos:broader":[{"@id":"lab:topic/gnn"}]},{"@id":"lab:topic/multi-head-attention","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"멀티헤드 어텐션","@language":"ko"},{"@value":"Multi-head attention","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/optimal-control","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"최적제어(폰트랴긴)","@language":"ko"},{"@value":"Optimal control (Pontryagin)","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/distance-angle","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"거리와 각","@language":"ko"},{"@value":"Distance and angle","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/gnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"그래프 신경망","@language":"ko"},{"@value":"Graph neural networks","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "3章 2本のアンテナで道をたどる — 三角関数 · アリ数学研究室", "number": "03", "series": "第1章 道がわからなければ、どこへでも — ランダムウォーク・アリ数学研究室", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/multi-head", "lab:concept/norm", "lab:concept/prompt", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_06_ant/ch03.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 3장 두 더듬이로 길을 더듬다 — 삼각함수 · 개미 수학 연구실. 1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실, v1.1.", "title_ko": "3장 두 더듬이로 길을 더듬다 — 삼각함수 · 개미 수학 연구실", "series_ko": "1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실", "suggestedCitation_ko": "안상선 (2026). 3장 두 더듬이로 길을 더듬다 — 삼각함수 · 개미 수학 연구실. 1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실, v1.1.", "language": ["ja"], "translationOf": "ch03.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文・アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>）· 株式会社M-Robo 代表 · 絵：GPT画像 · エンジン <a href="js/ant-core.js">ant-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch03.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

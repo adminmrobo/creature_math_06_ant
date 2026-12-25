@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_06_ant_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最后一章 · 实战练习场 · 蚂蚁数学研究室</title>
+<meta name="author" content="安尚善（M-Robo 公司 CEO）">
+<meta name="description" content="物流中心、机器人探险队、游乐园动线管理室 — 在虚拟工作场所亲手经营蚂蚁数学的练习场">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="实战练习场 · 蚂蚁数学研究室">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_06_ant/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  @media (max-width:640px){ .graphs svg text { font-size:15px; } }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节目录">
+  <a href="../index.html">首页</a><a href="../ch01.html">1 随机游走</a><a href="../ch02.html">2 蒸发</a><a href="../ch03.html">3 触角</a><a href="../ch04.html">4 岔路概率</a><a href="../ch05.html">5 反馈</a><a href="../ch06.html">6 平衡</a><a href="../ch07.html">7 最短路径</a><a class="on" href="./">最后一章练习场</a><a href="../playground.html">游乐场</a>
+</nav>
+<div class="kicker">蚂蚁数学研究室 · 最后一章</div>
+<h1>实战练习场 — 用蚂蚁数学经营工作场所</h1>
+<p class="lead">在三个虚拟工作场所亲手使用所学的计算。绿色框是不能改变的<b>环境条件</b>，蓝色框是你来决定的<b>决策</b>。任务只有在你亲自移动数值后才会判定。</p>
+
+<div class="tabs" role="tablist">
+  <a href="#depot" data-tab="depot">① 物流中心</a>
+  <a href="#rover" data-tab="rover">② 机器人探险队</a>
+  <a href="#park" data-tab="park">③ 游乐园动线管理室</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>三个场景共同提出的问题</h2>
+  <p>三处都确认了“只把一侧旋钮拧到底，另一侧就会出问题”。物流中心中几乎不清除气味时，会紧抓最初找到的、还算可以的路；探险队中触角张得太开时，两侧看得清，但前方变短；游乐园中记录保留得越久，就越会把游客送去已关闭的游乐设施。环境变化后结论是否依然成立，这种习惯在判断人工智能给出的数字时同样适用。</p>
+  <p class="relax">这个练习场的数字仅为教学示例。不构成实际配送路线设计、机器人设计、游乐园运营或经营·投资判断的建议。模型按各章说明简化（平面地图上的直线距离、方向均匀选择的随机游走、所有游客以相同规则选择岔路）。真实的蚂蚁和游客行动要复杂得多。</p>
+</div>
+
+<footer class="foot">文字 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">简介</a>）· M-Robo 公司代表 · 记录仅保留在此标签页，不会保存。</footer>
+</main>
+
+<script type="module">
+import { makeACO } from '../js/ant-core.js';
+const CAST = { doctor: ['博士', '../img/cast/doctor.png', 'doctor'], bot: ['算盘宝', '../img/cast/jupanbot.png', 'bot'], fly: ['果蝇', '../img/cast/fruitfly.png', 'fly'],
+  haru: ['小春', '../img/cast/haru.png', ''], sia: ['西娅', '../img/cast/sia.png', ''], moa: ['茉雅', '../img/cast/moa.png', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+const big = x => x >= 1e6 ? (x / 1e6).toFixed(2) + '百万' : Math.round(x).toLocaleString();
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel}图表"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+// ── 장면 ① 물류 센터 (7장 최단 경로 · 5장 되먹임 · 2장 증발) ───────────
+const STOPS = [[20.7,15.5],[6.6,12.5],[2.6,11.8],[21.6,9.2],[27.2,4.6],[23.4,14.8],[19.8,0.3],[14,6],[26.9,5.8],[22.7,14.5],[7.6,0.4],[23.8,4.2],[8.2,2.5],[14.1,19.8],[7.4,1.6],[25.5,6.3],[12.2,19.7],[8.2,7.7],[6.5,17.4],[21.7,17.6],[15.3,16.1],[19.5,2.8],[19.1,11.6],[9.5,15.6]];
+// 정거장 수별로 아주 오래(개미 50마리 × 500바퀴, 씨앗 4개) 돌려 얻은 가장 짧은 길
+const BEST = { 12: 72.984, 13: 73.439, 14: 77.366, 15: 77.408, 16: 77.457, 17: 78.015, 18: 79.633, 19: 81.559, 20: 83.92, 21: 85.901, 22: 86.65, 23: 89.325, 24: 91.587 };
+const GAP = 3;
+const fact = n => { let p = 1; for (let i = 2; i <= n; i++) p *= i; return p; };
+const sci = x => { if (x < 1e6) return Math.round(x).toLocaleString(); const e = Math.floor(Math.log10(x)); return `${(x / 10 ** e).toFixed(1)}×10^${e}`; };
+function aco(n, ants, rounds, rho, seeds = [1, 2, 3]) {
+  let sum = 0, curve = null, route = null;
+  for (const sd of seeds) {
+    const S = makeACO(STOPS.slice(0, n), { ants, rho, seed: sd }), c = [];
+    for (let i = 0; i < rounds; i++) { S.step(); c.push(S.bestLen); }
+    sum += S.bestLen; if (!curve) { curve = c; route = S.best; }
+  }
+  return { len: sum / seeds.length, curve, route };
+}
+const DEPOT = {
+  id: 'depot', title: '① 物流中心', learn: [['../ch07.html', '第7章 最短路径'], ['../ch05.html', '第5章 反馈'], ['../ch02.html', '第2章 蒸发']],
+  situation: `一辆配送卡车从物流中心（黑色方块）出发，经过所有站点各一次后返回。路线计算程序用蚁群方式（第7章）让“虚拟蚂蚁”行走，寻找短路。早上出发前，程序可行走的次数（虚拟蚂蚁行走次数）有预算。按当前设置找到的路线比最短路线长不少。请把与最短路线的差距控制在 ${GAP}% 以内，行走次数也控制在预算之内。（结果为3个种子的平均值）`,
+  env: [{ k: 'n', label: '要经过的站点数（含中心）', min: 12, max: 24, step: 1, v: 20, d: 0 },
+        { k: 'budget', label: '行走次数预算（次）', min: 200, max: 1500, step: 50, v: 600, d: 0 }],
+  dec: [{ k: 'ants', label: '每一圈派出的虚拟蚂蚁数', min: 2, max: 40, step: 1, v: 10, d: 0 },
+        { k: 'rounds', label: '圈数', min: 5, max: 100, step: 1, v: 20, d: 0 },
+        { k: 'rho', label: '每一圈清除的气味比例 ρ', min: 0.005, max: 0.9, step: 0.005, v: 0.1, d: 3 }],
+  compute(v) {
+    const n = v.n, walks = v.ants * v.rounds, r = aco(n, v.ants, v.rounds, v.rho), gap = 100 * (r.len / BEST[n] - 1);
+    const low = aco(n, v.ants, v.rounds, 0.005, [1]);
+    const brute = fact(n - 1) / 2, ok = gap <= GAP && walks <= v.budget;
+    // 구조 그림: 지도와 찾은 길
+    const W = 420, H = 280, X = x => 22 + x * 12.6, Y = y => H - 22 - y * 11.6;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="站点地图与找到的路线"><rect width="${W}" height="${H}" fill="#fff"/>`;
+    svg += `<polygon points="${r.route.map(i => `${X(STOPS[i][0]).toFixed(1)},${Y(STOPS[i][1]).toFixed(1)}`).join(' ')}" fill="none" stroke="#b5651d" stroke-width="2.2" stroke-linejoin="round"/>`;
+    STOPS.slice(0, n).forEach((p, i) => { svg += i ? `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="#2f7fb8" stroke="#fff" stroke-width="1.5"/>` : `<rect x="${X(p[0]) - 7}" y="${Y(p[1]) - 7}" width="14" height="14" fill="#1b2430"/>`; });
+    svg += `<text x="${W - 10}" y="16" font-size="12" fill="#5b6878" text-anchor="end">找到的路线 ${f(r.curve[r.curve.length - 1], 1)} km · 最短路线 ${f(BEST[n], 1)} km</text></svg>`;
+    const xs = r.curve.map((_, i) => i + 1), top = Math.max(...r.curve, ...low.curve);
+    return {
+      res: { gap, walks, ok },
+      cards: [
+        { l: `比最短路线多出的程度（${GAP}% 以内）`, v: f(gap, 1) + '%', good: gap <= GAP },
+        { l: '行走次数 = 蚂蚁数 × 圈数', v: walks.toLocaleString() + '次', good: walks <= v.budget },
+        { l: '相对预算', v: f(100 * walks / v.budget, 0) + '%', good: walks <= v.budget },
+        { l: `全部比较的话路线数为 (${n - 1})!÷2`, v: sci(brute), good: true },
+      ],
+      g1: svg, g1c: '结构：找到的路径（棕色，种子 1）。黑色方块为物流中心，蓝色圆点为站点。',
+      g2: chart({ xs, series: [{ c: '#b5651d', y: r.curve }, { c: '#8a96a3', y: low.curve }], xmin: 1, xmax: Math.max(2, v.rounds), ymin: BEST[n] * 0.98, ymax: top * 1.02,
+        marks: [{ x: v.rounds, y: r.curve[r.curve.length - 1], c: '#1b2430', t: '我的选择' }], vlines: [], xlabel: '蚂蚁轮次', ylabel: '目前找到的最短路径（km）· 灰色 = ρ 0.005' }),
+      g2c: `成果：蚂蚁轮次越多，找到的路径越短。灰色线是几乎不擦除气味（ρ = 0.005）的情况。最短路径为 ${f(BEST[n], 1)} km。`,
+      talk: [
+        ['doctor', ok ? `只走了预算的 ${f(100 * walks / v.budget, 0)}%，与最短路径相差 ${f(gap, 1)}%。如果全部比较，需要看 ${sci(brute)} 种路线。` : walks > v.budget ? `走了 ${walks.toLocaleString()} 次，超过了 ${v.budget} 次的预算。请看看应该减少蚂蚁数量还是轮次数量。` : v.rho <= 0.02 ? `只擦除 ${f(100 * v.rho, 1)}% 的气味，最先偶然走过的路线气味会留很久。如果全部蚂蚁都挤在那条路上，就找不到更好的路线。` : `还差 ${f(gap, 1)}%。蚂蚁少时每轮可比较的路线少；轮次少时气味没有时间积累。`],
+        ['haru', `报告：蚂蚁 ${v.ants} 只 × ${v.rounds} 轮 = 走了 ${walks.toLocaleString()} 次，找到的路径平均为 ${f(r.len, 1)} km。`],
+        ['fly', v.rho <= 0.01 ? '不擦除气味的话，好路线的记忆会留得更久，不是更好吗？请和灰色线比较一下。' : '不看预算，派 40 只蚂蚁走 100 轮不就行了吗？'],
+        ['bot', walks > v.budget ? '准确率最重要！卡车中午出发就行了！' : '把所有站点都比较一遍，就不会出错了！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '在预算内找到短路径', s: `与最短路径相差 ${GAP}% 以内，走的次数不超过预算`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v, gap: r.gap }; return r.ok; } },
+    { t: '陷阱观察：不擦除气味，就会被困在第一条路线上', s: '达到目标后，保持蚂蚁数、轮次数、站点数不变，只把 ρ 降到 0.01 以下，观察差距超过 3%、增加 2 个百分点以上的情况（站点 20 个以上时较明显）',
+      check: (v, r, st) => !!st.m1 && v.n === st.m1.n && v.ants === st.m1.ants && v.rounds === st.m1.rounds && v.rho <= 0.01 + 1e-9 && r.gap > GAP && r.gap >= st.m1.gap + 2 },
+    { t: '条件变化时：站点增加或减少', s: '站点数比最初设定增加或减少 4 个以上，然后重新满足第一个任务的条件',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.n - st.m1.n) >= 4 && r.ok },
+  ],
+};
+
+// ── 장면 ② 로봇 탐사대 (1장 무작위 걷기 · 3장 더듬이) ────────────────
+function rngf(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const ANT_L = 1.2, SPEED = 1;
+const ROVER = {
+  id: 'rover', title: '② 机器人探险队', learn: [['../ch01.html', '第 1 章 随机行走'], ['../ch03.html', '第 3 章 触角']],
+  situation: `坍塌的仓库里没有地图。模仿蚂蚁的小型探险机器人从基地出发，"走一小段，然后朝任意方向转"，反复进行，寻找救援标记（贴在地面上的带子）。机器人以 ${SPEED} m/s 的速度移动，触角长 ${ANT_L} m。在电池耐用时间内，它们平均要扩散到目标距离（第 1 章），两根触角末端之间的距离要宽于标记带宽度才不会漏掉（第 3 章），每次前进的距离也不能超过触角向前能够到达的距离（第 3 章）。请设定步长和触角张开角度。`,
+  env: [{ k: 'D', label: '需要搜索的距离（m）', min: 4, max: 12, step: 0.5, v: 8, d: 1 },
+        { k: 'T', label: '电池时间（秒）', min: 60, max: 240, step: 5, v: 120, d: 0 },
+        { k: 'w', label: '标记带宽度（m）', min: 0.4, max: 1.6, step: 0.05, v: 1 }],
+  dec: [{ k: 's', label: '每步前进距离（步长，m）', min: 0.1, max: 2, step: 0.05, v: 0.3 },
+        { k: 'deg', label: '触角张开角度（°，单侧，相对正前方）', min: 5, max: 85, step: 1, v: 20, d: 0 }],
+  compute(v) {
+    const th = v.deg * Math.PI / 180, n = SPEED * v.T / v.s, rms = v.s * Math.sqrt(n), ahead = ANT_L * Math.cos(th), width = 2 * ANT_L * Math.sin(th);
+    const okR = rms >= v.D, okA = v.s <= ahead + 1e-9, okW = width >= v.w - 1e-9, ok = okR && okA && okW;
+    // 구조 그림: 로봇 여섯 대의 무작위 걷기 (같은 씨앗)
+    const W = 420, H = 280, sc = 88 / Math.max(v.D, rms), cx = 128, cy = 126;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="六个机器人的随机行走路径"><defs><clipPath id="rvclip"><rect x="0" y="0" width="272" height="236"/></clipPath></defs><rect width="${W}" height="${H}" fill="#fff"/>`;
+    svg += `<circle cx="${cx}" cy="${cy}" r="${(v.D * sc).toFixed(1)}" fill="none" stroke="#2e9d6a" stroke-width="2" stroke-dasharray="6 4"/>`;
+    svg += `<circle cx="${cx}" cy="${cy}" r="${(rms * sc).toFixed(1)}" fill="none" stroke="#b5651d" stroke-width="2"/>`;
+    const cols = ['#2f7fb8', '#e0952f', '#8a6fd1', '#1b2430', '#0f9aa8', '#c2416b'], steps = Math.min(800, Math.round(n));
+    for (let k = 0; k < 6; k++) { const R = rngf(50 + k); let x = 0, y = 0, p = `${cx},${cy} `; for (let i = 0; i < steps; i++) { const a = R() * 6.283; x += Math.cos(a) * v.s; y += Math.sin(a) * v.s; p += `${(cx + x * sc).toFixed(1)},${(cy - y * sc).toFixed(1)} `; } svg += `<polyline fill="none" stroke="${cols[k]}" stroke-width="1" opacity=".7" clip-path="url(#rvclip)" points="${p}"/>`; }
+    svg += `<rect x="${cx - 5}" y="${cy - 5}" width="10" height="10" fill="#1b2430"/>`;
+    // 더듬이 그림 (오른쪽)
+    const ax = 330, ay = 150, S = 52;
+    svg += `<rect x="${ax - 52}" y="${ay - 92}" width="134" height="190" rx="10" fill="#faf6f1" stroke="#eadfd2"/>`;
+    svg += `<rect x="${ax - 50 + 2}" y="${ay - v.w / 2 * S}" width="128" height="${(v.w * S).toFixed(1)}" fill="#2e9d6a" opacity=".16"/>`;
+    svg += `<line x1="${ax}" y1="${ay}" x2="${(ax + ANT_L * S * Math.cos(th)).toFixed(1)}" y2="${(ay - ANT_L * S * Math.sin(th)).toFixed(1)}" stroke="#b5651d" stroke-width="2.4"/><line x1="${ax}" y1="${ay}" x2="${(ax + ANT_L * S * Math.cos(th)).toFixed(1)}" y2="${(ay + ANT_L * S * Math.sin(th)).toFixed(1)}" stroke="#b5651d" stroke-width="2.4"/>`;
+    svg += `<line x1="${ax}" y1="${ay + 70}" x2="${(ax + Math.min(v.s, 1.55) * S).toFixed(1)}" y2="${ay + 70}" stroke="${okA ? '#2f7fb8' : '#c2416b'}" stroke-width="4"/><circle cx="${ax}" cy="${ay}" r="9" fill="#1b2430"/>`;
+    svg += `<text x="${ax - 46}" y="${ay - 76}" font-size="11.5" fill="#5b6878">触角（俯视图）</text><text x="${ax - 46}" y="${ay + 88}" font-size="11.5" fill="${okA ? '#2f7fb8' : '#c2416b'}">步长 ${f(v.s, 2)} m</text>`;
+    svg += `<rect x="0" y="236" width="270" height="44" fill="#fff"/><text x="10" y="254" font-size="11.5" fill="#2e9d6a">绿色虚线 = 需要搜索的距离</text><text x="10" y="270" font-size="11.5" fill="#b5651d">棕色 = 平均扩散 √(步数) × 步长</text></svg>`;
+    const xs = [], am = [], wm = []; for (let d = 5; d <= 85; d += 2) { xs.push(d); am.push(ANT_L * Math.cos(d * Math.PI / 180)); wm.push(v.D * v.D / (SPEED * v.T)); }
+    const minDeg = v.w / (2 * ANT_L) <= 1 ? Math.asin(v.w / (2 * ANT_L)) * 180 / Math.PI : 90;
+    return {
+      res: { rms, ahead, width, ok, okR, okA, okW },
+      cards: [
+        { l: `平均扩散（≥ ${f(v.D, 1)} m）`, v: f(rms, 2) + ' m', good: okR },
+        { l: `两根触角末端之间的距离（≥ 带宽 ${f(v.w, 2)} m）`, v: f(width, 2) + ' m', good: okW },
+        { l: `向前能到达的距离（≥ 步长 ${f(v.s, 2)} m）`, v: f(ahead, 2) + ' m', good: okA },
+        { l: '电池时间内的步数', v: Math.round(n).toLocaleString() + '次', good: ok },
+      ],
+      g1: svg, g1c: '结构：左侧为六个机器人在电池时间内走过的路（最多画到 800 步），右侧为触角与标记带（绿色带）。',
+      g2: chart({ xs, series: [{ c: '#b5651d', y: am }, { c: '#2e9d6a', y: wm }], xmin: 5, xmax: 85, ymin: 0, ymax: Math.max(ANT_L * 1.1, v.s * 1.2, wm[0] * 1.2), bands: minDeg < 85 ? [[Math.max(5, minDeg), 85, '#8a6fd1']] : [],
+        marks: [{ x: v.deg, y: v.s, c: ok ? '#2e9d6a' : '#c2416b', t: '我的选择' }], xlabel: '张开角度（°）', ylabel: '步长（m）：棕色线下方 · 绿色线上方 · 紫色区间' }),
+      g2c: `成果：步长要在棕色线（向前能到达的距离 ${ANT_L} × cos 角度）下方，并在绿色线（所需步数 = 距离² ÷（速度 × 时间）= ${f(v.D * v.D / (SPEED * v.T), 2)} m）上方；角度要落在紫色区间（两触角末端之间的距离 ≥ 带宽）内。`,
+      talk: [
+        ['doctor', ok ? `走 ${Math.round(n)} 步时，平均扩散为 √${Math.round(n)} × ${f(v.s, 2)} = ${f(rms, 2)} m。触角也能覆盖标记带，前方也看得足够远。` : !okR ? `平均扩散只有 ${f(rms, 2)} m，没有达到 ${f(v.D, 1)} m。即使增加步数，扩散也只按 √ 增长，因此加大步长效果更明显。` : !okA ? `张开 ${v.deg}° 时，向前只能到达 ${f(ahead, 2)} m，但每次要走 ${f(v.s, 2)} m。相当于迈步踩在看不到的地方。` : `两根触角末端之间的距离只有 ${f(width, 2)} m，窄于带宽 ${f(v.w, 2)} m。标记带内两侧感觉一样，就会漏掉标记带。`],
+        ['moa', `报告：步数 ${Math.round(n)} 次，前方 ${f(ANT_L, 1)} × cos ${v.deg}° = ${f(ahead, 2)} m，左右 2 × ${f(ANT_L, 1)} × sin ${v.deg}° = ${f(width, 2)} m。`],
+        ['fly', v.deg >= 70 ? '把触角张得很开，左右看得很宽。可是前方呢？请和步长比较一下。' : '步长设得很短，密密麻麻地走，不是最仔细的方法吗？'],
+        ['bot', !okR ? '把电池加倍就能解决！' : '把触角张到最大，就不会漏掉任何东西！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '同时满足三个条件', s: '平均扩散 ≥ 搜索距离，两触角末端之间 ≥ 带宽，向前到达距离 ≥ 步长', check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v }; return r.ok; } },
+    { t: '陷阱观察：张得太开，前方就变短', s: '达到目标后，保持步长不变，只把角度张到 70° 以上，观察左右变宽了，但前方比步长还短的情况',
+      check: (v, r, st) => !!st.m1 && Math.abs(v.s - st.m1.s) < 1e-9 && v.deg >= 70 && r.okW && !r.okA },
+    { t: '条件变化时：电池变少', s: '把电池时间降到最初设定的 2/3 以下，然后重新满足三个条件',
+      check: (v, r, st) => !!st.m1 && v.T <= st.m1.T * 2 / 3 + 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ③ 놀이공원 동선 관리실 (2장 증발 · 6장 균형 · 4장 갈림길 확률) ─────
+const K = 2, MINLV = 50, SWMAX = 20, MINS = 60;
+function park(F, rho, alpha) {
+  let A = 0, B = F / rho, sw = null, waste = 0; const pa = [];
+  for (let t = 0; t <= MINS; t++) {
+    const wa = (K + A) ** alpha, wb = (K + B) ** alpha, p = wa / (wa + wb); pa.push(p);
+    if (sw === null && p >= 0.9) sw = t;
+    waste += F * (1 - p); A = (A + F * p) * (1 - rho); B = B * (1 - rho);
+  }
+  return { sw, waste, steady: F / rho, pa };
+}
+const PARK = {
+  id: 'park', title: '③ 游乐园动线管理室', learn: [['../ch02.html', '第2章 蒸发'], ['../ch06.html', '第 6 章 平衡'], ['../ch04.html', '第 4 章 岔路概率']],
+  situation: `游乐园的每个岔路口都有一块"足迹电子屏"。游客每经过一次，该路的数字加 1，每分钟按固定比例 ρ 擦除（第 2 章）。游客更倾向于选择数字大的路（第 4 章，选择概率 ∝ (${K} + 数字)^α）。今天中午，旧游乐设施 B 因检修关闭，新游乐设施 A 开放。电子屏上仍残留大量通往 B 的数字，游客白跑一趟。请设定：在 ${SWMAX} 分钟内让 90% 以上的游客走向 A；同时，平时的数字（累积 = 擦除，第 6 章）要落在电子屏便于阅读的 ${MINLV} 到最大值之间。`,
+  env: [{ k: 'F', label: '经过岔路口的游客（人/分钟）', min: 5, max: 40, step: 1, v: 20, d: 0 },
+        { k: 'max', label: '电子屏最大数字', min: 150, max: 800, step: 10, v: 400, d: 0 }],
+  dec: [{ k: 'rho', label: '每分钟擦除比例 ρ', min: 0.01, max: 0.6, step: 0.01, v: 0.02 },
+        { k: 'alpha', label: '跟随数字的强度 α', min: 0.5, max: 4, step: 0.1, v: 2, d: 1 }],
+  compute(v) {
+    const r = park(v.F, v.rho, v.alpha), okS = r.sw !== null && r.sw <= SWMAX, okL = r.steady >= MINLV && r.steady <= v.max, ok = okS && okL;
+    const half = park(v.F, v.rho / 2, v.alpha), hl = Math.log(0.5) / Math.log(1 - v.rho);
+    const xs = r.pa.map((_, i) => i);
+    const rx = [], ry = []; for (let q = 0.02; q <= 0.6001; q += 0.02) { const z = park(v.F, q, v.alpha); rx.push(q); ry.push(z.sw === null ? MINS : z.sw); }
+    const lo = v.F / v.max, hi = v.F / MINLV;
+    return {
+      res: { ...r, ok, okS, okL, hl },
+      cards: [
+        { l: `在 ${SWMAX} 分钟以内切换到 A 的 90%`, v: r.sw === null ? `超过 ${MINS} 分钟` : r.sw + '分钟', good: okS },
+        { l: `平时数字 F ÷ ρ（${MINLV} ~ ${v.max}）`, v: f(r.steady, 0), good: okL },
+        { l: '数字半衰期（第 2 章）', v: f(hl, 1) + '分钟', good: okS },
+        { l: '头一小时白跑的游客', v: Math.round(r.waste).toLocaleString() + '人', good: r.waste <= v.F * 15 },
+      ],
+      g1: chart({ xs, series: [{ c: '#b5651d', y: r.pa }, { c: '#8a96a3', y: half.pa }], xmin: 0, xmax: MINS, ymin: 0, ymax: 1, bands: [[0, SWMAX, '#2e9d6a']],
+        marks: r.sw !== null ? [{ x: r.sw, y: 0.9, c: '#1b2430', t: r.sw + '分钟内达到 90%' }] : [], vlines: [], xlabel: '从中午开始（分钟）', ylabel: '选择新游乐设施 A 的比例 · 灰色 = ρ 减半' }),
+      g1c: `结构：中午之后选择 A 的比例。灰色为擦除比例减半（${f(v.rho / 2, 3)}）时的情况。绿色区间为目标 ${SWMAX} 分钟。`,
+      g2: chart({ xs: rx, series: [{ c: '#2f7fb8', y: ry }], xmin: 0.02, xmax: 0.6, ymin: 0, ymax: MINS, bands: lo < hi ? [[Math.max(0.02, lo), Math.min(0.6, hi), '#2e9d6a']] : [],
+        marks: [{ x: Math.max(0.02, v.rho), y: r.sw === null ? MINS : r.sw, c: ok ? '#2e9d6a' : '#c2416b', t: '我的选择' }], xlabel: '擦除比例 ρ', ylabel: `切换所需分钟（上限 = 超过 ${MINS} 分钟）` }),
+      g2c: `成果：ρ 越大切换越快。绿色区间是平时数字 ${v.F} ÷ ρ 处于 ${MINLV} ~ ${v.max} 之间的 ρ（${f(lo, 3)} ~ ${f(hi, 3)}）。`,
+      talk: [
+        ['doctor', ok ? `${r.sw} 分钟内有 90% 的游客走向 A，平时数字 ${f(r.steady, 0)} 在电子屏上也读得清楚。数字半衰期为 ${f(hl, 1)} 分钟，旧记录很快变淡。` : r.steady > v.max ? `平时数字为 ${f(r.steady, 0)}，超过了电子屏（最大 ${v.max}）。擦除比例太小时，累积与擦除会在过高的位置相遇。` : r.steady < MINLV ? `平时数字只有 ${f(r.steady, 1)}。擦除太快，电子屏几乎空白，游客无法相信数字。` : `${r.sw === null ? MINS + '분이 넘어도' : r.sw + '분이 걸려야'} 变化。旧数字 ${f(r.steady, 0)} 要减半，需要 ${f(hl, 1)} 分钟。`],
+        ['sia', `报告：平时数字 ${v.F} ÷ ${f(v.rho, 2)} = ${f(r.steady, 0)}，半衰期 ln 0.5 ÷ ln(1 − ${f(v.rho, 2)}) = ${f(hl, 1)} 分钟。`],
+        ['fly', v.alpha >= 3 ? '把数字跟随强度调得很大，B 的数字很大，反而更多人涌向 B？' : '记录留得越久越准确吧？把 ρ 减半试试。'],
+        ['bot', !okS ? '用广播全部引导到 A 就行了！不需要数学！' : 'ρ 设为 0.6，1 分钟就能结束！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '快速切换且易于阅读', s: `${SWMAX} 分钟内 A 达到 90%，平时数字在 ${MINLV} 到最大值之间`, check: (v, r, st) => { if (r.ok && !st.m1) st.m1 = { ...v, sw: r.sw }; return r.ok; } },
+    { t: '陷阱观察：记得太久，就会把人引向旧路', s: '达到目标后，保持 α 和游客数不变，只把 ρ 降到一半以下，观察切换时间增加到 1.5 倍以上的情况',
+      check: (v, r, st) => !!st.m1 && v.F === st.m1.F && v.alpha === st.m1.alpha && v.rho <= st.m1.rho / 2 + 1e-9 && (r.sw === null || r.sw >= 1.5 * st.m1.sw) },
+    { t: '条件变化时：游客变成两倍（或减半）', s: '把游客数改为最初设定的 2 倍以上（或 1/2 以下），然后重新满足第一个任务的条件',
+      check: (v, r, st) => !!st.m1 && (v.F >= 2 * st.m1.F || v.F <= st.m1.F / 2) && r.ok },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { depot: DEPOT, rover: ROVER, park: PARK };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || DEPOT;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>环境条件（绿色）</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>我的决定（蓝色）</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">任务</h2><ul class="missions" id="ms"></ul>
+  <p class="back">回看学过的地方：${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>直接拖动数值后，判定将开始。</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'depot'); const S = SCENES[id] || DEPOT, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

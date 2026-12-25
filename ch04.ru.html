@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch04.html", "en": "ch04.en.html", "zh": "ch04.zh.html", "ja": "ch04.ja.html", "uz": "ch04.uz.html", "ru": "ch04.ru.html", "vi": "ch04.vi.html"}, "cur": "ru", "auto": true, "key": "creature_math_06_ant_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выбор на развилке — вероятности и доли · Лаборатория муравьиной математики</title>
+<meta name="author" content="Ан Сансун (генеральный директор M-Robo)">
+<meta name="description" content="На развилке муравей «чаще» выбирает дорожку с более сильным запахом, но иногда идёт и по слабой. Вероятность выбора равна доле очков запаха.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Глава 4. На развилке — в какую сторону: вероятность и доля">
+<meta property="og:description" content="На развилке муравей «чаще» выбирает дорожку с более сильным запахом, но иногда идёт и по слабой. Вероятность выбора равна доле очков запаха.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_06_ant/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "갈림길에서 어느 쪽으로 — 확률과 비율", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "개미 수학 연구실"}, "teaches": ["확률 선택", "탐색과 활용", "소프트맥스"], "url": "https://adminmrobo.github.io/creature_math_06_ant/ch04.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Выбор на развилке — вероятности и доли · Лаборатория муравьиной математики">
+<meta name="dc.title" content="Выбор на развилке — вероятности и доли · Лаборатория муравьиной математики">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Глава 1. Если не знаешь дороги — иди куда попало: случайное блуждание · Лаборатория математики муравьёв">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch04.html"><link rel="alternate" hreflang="en" href="ch04.en.html"><link rel="alternate" hreflang="zh-CN" href="ch04.zh.html"><link rel="alternate" hreflang="ja" href="ch04.ja.html"><link rel="alternate" hreflang="uz" href="ch04.uz.html"><link rel="alternate" hreflang="ru" href="ch04.ru.html"><link rel="alternate" hreflang="vi" href="ch04.vi.html"><link rel="alternate" hreflang="x-default" href="ch04.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Список глав"><a href="index.html">Начало</a><a href="ch01.html">1 Случайное блуждание</a><a href="ch02.html">2 Испарение</a><a href="ch03.html">3 Усики</a><a href="ch04.html" class=on>4 Вероятность на развилке</a><a href="ch05.html">5 Обратная связь</a><a href="ch06.html">6 Равновесие</a><a href="ch07.html">7 Кратчайший путь</a><a href="practice/">Практикум последней главы</a><a href="playground.html">Площадка</a></nav>
+<div class="kicker">Лаборатория муравьиной математики · Глава 4</div>
+<h1>Выбор на развилке — вероятности и доли</h1>
+<figure class="hero"><img src="img/preview_one.webp" alt="Общий вид 3D-площадки. От муравейника слева до двух кормушек справа тянутся пути с числовыми значениями запаха." width="1200" height="675"><figcaption>Общий вид 3D-площадки. От муравейника слева до двух кормушек справа тянутся пути с числовыми значениями запаха.</figcaption></figure>
+
+<div class="three">
+  <h3>Если вы в первый раз — эта глава в трёх строках</h3>
+  <ol><li><b>Что:</b> на развилке муравей «чаще» выбирает дорожку с более сильным запахом, но иногда идёт и по слабой. Вероятность выбора равна доле очков запаха.</li><li><b>Зачем это нужно:</b> если всегда выбирать только сильный запах, муравьи застревают на первой найденной дорожке и никогда не узнают о лучшей. Иногда нужно пробовать другие дорожки, чтобы колония нашла лучший путь.</li><li><b>На практике:</b> рекомендательные системы, которые показывают и популярные, и новые товары, «исследование и использование» в обучении с подкреплением и рулеточный отбор — это одна и та же идея.</li></ol>
+  <p class="note">Знать код и формулы не обязательно. Код на Python — в сворачиваемом блоке внизу.</p>
+  <div class="map" aria-label="Общая карта"><span class="">1 Случайное блуждание</span><i>→</i><span class="">2 Испарение</span><i>→</i><span class="">3 Усики</span><i>→</i><span class="on">4 Вероятность на развилке</span><i>→</i><span class="">5 Обратная связь</span><i>→</i><span class="">6 Равновесие</span><i>→</i><span class="">7 Кратчайший путь</span></div>
+</div>
+<nav class="jump" aria-label="Быстрые переходы внутри главы"><a href="#situation">① Ситуация</a><a href="#why">② Почему</a><a href="#diagram">③ Схема</a><a href="#experiment">④ Опыт</a><a href="#meaning">⑤ Смысл</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Промпт</a><a href="#quiz">⑧ Вопросы</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Ситуация — вопрос дня</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Хару, что будет не так, если всегда обедать только в одной и той же столовой?</div></div><div class="say "><img src="img/cast/haru.png" alt="Хару" width="52" height="52"><div class="b"><span class="who">Хару</span>Я и не узнаю, что рядом открылось место вкуснее. Поэтому иногда стоит зайти в новое место!</div></div><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Муравьи тоже так делают. Сегодня посмотрим на формулу, которая определяет, как часто они выбирают другой путь.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Почему выбран именно этот метод</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Почему выбран именно этот метод</h3>
+      <p><b>Ситуация</b> — на двух развилках есть запах. На одной дорожке он немного сильнее. Какую дорожку выбрать муравью?</p>
+      <p><b>Ограничение прошлого метода</b> — если всегда выбирать более сильный запах (максимум), все муравьи сбегаются на дорожку, которая случайно стала чуть сильнее. Даже если рядом появится более короткий путь, его никто не попробует.</p>
+      <p><b>Решение</b> — каждой дорожке ставим очки (k + τ)^α и выбираем с вероятностью, пропорциональной очкам. Сильная дорожка выбирается чаще, но слабая тоже получает шанс. α задаёт, насколько сильно различия усиливаются, k — базовые очки, которые получает дорожка даже без запаха.</p>
+      <div class="easy"><b>Проще говоря</b> это как лотерейный барабан: кладём 16 шариков для дорожки A и 4 для дорожки B и вытаскиваем один не глядя. A выпадает с вероятностью 80%, но и B выпадает в 20% случаев.</div>
+    </div>
+    <div class="box math">
+      <h3>Ассистент, который побаивается формул, спрашивает за вас</h3>
+      <div class="qa"><img src="img/cast/haru.png" alt="Хару"><div><b>Хару</b> В дроби сверху и снизу есть степени. Как их читать?</div></div>
+      <p class="school">По школьной математике: доли, вероятности, степени</p>
+      <div class="formula">Вероятность выбрать A: p(A) = (k + τA)^α ÷ ((k + τA)^α + (k + τB)^α)<br>p(A) + p(B) = 1</div>
+      <table class="parts"><tr><th>Фрагмент</th><th>Как читать и что значит</th></tr><tr><td><b>τA, τB</b></td><td>Сила запаха на дорожках A и B</td></tr><tr><td><b>k</b></td><td>Базовые очки. Даже при нулевом запахе очки не равны нулю (в примере 1, в движке площадки 0,2)</td></tr><tr><td><b>α (альфа)</b></td><td>Показатель, который усиливает различия. При 0 запах не учитывается (поровну), чем больше, тем сильнее предпочтение более сильной дорожки</td></tr><tr><td><b>÷ сумма</b></td><td>Свои очки делим на сумму очков всех дорожек — получаем вероятность (сумма всех = 1)</td></tr></table>
+      <h3 style="margin-top:12px">Попробуем на числах</h3>
+      <ul class="calc"><li>τA = 3, τB = 1, k = 1, α = 2: очки (1 + 3)² = 16, (1 + 1)² = 4 → p(A) = 16 ÷ 20 = <b>0,800</b></li><li>Тот же запах, α = 1: 4 ÷ (4 + 2) = <b>0,667</b> — различия учитываются слабее</li><li>k = 0, α = 2: 9 ÷ (9 + 1) = <b>0,900</b> — без базовых очков предпочтение сильнее</li><li>Если отправить 1000 муравьёв, на A пойдут <b>784</b> (ожидание около 800)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.png" alt="Хару"><div><b>Хару</b> Делим очки на долю, поэтому сумма вероятностей всегда 1. Чем сильнее запах, тем чаще, но не всегда.</div></div>
+    </div>
+  </div>
+  <p class="relax">Здесь можно и остановиться. Приведённые выше вычисления снова дают те же значения в опытной панели ниже и в коде на Python.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Посмотрим на картинке</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Развилка «Y»: сильная дорожка A с очками 16, слабая B с очками 4, вероятности 0,8 и 0,2; справа барабан с 16 и 4 шариками">
+<rect width="860" height="300" fill="#fff"/>
+<path d="M200 280 L200 170 L90 50" fill="none" stroke="#f3c6d3" stroke-width="34" stroke-linejoin="round"/>
+<path d="M200 170 L310 50" fill="none" stroke="#f3c6d3" stroke-width="14"/>
+<text x="60" y="40" font-size="15" fill="#e2577f">A: τ = 3 → (1+3)² = 16</text><text x="250" y="40" font-size="15" fill="#5b6878">B: τ = 1 → 4</text>
+<text x="96" y="130" font-size="20" fill="#e2577f" font-weight="700">0.8</text><text x="270" y="130" font-size="20" fill="#5b6878" font-weight="700">0.2</text>
+<text x="210" y="270" font-size="13" fill="#5b6878">Сюда идут муравьи</text>
+<rect x="520" y="60" width="260" height="170" rx="16" fill="#f6f8fb" stroke="#c9d3dd"/>
+<g fill="#e2577f"><circle cx="548" cy="90" r="10"/><circle cx="576" cy="90" r="10"/><circle cx="604" cy="90" r="10"/><circle cx="632" cy="90" r="10"/><circle cx="660" cy="90" r="10"/><circle cx="688" cy="90" r="10"/><circle cx="716" cy="90" r="10"/><circle cx="744" cy="90" r="10"/><circle cx="548" cy="120" r="10"/><circle cx="576" cy="120" r="10"/><circle cx="604" cy="120" r="10"/><circle cx="632" cy="120" r="10"/><circle cx="660" cy="120" r="10"/><circle cx="688" cy="120" r="10"/><circle cx="716" cy="120" r="10"/><circle cx="744" cy="120" r="10"/></g>
+<g fill="#2f7fb8"><circle cx="548" cy="180" r="10"/><circle cx="576" cy="180" r="10"/><circle cx="604" cy="180" r="10"/><circle cx="632" cy="180" r="10"/></g>
+<text x="520" y="260" font-size="14" fill="#5b6878">Вытаскиваем один из 16 шариков A и 4 шариков B = 0,8 против 0,2</text>
+</svg><figcaption>Если очки считать как количество шариков, вероятность — это «мои шарики ÷ все шарики».</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Попробуйте сами</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Поставьте τA = 3, τB = 1 и смотрите, как муравьи проходят. Две правые полоски станут похожи?</div></div><div class="say bot"><img src="img/cast/jupanbot.png" alt="АбаБот" width="52" height="52"><div class="b"><span class="who">АбаБот</span>Более сильная дорожка и есть лучшая, поэтому надо всегда отправлять туда! Это эффективно!</div></div><div class="say fly"><img src="img/cast/fruitfly.png" alt="Дрозофила" width="52" height="52"><div class="b"><span class="who">Дрозофила</span>Включи «только сильная дорожка без вероятности». Есть ли муравьи, которые идут на B?</div></div><div class="say "><img src="img/cast/haru.png" alt="Хару" width="52" height="52"><div class="b"><span class="who">Хару</span>Ни одного! Тогда если рядом появится более близкая еда, колония её никогда не узнает.</div></div></div>
+  <div id="anim" data-hint="세 슬라이더를 바꾸면 계산한 확률(위 막대)이 바로 바뀌고, 실제로 간 개미 수(아래 막대)가 따라갑니다." data-alt="갈림길에서 어느 쪽으로 — 확률과 비율 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?alpha=4">Поменять это значение на 3D-площадке →</a>
+  <details class="fold"><summary>Посмотреть ещё раз в шортсе на 15 секунд <span class="sub">video/shorts/short_ch4.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch4.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Шортс главы 4, 15 секунд: вопрос, экран опыта, три числовых подписи"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Что значит это число</h2>
+  <div class="cols"><div><h3>В быту</h3><p>Видеосервисы показывают и видео, которое вам понравится (использование), и видео нового жанра (исследование). Если показывать только похожее, новые увлечения никогда не найдутся.</p></div><div><h3>Где это встречается</h3><p>Эта формула получена в опыте с муравьями (Deneubourg и др., 1990) и стала основным правилом оптимизации муравьиными колониями. «Рулеточный отбор» в генетических алгоритмах, софтмакс-политика в обучении с подкреплением и задача многоруких бандитов в интернет-рекламе тоже выбирают «с вероятностью, пропорциональной очкам».</p></div></div>
+  <div class="limit"><h3>Ограничения этого метода — здесь всё упрощено</h3><p>Реальный выбор муравьёв зависит не только от запаха, но и от ширины дорожки, уклона и толкотни других муравьёв. k = 20, α = 2 подобраны под опыт с аргентинскими муравьями, у других видов значения другие. Здесь мы взяли только два значения запаха.</p><p class="kicker" style="margin:6px 0 0">Источник формулы: Deneubourg, J.-L., Aron, S., Goss, S. & Pasteels, J. M. (1990) The self-organizing exploratory pattern of the Argentine ant, Journal of Insect Behavior 3</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Проверим те же значения на Python</h2>
+  <p>Код ниже повторяет вычисления этой главы. Приложены вывод и график, полученные при фактическом запуске.</p>
+  <details class="fold"><summary>Посмотреть на Python-код главы (знать не обязательно) <span class="sub">python/ch04_choice.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Строка кода</th><th>Смысл</th></tr><tr><td><code>(k + ta) ** a</code></td><td>Очки дорожки A</td></tr><tr><td><code>/ ((k + ta) ** a + (k + tb) ** a)</code></td><td>Делим на сумму очков и получаем вероятность</td></tr><tr><td><code>rng.random(1000) &lt; p_choose(3, 1)</code></td><td>1000 муравьёв выбирают каждый со своей вероятностью</td></tr></table>
+    <pre class="code"><code># Глава 4. Вероятность на развилке — вероятность выбрать дорожку A p = (k + τA)^α ÷ ((k + τA)^α + (k + τB)^α)
+# Запуск: python ch04_choice.py  →  ch04_choice.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+def p_choose(ta, tb, k=1.0, a=2.0):
+    return (k + ta) ** a / ((k + ta) ** a + (k + tb) ** a)
+print(f&quot;τA=3, τB=1, k=1, α=2 → p(A) = 16 ÷ (16 + 4) = {p_choose(3, 1):.3f}&quot;)
+print(f&quot;τA=3, τB=1, k=1, α=1 → p(A) = 4 ÷ (4 + 2) = {p_choose(3, 1, a=1):.3f}&quot;)
+print(f&quot;τA=3, τB=1, k=0, α=2 → p(A) = 9 ÷ (9 + 1) = {p_choose(3, 1, k=0):.3f}&quot;)
+print(f&quot;Оба запаха 0 → p(A) = {p_choose(0, 0):.3f} (поровну)&quot;)
+rng = np.random.default_rng(4)
+picks = rng.random(1000) &lt; p_choose(3, 1)
+print(f&quot;Если отправить 1000 муравьёв, на A пойдут = {picks.sum()} (ожидание 800)&quot;)
+
+ta = np.linspace(0, 10, 200)
+fig, ax = plt.subplots(figsize=(6.4, 4), dpi=110)
+for a, col in ((1, &quot;#2e9d6a&quot;), (2, &quot;#2f7fb8&quot;), (4, &quot;#e2577f&quot;)):
+    ax.plot(ta, p_choose(ta, 1, a=a), color=col, lw=2, label=f&quot;alpha = {a}&quot;)
+ax.axhline(0.5, color=&quot;#5b6878&quot;, ls=&quot;:&quot;); ax.axvline(1, color=&quot;#5b6878&quot;, ls=&quot;:&quot;)
+ax.plot(3, p_choose(3, 1), &quot;o&quot;, color=&quot;#e0952f&quot;); ax.annotate(&quot;0.8&quot;, (3, p_choose(3, 1)), xytext=(4, 0.7), arrowprops=dict(arrowstyle=&quot;-&gt;&quot;))
+ax.set_xlabel(&quot;pheromone on A (B fixed at 1, k = 1)&quot;); ax.set_ylabel(&quot;probability of choosing A&quot;); ax.legend()
+ax.set_title(&quot;Choice at a fork: bigger alpha = sharper preference&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch04_choice.png&quot;)
+</code></pre>
+    <h3>Вывод, который получится при запуске</h3>
+    <div class="out">τA=3, τB=1, k=1, α=2 → p(A) = 16 ÷ (16 + 4) = 0.800
+τA=3, τB=1, k=1, α=1 → p(A) = 4 ÷ (4 + 2) = 0.667
+τA=3, τB=1, k=0, α=2 → p(A) = 9 ÷ (9 + 1) = 0.900
+Оба запаха 0 → p(A) = 0.500 (поровну)
+Если отправить 1000 муравьёв, на A пойдут = 784 (ожидание 800)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_06_ant/blob/main/python/notebooks/ch04_choice.ipynb">Запустить сразу в Colab (без установки) →</a></p>
+  <figure class="result"><img src="img/py/ch04_choice.webp" alt="Выбор на развилке — вероятности и доли, график результата Python" loading="lazy"><figcaption class="kicker">Результат запуска python/ch04_choice.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Если хочешь, чтобы ИИ написал этот код</h2>
+  <div class="prompt"><h3>Промпт для создания кода</h3><button class="btn copy">Скопировать промпт</button><pre>Напиши код на Python (numpy, matplotlib), который считает «выбор дорожки на развилке пропорционально запаху».
+- Вероятность выбрать дорожку A: p = (k + τA)^α ÷ ((k + τA)^α + (k + τB)^α).
+- При τA = 3, τB = 1 выведи вероятность для трёх случаев (k = 1, α = 2), (k = 1, α = 1), (k = 0, α = 2) с тремя знаками после запятой.
+- Выведи вероятность для случая, когда запах на обеих дорожках 0.
+- С генератором случайных чисел с зерном 4 пусть 1000 муравьёв каждый выбирает с этой вероятностью, и выведи число пошедших на A.
+- График: при τB = 1, k = 1 меняем τA от 0 до 10 и рисуем кривую p(A) для α = 1, 2, 4. Подписи на графике — по-английски.</pre></div>
+  <div class="aicheck"><h3>Раздел проверки ИИ — сначала проверьте это в коде, который написал ИИ</h3><ol><li>Если код выбирает только «более сильную дорожку» (if τA > τB) и вместо 0.800 выводит 1 или 1000 муравьёв на A, это именно та ошибка.</li><li>Не забыт ли k? При k = 1, α = 2 должно выходить 0.800, а не 0.900 — если выходит 0.900, k пропущено.</li><li>Проверьте, что очки не делятся на сумму, из-за чего вероятность больше 1 (выходят 16 или 4 напрямую).</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Список выше — типичные ошибки при написании такого кода. Чтобы проверить реальный код, сохраните код ИИ в <code>ai.py</code> и сверьте с эталоном через <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch04 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Контрольные вопросы</h2>
+  <div class="quiz" data-right="맞아요. 점수 16과 4, 16 ÷ 20 = 0.8입니다. B도 20% 확률로 골라요." data-wrong="점수는 (1 + 3)² = 16, (1 + 1)² = 4예요. 내 점수를 합으로 나눠 보세요."><b>Вопрос 1. При τA = 3, τB = 1, k = 1, α = 2 какова вероятность, что муравей выберет A?</b><div class="opts"><button class="opt" data-ok="0">0.75</button><button class="opt" data-ok="1">0.8</button><button class="opt" data-ok="0">1</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 무엇이든 0제곱은 1이라 점수가 1 대 1, 반반입니다. 냄새를 무시하는 셈이에요." data-wrong="(k + τ)⁰은 τ가 얼마든 1이에요."><b>Вопрос 2. Если α = 0, τA = 9, τB = 1, какова вероятность выбрать A?</b><div class="opts"><button class="opt" data-ok="1">0.5</button><button class="opt" data-ok="0">0.9</button><button class="opt" data-ok="0">1</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 옅은 길을 아무도 안 가니 그 길이 더 좋은지 알 방법이 없습니다(탐색 부족)." data-wrong="옅은 길을 시험해 보는 개미가 있을까요?"><b>Вопрос 3. Что возникнет, если всегда выбирать только более сильную дорожку?</b><div class="opts"><button class="opt" data-ok="0">Муравьи начнут быстрее двигаться</button><button class="opt" data-ok="1">Застрянут на первой сильной дорожке и не найдут лучшую</button><button class="opt" data-ok="0">Вероятность станет больше 1</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch04.html">Листовка для печати (3 вопроса · таблица опыта · проверка результата ИИ · ответы для учителя) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.png" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Раз на каждой развилке выбор случайный, иногда пробуют и слабые дорожки. Но почему колония в конце концов собирается на «короткий путь»? Это покажем в следующей главе на опыте с двумя мостами.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch03.html"><small>← Предыдущая глава</small>3. Усики</a><a class="next" href="ch05.html"><small>Следующая глава →</small>5. Обратная связь</a></div>
+
+<section id="kg" aria-label="Указатель знаний">
+  <h3>Указатель знаний</h3>
+  <dl><dt>Выбор по вероятности</dt><dd>Способ выбрать один из нескольких вариантов с вероятностью, пропорциональной очкам (рулеточный отбор)</dd><dt>Исследование и использование</dt><dd>Баланс между использованием известного хорошего пути и пробой неизвестного пути</dd><dt>софтмакс</dt><dd>Расчёт, который переводит очки в вероятности, в сумме дающие 1. Часто используется в искусственном интеллекте</dd></dl>
+  <p class="kicker">Все понятия и связи глав можно скачать из <a href="index.html#export">набора на главной странице</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch04", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/feedback", "type": "Concept", "label": {"ko": "되먹임", "en": "Feedback", "ru": "Обратная связь"}, "page": "ch04", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "새 측정을 다음 계산에 다시 넣는 것. 바람 같은 방해에 버티게 한다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:method/reinforcement-learning", "type": "Concept", "label": {"ko": "강화학습", "en": "reinforcement learning"}, "page": "ch04", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["art", "fin", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "행동하고 보상을 받으며 좋은 행동 규칙을 배우는 방법."}}, {"id": "lab:method/shortest-path", "type": "Method", "label": {"ko": "최단 경로(다익스트라)", "en": "shortest path (Dijkstra)"}, "page": "ch04", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "가까운 점부터 차례로 꺼내며 거리를 갱신해, 구간 수가 아니라 총 이동 시간이 가장 적은 길을 찾는다."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch04", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/optimal-control", "type": "Topic", "label": {"ko": "최적제어(폰트랴긴)", "en": "Optimal control (Pontryagin)"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/mdp", "type": "Topic", "label": {"ko": "마르코프 결정 과정", "en": "Markov decision process"}, "page": "ch04", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/gnn", "type": "Topic", "label": {"ko": "그래프 신경망", "en": "Graph neural networks"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/feedback", "p": "lab:broader", "o": "lab:topic/optimal-control", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:method/reinforcement-learning", "p": "lab:broader", "o": "lab:topic/mdp", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:method/shortest-path", "p": "lab:broader", "o": "lab:topic/gnn", "anchor": "#kg", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"4장 갈림길에서 어느 쪽으로 — 확률과 비율 · 개미 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/norm"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/feedback"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/feedback","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"되먹임","@language":"ko"},{"@value":"Feedback","@language":"en"}],"skos:definition":[{"@value":"새 측정을 다음 계산에 다시 넣는 것. 바람 같은 방해에 버티게 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/optimal-control"}],"skos:broader":[{"@id":"lab:topic/optimal-control"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:method/reinforcement-learning","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"강화학습","@language":"ko"},{"@value":"reinforcement learning","@language":"en"}],"skos:definition":[{"@value":"행동하고 보상을 받으며 좋은 행동 규칙을 배우는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/mdp"}],"skos:broader":[{"@id":"lab:topic/mdp"}]},{"@id":"lab:method/shortest-path","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"최단 경로(다익스트라)","@language":"ko"},{"@value":"shortest path (Dijkstra)","@language":"en"}],"skos:definition":[{"@value":"가까운 점부터 차례로 꺼내며 거리를 갱신해, 구간 수가 아니라 총 이동 시간이 가장 적은 길을 찾는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/gnn"}],"skos:broader":[{"@id":"lab:topic/gnn"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/optimal-control","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"최적제어(폰트랴긴)","@language":"ko"},{"@value":"Optimal control (Pontryagin)","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/mdp","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"마르코프 결정 과정","@language":"ko"},{"@value":"Markov decision process","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/gnn","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"그래프 신경망","@language":"ko"},{"@value":"Graph neural networks","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Выбор на развилке — вероятности и доли · Лаборатория муравьиной математики", "number": "04", "series": "Глава 1. Если не знаешь дороги — иди куда попало: случайное блуждание · Лаборатория математики муравьёв", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/norm", "lab:term/judgment", "lab:concept/feedback", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_06_ant/ch04.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 4장 갈림길에서 어느 쪽으로 — 확률과 비율 · 개미 수학 연구실. 1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실, v1.1.", "title_ko": "4장 갈림길에서 어느 쪽으로 — 확률과 비율 · 개미 수학 연구실", "series_ko": "1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실", "suggestedCitation_ko": "안상선 (2026). 4장 갈림길에서 어느 쪽으로 — 확률과 비율 · 개미 수학 연구실. 1장 길을 모르면 아무 데로나 — 무작위 걷기 · 개미 수학 연구실, v1.1.", "language": ["ru"], "translationOf": "ch04.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Текст · Ан Сансун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">о авторе</a>) · (ООО) M-Robo, генеральный директор · Иллюстрации: GPT Image · Движок <a href="js/ant-core.js">ant-core.js</a></footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch04.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
